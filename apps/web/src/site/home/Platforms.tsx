@@ -3,6 +3,7 @@ import type { CastId } from '../../cast';
 import { InstagramGlyph, YouTubeGlyph } from '../../components/frames';
 import { Reveal } from '../../components/ui';
 import { PLATFORMS } from '../../lib/content';
+import { railStop, usePhone } from './phone';
 
 // The platform strip (content §2.7): Home #services and Why vox pop's "Made for every feed".
 
@@ -26,10 +27,14 @@ const GLYPHS: Record<string, (p: { className?: string }) => ReactNode> = {
 };
 const TINTS: CastId[] = ['tiko', 'gola', 'bolu', 'sochu'];
 
-/** The four feeds, each on a plate with its glyph, which pops on hover (the footer's dock pop). Shared with Why vox pop. */
-export function PlatformStrip({ className }: { className?: string }) {
+/**
+ * The four feeds, each on a plate with its glyph, which pops on hover (the footer's dock pop). Shared with Why vox pop. `rail`: Home's strip, a sideways
+ * snap rail on phones (home.css .how-platforms), which then takes one Tab stop.
+ */
+export function PlatformStrip({ className, rail = false }: { className?: string; rail?: boolean }) {
+  const phone = usePhone();
   return (
-    <ul className={`platforms ${className ?? ''}`}>
+    <ul className={`platforms ${className ?? ''}`} aria-label="Short-form feeds" {...railStop(rail && phone)}>
       {PLATFORMS.map((p, i) => {
         const Glyph = GLYPHS[p.name];
         return (

@@ -1,10 +1,11 @@
+import { Link } from 'react-router';
 import { SITE } from '../../lib/content';
 import { GradientTail, LegalPage, type LegalSection } from './Reading';
 
 // content §7.2, word for word. The doc's own proprietor name appears here and nowhere else on the site (content §6.4).
 
 /** The day these terms shipped. Change it whenever the words below change. */
-const UPDATED = '10 November 2026';
+const UPDATED = '30 November 2026';
 
 const mail = (address: string) => <a href={`mailto:${address}`}>{address}</a>;
 
@@ -26,8 +27,8 @@ const SECTIONS: LegalSection[] = [
     heading: '3. The trial',
     body: (
       <p>
-        A trial is a short evaluation of our work on your brand. Its scope, the number of trial videos and any trial fee are confirmed in writing. A trial
-        doesn't oblige either side to continue to a paid engagement.
+        A trial is a short evaluation of our work on your brand. Trials are free unless we agree otherwise in writing before the trial starts. Most are 1
+        to 3 videos, and we confirm the scope in writing too. A trial doesn't oblige either side to continue to a paid engagement.
       </p>
     ),
   },
@@ -35,7 +36,8 @@ const SECTIONS: LegalSection[] = [
     heading: '4. Trial content',
     body: (
       <p>
-        Trial content is for evaluation and approval only. It may not be published, distributed, boosted, advertised, repurposed, sublicensed or otherwise used
+        In short: trial videos are for review only, and they can't be posted or used in ads unless you buy a package. In full: trial content is for
+        evaluation and approval only. It may not be published, distributed, boosted, advertised, repurposed, sublicensed or otherwise used
         commercially unless a paid engagement is confirmed in writing. If the engagement doesn't go ahead, unpublished trial content must stay unused and
         published trial content must be removed on request. The trial alone doesn't transfer ownership or usage rights; commercial rights are set by the final
         engagement agreement. Either side may end discussions over a conflict of interest or competitive overlap, and we may ask for trial content to be removed
@@ -48,8 +50,8 @@ const SECTIONS: LegalSection[] = [
     body: (
       <p>
         Prices on this site are in Indian rupees and exclude applicable taxes, including GST. Each package covers one brand and can't be combined, pooled or
-        split across brands, including by agencies. Quantities between packages are quoted in writing. Prices on the site may change; the price that applies is
-        the one in your signed agreement.
+        split across brands, including by agencies. Quantities between packages are quoted in writing. Packages don't include travel, thank-you gifts for
+        the people we interview, permits, props or raw footage. Prices on the site may change; the price that applies is the one in your signed agreement.
       </p>
     ),
   },
@@ -58,14 +60,16 @@ const SECTIONS: LegalSection[] = [
     body: (
       <p>
         All payments are prepaid. The full package fee is due in advance, before pre-production or production begins, and production begins on receipt of
-        payment. If payment is late or partial, work may be paused, delivery of edited videos or raw footage may be withheld, and usage rights stay suspended.
-        Refund and delivery guarantee terms are in the pilot engagement agreement.
+        payment. If payment is late or partial, work may be paused, delivery of edited videos may be withheld, and usage rights stay suspended. There are no
+        refunds. Delivery guarantee terms are in the pilot engagement agreement. The pilot is a month to check that we're a good fit; it isn't a retainer
+        contract. Work after the pilot continues under a retainer agreement with a minimum term of 3 months, billed monthly at the prices on our{' '}
+        <Link to="/pricing">pricing page</Link>, excluding taxes.
       </p>
     ),
   },
   {
     heading: '7. Usage rights',
-    body: <p>Usage rights for final videos transfer on full payment, on the terms of the pilot engagement agreement.</p>,
+    body: <p>Usage rights for final videos, including use in ads, transfer on full payment, on the terms of the engagement agreement we sign.</p>,
   },
   {
     heading: '8. Revisions',

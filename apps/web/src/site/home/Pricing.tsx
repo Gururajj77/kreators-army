@@ -3,17 +3,23 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { PackageCards, PackageIncludes } from '../../components/Packages';
 import { Reveal, SectionHead } from '../../components/ui';
-import { ADD_ON, FOUNDER_QUOTE, OBJECTION_SLUGS } from '../../lib/content';
+import { ADD_ON, FACTS, FOUNDER_QUOTE, NOT_INCLUDED, OBJECTION_SLUGS } from '../../lib/content';
 import { TextArrow } from '../../components/TextArrow';
+import { PhoneMore } from './phone';
 
 // #pricing (V2-SPEC 5.2 row 7, content §3.1.7): a summary of /pricing. The three packages with their static batch strips, the add-on and GST line in
 // view of every price, what every package includes, the founder's words, and the four doubts people have at a price, each linking to its answer.
 // No characters here: a price needs credibility, not company.
 
+/** "travel, thank-you gifts for the people we interview, permits, props and raw footage". */
+const NOT_INCLUDED_LINE = NOT_INCLUDED.map((x) => x.toLowerCase())
+  .join(', ')
+  .replace(/, ([^,]*)$/, ' and $1');
+
 /** content §3.1.7's labels for the four objection links, in OBJECTION_SLUGS order. */
 const OBJECTION_LABELS: Record<string, string> = {
   'is-the-trial-free': 'Is the trial free?',
-  'can-an-agency-split-a-package': 'Can an agency split a package?',
+  'what-is-not-included': "What isn't included?",
   'how-does-payment-work': 'How does payment work?',
   'where-can-i-use-the-videos': 'Where can I use the videos?',
 };
@@ -22,7 +28,7 @@ export function Pricing() {
   return (
     <section id="pricing" className="section price-section">
       <div className="wrap">
-        <SectionHead eyebrow="Pricing" title="Pay per batch, not per month" lead="Every package is for one brand and paid in full before production. The bigger the batch, the lower the rate per video." />
+        <SectionHead eyebrow="Pricing" title="Priced per batch, paid up front" lead="Every package is for one brand and paid in full before production. The bigger the batch, the lower the rate per video. Usage rights, including ads, come with full payment." />
         <PackageCards compact className="price-cards" />
 
         <Reveal className="price-row">
@@ -37,8 +43,18 @@ export function Pricing() {
 
         <div className="price-more">
           <Reveal className="price-includes">
-            <h3 className="eyebrow">Every package includes</h3>
-            <PackageIncludes phoneLimit={5} />
+            {/* (growth round 2, founder answer 13) On phones the list is one closed row (PhoneMore); the two lines under it stay in view. */}
+            <PhoneMore title="Every package includes" titleClass="eyebrow">
+              <PackageIncludes phoneLimit={5} />
+            </PhoneMore>
+            {/* (founder answers 7 and 10) What no package includes, in one line (the full list is on /pricing), and who is on camera. */}
+            <p className="mt-6 mb-0 small text-muted">
+              <strong>Not included:</strong> {NOT_INCLUDED_LINE}.{' '}
+              <Link to="/pricing#not-included" className="text-ink underline underline-offset-4">
+                Details<span className="sr-only">: what isn't included</span>
+              </Link>
+            </p>
+            <p className="mt-2 mb-0 small text-muted">{FACTS.realPeople}</p>
           </Reveal>
           <div className="price-side">
             <Reveal className="price-quote">

@@ -17,6 +17,15 @@ export interface Env {
   /** 'on' turns the R2 mirror on when MEDIA_MIRROR is bound. Off by default (V2-SPEC D10). */
   MEGA_MIRROR?: string;
   MEDIA_MIRROR?: R2Bucket;
+  /**
+   * Secret (alerts). The private OpnForm form that emails each sent enquiry: its slug or its numeric id. The Worker reads the form
+   * (GET /open/forms/{this}) for its field ids and slug, then posts each completed enquiry to it (src/alerts.ts). Alerts are off while unset.
+   */
+  OPNFORM_FORM?: string;
+  /** Secret (alerts). An OpnForm access token with the forms-read ability only (to read the form's field ids). Never logged or sent back. */
+  OPNFORM_TOKEN?: string;
+  /** Optional (alerts). 'off' pauses the email alerts without deleting the two secrets. Anything else, or unset, leaves them on. */
+  OPNFORM_ALERTS?: string;
 }
 
 export interface AdminContext {

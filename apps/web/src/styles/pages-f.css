@@ -1,0 +1,404 @@
+/* Owner: B1 (growth round 2, 2026-11-30). The small blocks the founder's answers added to existing pages: the quiet WhatsApp line (/trial, /pricing),
+   the "Not included" list and the market price context (/pricing), the research lines (/why-voxpop), the Founders story panel and camera block, the
+   format pages' questions, and How we work's facts, anatomy and "how to judge" rows. Imported by those page chunks, never by app.css, so the first
+   download does not grow. Every class is in @layer components, so a Tailwind utility on the same element wins. Tokens only, so both themes follow.
+   Layout for phone length is B5's: nothing here hides or collapses anything. */
+@layer components {
+  /* ---------- The quiet second way in (founder answers 6 and 10) ---------- */
+  .quiet-line {
+    margin: 16px 0 0;
+    text-wrap: balance;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+    letter-spacing: var(--t-footnote-track);
+  }
+
+  .quiet-line a {
+    color: var(--ink);
+    font-weight: var(--w-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* The trial hero is centred: so is its line. */
+  .tr-hero-in > .quiet-line {
+    position: relative;
+    max-width: 52ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  /* ---------- /pricing: the two positioning lines, centred under the fine print like the rest of the packages block ---------- */
+  .pr-promises {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink);
+    font-size: var(--t-body-size);
+    font-weight: var(--w-semibold);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .pr-promises > li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pr-promises > li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-green);
+  }
+
+  .pr-packages-in > .quiet-line {
+    text-align: center;
+  }
+
+  /* ---------- /pricing: not included (founder answers 7 and 8) ---------- */
+  /* Under "Every package includes", in the same 960 px column. */
+  .not-inc {
+    max-width: 960px;
+    margin: 56px auto 0;
+    scroll-margin-top: calc(var(--nav-offset) + 24px);
+  }
+
+  .not-inc-list {
+    display: grid;
+    gap: 14px 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .not-inc-list > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .not-inc-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    color: var(--muted);
+  }
+
+  .not-inc-foot {
+    max-width: 62ch;
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  @media (max-width: 734px) {
+    .not-inc-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- /pricing: what the market charges (founder answer 22) ---------- */
+  .mkt {
+    display: grid;
+    max-width: 880px;
+    margin: 40px auto 0;
+  }
+
+  .mkt-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: 6px 32px;
+    padding-block: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mkt-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mkt-row > dt {
+    color: var(--ink);
+    font-weight: var(--w-semibold);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  .mkt-row > dd {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .mkt-range {
+    color: var(--ink);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  .mkt-source {
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+  }
+
+  .mkt-us > dt,
+  .mkt-us .mkt-range {
+    font-weight: var(--w-bold);
+  }
+
+  @media (max-width: 734px) {
+    .mkt-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- /why-voxpop: what the research says ---------- */
+  .vp-research {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .vp-research > li {
+    gap: 12px;
+    padding: 24px;
+  }
+
+  .vp-research-figure {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--t-title1-size);
+    font-weight: var(--w-bold);
+    line-height: 1.05;
+    letter-spacing: var(--t-title1-track);
+  }
+
+  .vp-research-text {
+    margin: 0;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .vp-research-source {
+    margin: auto 0 0;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+  }
+
+  .vp-research-source a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .vp-research-note {
+    max-width: 62ch;
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+  }
+
+  @media (max-width: 734px) {
+    .vp-research {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- /founders: the story panel (founder answer 18: no video stands in for a founder) and the camera block ---------- */
+  /* Bolu stands on the panel's bottom-right corner and speaks there: the foot padding keeps his bubble off the words. */
+  .fp-story {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    height: 100%;
+    padding: clamp(28px, 4vw, 56px);
+    padding-bottom: clamp(150px, 16vw, 236px);
+  }
+
+  .fp-story-list {
+    display: grid;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: story;
+  }
+
+  .fp-story-list > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 16px;
+    counter-increment: story;
+  }
+
+  .fp-story-list > li::before {
+    content: counter(story);
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: var(--w-bold);
+  }
+
+  .fp-story-list h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--t-title2-size);
+    line-height: var(--t-title2-lh);
+    letter-spacing: var(--t-title2-track);
+  }
+
+  .fp-story-list p {
+    margin: 0;
+    opacity: 0.82;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  .fp-story-note {
+    margin: 0;
+    opacity: 0.82;
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+  }
+
+  /* The frame was sized for a tall video; the story sets its own height (at least a hero's worth on a wide screen), and leaves room for Bolu at its
+     foot when stacked. */
+  .fp-hero-media > .fp-frame {
+    height: auto;
+    min-height: clamp(440px, 62svh, 600px);
+  }
+
+  @media (max-width: 1068px) {
+    .fp-hero-media > .fp-frame {
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: auto;
+    }
+
+    .fp-story {
+      padding-bottom: clamp(140px, 34vw, 180px);
+    }
+  }
+
+  .fp-camera {
+    gap: 16px;
+    padding: 28px;
+  }
+
+  .fp-camera ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fp-camera li {
+    position: relative;
+    padding-left: 22px;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  .fp-camera li::before {
+    content: '';
+    position: absolute;
+    top: 0.6em;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  /* ---------- The format pages' own questions ---------- */
+  .fmt-faq {
+    display: grid;
+    gap: 24px;
+    max-width: 880px;
+  }
+
+  .fmt-faq-foot {
+    margin: 0;
+  }
+
+  /* ---------- How we work: the facts plates, the anatomy row, how to judge ---------- */
+  .hww-facts a {
+    color: inherit;
+    font-weight: var(--w-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hww-anatomy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hww-anatomy > li {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+  }
+
+  .hww-source {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+  }
+
+  .hww-quote figcaption a,
+  .hww-line a {
+    color: inherit;
+    font-weight: var(--w-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .hww-source a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

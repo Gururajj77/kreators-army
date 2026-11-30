@@ -651,7 +651,7 @@ const post: Post = {
 
     "Before each shoot we lock the objective, products, audience and must-haves. We plan the question, the setup, who we approach, the follow-up and the edit. What we can't control is exactly how a stranger will respond in the moment.",
 
-    'You can also see the format on your own product before you commit. With [our trial](/trial), the scope, the number of trial videos and any fee are confirmed in writing. Trial videos are for evaluation only, so they cannot be published.',
+    'You can also see the format on your own product before you commit. [Our trial](/trial) usually covers 1 to 3 videos. It\'s free, and we confirm the scope in writing before we start. Trial videos are for review only. They can\'t be posted or used in ads unless you buy a package.',
 
     {
       type: 'callout',
@@ -760,10 +760,10 @@ const post: Post = {
     {
       id: 'pwc-india-2024',
       title: 'Voice of the Consumer Survey 2024, India (press release)',
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: 'CLAIMS S17/E13: 77% discover brands on social media, 81% check reviews there, least-trusted channel.',
+      date: '2024-07-11',
+      note: 'CLAIMS S17/E13: 77% discover brands on social media, 81% check reviews there, least-trusted channel. Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'iamai-short-video',
@@ -795,7 +795,7 @@ const post: Post = {
       url: 'https://doi.org/10.1080/17512786.2016.1223551',
       publisher: 'Journalism Practice (Kathleen Beckers)',
       date: '2017',
-      note: 'CLAIMS E07: 2,000 Flemish TV vox pops; minorities rarely shown. Title, author and DOI checked against Crossref (CLAIMS listed it as Beckers and Walgrave via an informahealthcare URL).',
+      note: 'CLAIMS E07: 2,000 Flemish TV vox pops; minorities rarely shown. Title, author and DOI checked against Crossref.',
     },
     {
       id: 'opinion-balance',
@@ -846,9 +846,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-guidelines',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose any material connection with labels such as "advertisement", "sponsored" or "paid promotion".',
     },

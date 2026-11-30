@@ -233,6 +233,27 @@ export function isPhone(value: string): boolean {
 /** (form7) A form session's draft id: 16 to 64 URL-safe characters (the form makes a random UUID). */
 export const DRAFT_ID = /^[A-Za-z0-9_-]{16,64}$/;
 
+/**
+ * (alerts) The three multi-part answers as one line each, worded as the form's review shows them (apps/web brief state.ts objectiveText,
+ * integrationText and mustHavesText call these) and as the email alert sends them (apps/api src/alerts.ts): the label, then ": <text>" after
+ * "Something else" when the visitor wrote something. '' when unanswered.
+ */
+export function objectiveAnswer(objective: Objective, other: string): string {
+  if (!objective) return '';
+  const o = other.trim();
+  return `${OBJECTIVE_LABELS[objective] ?? ''}${objective === 'other' && o ? `: ${o}` : ''}`;
+}
+export function integrationAnswer(integration: Integration, other: string): string {
+  if (!integration) return '';
+  const o = other.trim();
+  return `${INTEGRATION_LABELS[integration] ?? ''}${integration === 'other' && o ? `: ${o}` : ''}`;
+}
+/** Every chosen must-have, in the order given, joined ", "; "Something else: <text>" when there is text. */
+export function mustHavesAnswer(mustHaves: readonly MustHave[], other: string): string {
+  const o = other.trim();
+  return mustHaves.map((m) => (m === 'other' && o ? `${MUST_HAVE_LABELS[m]}: ${o}` : (MUST_HAVE_LABELS[m] ?? ''))).filter(Boolean).join(', ');
+}
+
 /** The label of a stored slug, for the inbox and the CSV ('' gives ''). */
 export function briefLabel(field: 'package' | 'objective' | 'integration' | 'mustHave', slug: string): string {
   const table: Record<string, string> =

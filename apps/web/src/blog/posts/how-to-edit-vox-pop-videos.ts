@@ -771,7 +771,7 @@ const post: Post = {
 
     {
       type: 'cta',
-      text: "If you'd rather see this structure on your own product, shot and edited for you, ask about a trial. Scope, the number of trial videos and any fee are confirmed in writing.",
+      text: "If you'd rather see this structure on your own product, shot and edited for you, ask about a trial. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start.",
     },
 
     // ---------------------------------------------------------------- 14. Close
@@ -884,9 +884,9 @@ const post: Post = {
     },
     {
       id: 'endorsement',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose any material connection with labels such as "advertisement", "sponsored" or "paid promotion".',
     },

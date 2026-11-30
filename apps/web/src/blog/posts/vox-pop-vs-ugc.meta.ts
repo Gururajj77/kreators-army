@@ -16,7 +16,7 @@ const meta: PostMeta = {
     'ai ugc',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 30,
   author: {
     kind: 'person',

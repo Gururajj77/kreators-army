@@ -53,10 +53,22 @@ class Stmt {
   }
 }
 
-export function makeD1() {
+/** Every migration file, in the order wrangler applies them. */
+export const migrationFiles = () => fs.readdirSync(MIGRATIONS).filter((x) => x.endsWith('.sql')).sort();
+
+/** Runs one migration file (by name, such as '0010_lead_pipeline.sql') on a database. */
+export function applyMigration(db: DatabaseSync, file: string) {
+  db.exec(fs.readFileSync(path.join(MIGRATIONS, file), 'utf8'));
+}
+
+/** A database with every migration applied, or (`before`) only those that sort before the named file, to test a migration on older rows. */
+export function makeD1({ before }: { before?: string } = {}) {
   const db = new DatabaseSync(':memory:');
   db.exec('PRAGMA foreign_keys = ON;');
-  for (const f of fs.readdirSync(MIGRATIONS).filter((x) => x.endsWith('.sql')).sort()) db.exec(fs.readFileSync(path.join(MIGRATIONS, f), 'utf8'));
+  for (const f of migrationFiles()) {
+    if (before && f >= before) break;
+    applyMigration(db, f);
+  }
   const d1 = {
     prepare: (sql: string) => new Stmt(db, sql),
     async batch(stmts: Stmt[]) {

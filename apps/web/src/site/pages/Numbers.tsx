@@ -1,6 +1,7 @@
 import { formatViews, type Video } from '@kreators/shared';
 import { Play } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { Link } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { TileEmpty, ViewsSticker } from '../../components/frames';
@@ -8,6 +9,7 @@ import { BrandPill, useVideoPlayer } from '../../components/video';
 import { Bento, HeroCopy, PrimaryCta, Reveal, ResultsNote, RollNumber, SectionHead, Seo, Tile, TileBody, whenSeen } from '../../components/ui';
 import { IMPACT, TEAM, type Stat } from '../../lib/content';
 import { useVideos } from '../../lib/queries';
+import { TextArrow } from '../../components/TextArrow';
 
 const DOTS = Array.from({ length: 100 }, (_, i) => i);
 
@@ -231,6 +233,17 @@ export default function Numbers() {
           )}
         </Bento>
         <ResultsNote className="nb-note-results" />
+        {/* (growth round 2) Where the honest answer and the detail live. */}
+        <p className="tr-links mt-6">
+          <Link to="/faq/do-you-guarantee-views" className="tr-link">
+            Why we never promise views
+            <TextArrow />
+          </Link>
+          <Link to="/case-studies" className="tr-link">
+            Read the case studies
+            <TextArrow />
+          </Link>
+        </p>
         {/* (KA-34) The page's own ask, after the figures. */}
         <div className="mt-10 flex">
           <PrimaryCta size="lg" />

@@ -737,6 +737,88 @@
     transition: none !important;
   }
 
+  /* (growth round 2, founder answer 13) Phones only, so the page is shorter there; tablets and desktops are unchanged. The example, mechanism and
+     street cards become sideways snap rails that run to the screen's edges (the next card peeks in; HowWeWork gives each rail one Tab stop), the
+     secondary blocks are closed disclosures (PhoneMore, home.css), and the vertical rhythm steps down a little. */
+  @media (max-width: 734px) {
+    .hww-ch {
+      gap: 28px;
+      padding-block: 32px;
+    }
+
+    .hww-panel {
+      padding-block: 40px;
+    }
+
+    .hww-sub {
+      gap: 20px;
+    }
+
+    .hww-examples,
+    .hww-mechs,
+    .hww-street {
+      display: flex;
+      gap: 12px;
+      /* Out to the gutters of the box the content sits in (the window, or a dark panel): the content is 87.5 % of that box, so a gutter is
+         6.25 / 87.5 = 7.1429 % of the parent here. A scroll-padding percentage is of the scrollport (parent + both gutters), so 6.25 % there. */
+      margin-inline: -7.1429%;
+      /* Room for the cards' shadows and the reveal's rise: overflow-x: auto clips the y axis too. */
+      margin-block: -8px -20px;
+      padding: 8px 7.1429% 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 6.25%;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    :is(.hww-examples, .hww-mechs, .hww-street)::-webkit-scrollbar {
+      display: none;
+    }
+
+    :is(.hww-examples, .hww-mechs, .hww-street) > li {
+      flex: none;
+      scroll-snap-align: start;
+    }
+
+    .hww-examples > li {
+      width: min(58%, 220px);
+    }
+
+    .hww-mechs > li {
+      width: min(40%, 156px);
+    }
+
+    /* The note closes the rail as its last, plain card. */
+    .hww-mechs > .hww-mechs-note {
+      width: min(64%, 240px);
+      align-items: center;
+      padding: 8px 4px;
+    }
+
+    .hww-street > li {
+      width: min(84%, 320px);
+    }
+
+    .hww-street .hww-tile-copy {
+      padding: 18px 20px 22px;
+    }
+
+    .hww-jobs {
+      gap: 8px;
+    }
+
+    .hww-job {
+      min-height: 56px;
+      padding: 10px 14px;
+    }
+
+    .hww-two-plate {
+      padding: 20px 22px;
+    }
+  }
+
   /* =============================== The trial =============================== */
   .tr {
     --tr-bolu: 132px;

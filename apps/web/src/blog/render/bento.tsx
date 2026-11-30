@@ -335,7 +335,7 @@ export function StatsTile({
   );
 }
 
-/** The soft ask: a trial video (never "free", nothing promised) and the library. */
+/** The soft ask: a trial video (nothing promised) and the library. */
 export function CtaTile({ spans, heading = 'h2' }: { spans?: SlotSpans; heading?: 'h2' | 'h3' }) {
   const H = heading;
   return (

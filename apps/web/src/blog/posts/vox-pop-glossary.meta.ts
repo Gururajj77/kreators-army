@@ -17,8 +17,8 @@ const meta: PostMeta = {
     'video editing terms',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
-  readingMinutes: 30,
+  dateModified: '2026-11-30',
+  readingMinutes: 31,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

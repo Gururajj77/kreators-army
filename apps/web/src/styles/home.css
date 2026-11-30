@@ -80,10 +80,13 @@
     margin-top: 44px;
   }
 
-  /* The proof row: a number, a rating, the brands. Plain figures, painted with the first frame. */
+  /* The proof row (follow-up 2, 2026-11-30): three figures on one line (views, short videos made, hours of footage shot), and the brands on a line of
+     their own under them, the rings first and "Trusted by brands" after them. Plain figures, painted with the first frame. */
   .proof {
-    display: flex;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: start;
+    row-gap: 16px;
     margin: 0;
   }
 
@@ -101,8 +104,15 @@
     border-left: 0;
   }
 
-  .proof-item:last-child {
-    padding-right: 0;
+  /* Two classes, so the narrower widths' .proof-item padding below never reaches it. In row-reverse, flex-end packs the pair to the left. */
+  .proof-item.proof-brands {
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-inline: 0;
+    border-left: 0;
   }
 
   .proof dt {
@@ -127,14 +137,6 @@
     line-height: var(--t-title1-lh);
     letter-spacing: var(--t-title1-track);
     white-space: nowrap;
-  }
-
-  .proof-star {
-    width: 21px;
-    height: 21px;
-    flex: none;
-    color: var(--ink);
-    fill: currentColor;
   }
 
   /* The brands as story rings (M6), overlapping, each with a halo of the page so the rings read one by one. */
@@ -369,30 +371,43 @@
       width: 100%;
     }
 
+    /* Phones: two by two. The left column starts at the gutter and the right one carries the divider; the brands are the fourth cell, the rings over
+       "Trusted by brands", as a figure sits over its label. A label wraps rather than overflow the smallest phones. */
     .proof {
-      display: grid;
-      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 14px;
     }
 
     .proof-item {
       padding-inline: 12px;
     }
 
+    .proof-item:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .proof-item.proof-brands {
+      grid-column: auto;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 2px;
+      padding-inline: 12px 0;
+      border-left: 1px solid var(--line);
+    }
+
     .proof dt {
       font-size: var(--t-footnote-size);
       line-height: var(--t-footnote-lh);
       letter-spacing: var(--t-footnote-track);
+      white-space: normal;
     }
 
     .proof-figure {
       font-size: var(--t-title3-size);
       line-height: var(--t-title3-lh);
       letter-spacing: var(--t-title3-track);
-    }
-
-    .proof-star {
-      width: 17px;
-      height: 17px;
     }
 
     .proof-rings {
@@ -419,10 +434,6 @@
 
     .proof-rings .story-ring-letter {
       font-size: var(--t-caption2-size);
-    }
-
-    .proof-rings > :nth-child(n + 5) {
-      display: none;
     }
 
     .hero-proof-note {
@@ -478,29 +489,17 @@
     }
   }
 
-  /* (homefix17) Under 400 the columns step in to 10 px; under 390 "Trusted by brands" no longer fits its third of the row: "Trusted by" and the
-     rings are enough. Under 375 three rings, and under 360 three smaller ones with 8 px columns, so the row ends inside the gutter at 320. */
+  /* (homefix17) Under 400 the divider's padding steps in to 10 px, and under 360 to 8 px with smaller rings, so all six rings still fit the right
+     column at 320. (Follow-up 2) With the brands in a cell of their own, every ring and the whole "Trusted by brands" show at every width. */
   @media (max-width: 399px) {
-    .proof-item {
-      padding-inline: 10px;
-    }
-  }
-
-  @media (max-width: 389px) {
-    .proof-word {
-      display: none;
-    }
-  }
-
-  @media (max-width: 374px) {
-    .proof-rings > :nth-child(n + 4) {
-      display: none;
+    .proof-item:nth-child(even) {
+      padding-left: 10px;
     }
   }
 
   @media (max-width: 359px) {
-    .proof-item {
-      padding-inline: 8px;
+    .proof-item:nth-child(even) {
+      padding-left: 8px;
     }
 
     .proof-rings {
@@ -2073,5 +2072,286 @@
      here: one section's padding plus 48 px between the reels' arrows and "Why us", like every other pair of open sections on the page. */
   .work-section + .why-section > .section {
     padding-top: 48px;
+  }
+}
+
+@layer components {
+  /* ---------- Phone patterns (growth round 2, founder answer 13; site/home/phone.tsx). Below 735 px only: desktop and tablet never change. ----------
+     PhoneMore: a secondary block that is one closed disclosure row on phones, in the Home FAQ's question style. Wider screens hide the toggle and
+     show the block with its own heading, as before. Only once script runs (theme.js sets data-js, as for Reveal): with no script every block shows. */
+  .pmore-head {
+    display: none;
+  }
+
+  @media (max-width: 734px) {
+    :root[data-js] .pmore-head {
+      display: block;
+      margin: 0;
+    }
+
+    :root[data-js] .pmore > .pmore-body > .pmore-title {
+      display: none;
+    }
+
+    :root[data-js] .pmore:not([data-open]) > .pmore-body {
+      display: none;
+    }
+
+    :root[data-js] .pmore[data-open] > .pmore-body {
+      margin-top: 20px;
+    }
+
+    .pmore-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px 12px 18px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--plate-edge);
+      color: var(--ink);
+      font: inherit;
+      font-size: var(--t-callout-size);
+      font-weight: var(--w-semibold);
+      line-height: var(--t-callout-lh);
+      letter-spacing: var(--t-callout-track);
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition:
+        transform var(--spring-smooth),
+        background-color 160ms ease,
+        color 160ms ease;
+    }
+
+    .pmore-icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transition:
+        transform var(--spring-bouncy),
+        color 160ms ease;
+    }
+
+    .pmore-btn[aria-expanded='true'] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .pmore-btn[aria-expanded='true'] .pmore-icon {
+      color: var(--bg);
+      transform: rotate(45deg);
+    }
+
+    :root:not([data-still]) .pmore-btn:active {
+      transform: scale(0.985);
+      transition-duration: var(--dur-press), 160ms, 160ms;
+    }
+
+    .pmore-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    :root[data-still] .pmore-btn,
+    :root[data-still] .pmore-icon {
+      transition: none;
+    }
+
+    /* A run of closed rows reads as one list: the chapter's own gap shrinks between them. */
+    :root[data-js] .pmore:not([data-open]) + .pmore {
+      margin-top: -20px;
+    }
+
+    /* A rail that takes a Tab stop shows where focus is. */
+    :is(.hww-examples, .hww-mechs, .hww-street, .how-platforms, .price-cards):focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+  }
+
+  /* Home on phones: a shorter rhythm between sections (one section's padding was 112 px a side), the bento's reels moved into the rail (Work.tsx),
+     a compact Army row, the feeds and the packages as snap rails, the four filmed questions two by two, and the two links on one line. */
+  @media (max-width: 734px) {
+    :is(#work, #about, #how-it-works, #interaction, .t-section, #pricing, #faq) {
+      --section-y: 56px;
+    }
+
+    .work-section + .why-section > .section {
+      padding-top: 32px;
+    }
+
+    /* Work: the bento is the stats row; its reels lead the rail. Hidden by the stylesheet too, so the prerendered (wide) skeletons never show and
+       nothing moves when the app takes over. */
+    .work-bento > .work-slot {
+      display: none;
+    }
+
+    .work-head {
+      margin-bottom: 24px;
+    }
+
+    /* The same link as the hero's second button a screen above, and the rail's last card: one fewer repeat. */
+    .work-head .flex-none:has(.work-head-more) {
+      display: none;
+    }
+
+    /* Why us: the four Army tiles in a compact two by two, the name beside the figure. */
+    .why-bento {
+      --army-size: 64px;
+      gap: 12px;
+    }
+
+    .army-tile {
+      flex-direction: row;
+      align-items: stretch;
+      min-height: 112px;
+    }
+
+    .army-words {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 0 14px 14px;
+    }
+
+    .army-stand {
+      align-self: flex-end;
+      margin: 0;
+      padding: 0 10px 10px 4px;
+    }
+
+    .why-copy {
+      padding: 22px;
+    }
+
+    /* The library line is a link alone on its line: a 44 px tap target without moving anything (the site's hit-area idiom). */
+    .why-copy-foot-link {
+      position: relative;
+    }
+
+    .why-copy-foot-link::before {
+      content: '';
+      position: absolute;
+      inset: -14px 0 -9px;
+    }
+
+    /* How it works: the two links share a line; the four feeds are a snap rail. */
+    .how-links {
+      gap: 0 20px;
+      margin-top: 20px;
+    }
+
+    .how-strip-block {
+      margin-top: 48px;
+    }
+
+    .how-platforms,
+    .price-cards {
+      display: flex;
+      gap: 12px;
+      /* Out to the gutters of the box the content sits in (the window, or a dark panel): the content is 87.5 % of that box, so a gutter is
+         6.25 / 87.5 = 7.1429 % of the parent here. A scroll-padding percentage is of the scrollport (parent + both gutters), so 6.25 % there. */
+      margin-inline: -7.1429%;
+      margin-bottom: -20px;
+      padding: 8px 7.1429% 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 6.25%;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    .how-platforms {
+      margin-top: 20px;
+    }
+
+    :is(.how-platforms, .price-cards)::-webkit-scrollbar {
+      display: none;
+    }
+
+    .how-platforms > .platform {
+      flex: none;
+      width: min(72%, 270px);
+      scroll-snap-align: start;
+    }
+
+    /* The packages: one card and the edge of the next in view; /pricing keeps all three stacked. */
+    .price-section .price-cards {
+      max-width: none;
+      margin-top: 24px;
+    }
+
+    .price-cards > .pkg {
+      flex: none;
+      width: min(84%, 310px);
+      scroll-snap-align: start;
+    }
+
+    .price-cards .pkg-line {
+      min-height: 0;
+    }
+
+    /* #interaction: the four filmed questions are a snap rail, each question over its video (the replies are buttons, so the rail needs no stop
+       of its own). */
+    .chat-thread.ix-thread,
+    .chat-skeleton.ix-thread {
+      display: flex;
+      gap: 16px;
+      /* Out to the gutters of the box the content sits in (the window, or a dark panel): the content is 87.5 % of that box, so a gutter is
+         6.25 / 87.5 = 7.1429 % of the parent here. A scroll-padding percentage is of the scrollport (parent + both gutters), so 6.25 % there. */
+      margin-inline: -7.1429%;
+      margin-bottom: -16px;
+      padding: 8px 7.1429% 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 6.25%;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    .ix-thread::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ix-thread > .chat-pair {
+      flex: none;
+      width: min(66%, 250px);
+      scroll-snap-align: start;
+    }
+
+    .ix-head {
+      margin-bottom: 0;
+    }
+
+    .t-grid {
+      margin-top: 24px;
+    }
+
+    .price-more {
+      margin-top: 40px;
+      gap: 32px;
+    }
+
+    .price-includes .pmore-body > .includes {
+      margin-top: 0;
+    }
+
+    /* The four doubts two by two. */
+    .price-answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+    }
+
+    .price-answer {
+      gap: 8px;
+    }
   }
 }

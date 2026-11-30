@@ -1,9 +1,10 @@
 // (form7) The guided brief saves as it goes: POST /api/contact/draft upserts one partial lead per form session, the send turns
-// that row into the complete lead, and the draft endpoint has the sent form's checks, size limit, honeypot and hourly limit.
+// that row into the complete lead, and the draft endpoint has the sent form's checks, size limit and honeypot. (answer 25) The hourly
+// limit counts sent briefs only (5 per address); drafts never use it up and have a flood guard of their own.
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { AdminLead, AdminLeadList } from '@kreators/shared';
 import worker from '../src/index';
-import { HOURLY_LIMIT, MAX_DRAFT_SAVES } from '../src/routes/contact';
+import { DRAFT_HOURLY_LIMIT, HOURLY_LIMIT, MAX_DRAFT_SAVES } from '../src/routes/contact';
 import { installFakeCache, makeD1 } from './d1-sqlite';
 
 const KEY = 'amber-basil-cedar-delta-1234';
@@ -116,9 +117,21 @@ describe('completion', () => {
 
   it('a partial the founder archived comes back to New when it is sent', async () => {
     await post('/api/contact/draft', step1);
-    d1.db.exec("UPDATE leads SET status = 'archived'");
+    d1.db.exec("UPDATE leads SET status = 'archived', stage = 'archived'");
     await post('/api/contact', { kind: 'trial', draftId: DRAFT, name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' });
-    expect(rows()[0]).toMatchObject({ status: 'new', completion: 'complete' });
+    expect(rows()[0]).toMatchObject({ status: 'new', stage: 'new', completion: 'complete' });
+  });
+
+  it.each([
+    ['lost', 'new', 'new'],
+    ['spam', 'spam', 'archived'],
+    ['test', 'test', 'archived'],
+    ['qualified', 'qualified', 'contacted'],
+  ])('(pipeline) a partial in %s is %s once sent, with status %s in step', async (from, stage, status) => {
+    await post('/api/contact/draft', step1);
+    d1.db.prepare("UPDATE leads SET stage = ?, status = 'archived'").run(from);
+    expect((await post('/api/contact', { kind: 'trial', draftId: DRAFT, name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' })).status).toBe(201);
+    expect(rows()[0]).toMatchObject({ stage, status, completion: 'complete' });
   });
 });
 
@@ -165,18 +178,71 @@ describe('validation', () => {
   });
 });
 
-describe('rate limit', () => {
-  it(`new drafts count toward the ${HOURLY_LIMIT}-an-hour limit per address; saving the same draft again does not`, async () => {
-    for (let i = 0; i < HOURLY_LIMIT; i++) expect((await post('/api/contact/draft', { ...step1, draftId: `${DRAFT.slice(0, -1)}${i}` })).status).toBe(201);
-    expect((await post('/api/contact/draft', step1)).status).toBe(429);
-    expect((await post('/api/contact', { kind: 'question', name: 'C', email: 'c@example.com', phone: '', service: '', message: 'Q' })).status).toBe(429);
-    // Updating and sending an existing draft still work: they add no row.
-    const mine = `${DRAFT.slice(0, -1)}0`;
-    expect((await post('/api/contact/draft', { ...step1, draftId: mine, step: 2, reached: 3 })).status).toBe(200);
-    expect((await post('/api/contact', { kind: 'trial', draftId: mine, name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' })).status).toBe(201);
-    expect(rows()).toHaveLength(HOURLY_LIMIT);
+describe('rate limit (answer 25: sent briefs only)', () => {
+  const question = (name: string) => ({ kind: 'question', name, email: `${name.toLowerCase()}@example.com`, phone: '', service: '', message: 'Q' });
+  const draftNo = (i: number) => `${DRAFT.slice(0, -2)}${String(i).padStart(2, '0')}`;
+
+  it(`drafts never count: after ${HOURLY_LIMIT + 3} saved drafts a send still goes through`, async () => {
+    for (let i = 0; i < HOURLY_LIMIT + 3; i++) expect((await post('/api/contact/draft', { ...step1, draftId: draftNo(i) })).status).toBe(201);
+    expect((await post('/api/contact', question('Ravi'))).status).toBe(201);
+    // Sending one of those drafts is a send too, and it still fits.
+    expect((await post('/api/contact', { kind: 'trial', draftId: draftNo(0), name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' })).status).toBe(201);
+    expect(rows().filter((r) => r.completion === 'complete')).toHaveLength(2);
+  });
+
+  it(`${HOURLY_LIMIT} sends an hour per address, a draft's send included; the next is a 429 and stores nothing`, async () => {
+    await post('/api/contact/draft', step1);
+    for (let i = 0; i < HOURLY_LIMIT - 1; i++) expect((await post('/api/contact', question(`P${i}`))).status).toBe(201);
+    const sent = { kind: 'trial', draftId: DRAFT, name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' };
+    expect((await post('/api/contact', sent)).status).toBe(201);
+    const before = rows();
+    const res = await post('/api/contact', question('Over'));
+    expect(res.status).toBe(429);
+    expect(((await res.json()) as { error: string }).error).toMatch(/email us/i);
+    expect(rows()).toEqual(before);
+    // Pressing Send again on the brief already sent is the same success: not counted, no second row.
+    expect((await post('/api/contact', sent)).status).toBe(201);
+    expect(rows()).toHaveLength(before.length);
+    // Saving drafts still works while sends are over the limit.
+    expect((await post('/api/contact/draft', { ...step1, draftId: draftNo(9) })).status).toBe(201);
+  });
+
+  it('a draft whose send is over the limit stays partial, and sends once the hour has passed', async () => {
+    await post('/api/contact/draft', step1);
+    for (let i = 0; i < HOURLY_LIMIT; i++) await post('/api/contact', question(`P${i}`));
+    const sent = { kind: 'trial', draftId: DRAFT, name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' };
+    expect((await post('/api/contact', sent)).status).toBe(429);
+    expect(rows().find((r) => r.draft_id === DRAFT)).toMatchObject({ completion: 'partial' });
+    d1.db.exec("UPDATE leads SET created_at = datetime('now', '-61 minutes') WHERE completion = 'complete'");
+    expect((await post('/api/contact', sent)).status).toBe(201);
+    expect(rows().find((r) => r.draft_id === DRAFT)).toMatchObject({ completion: 'complete' });
+  });
+
+  it("the limit is per sender's address: a draft started on one address and sent from another counts for the sender", async () => {
+    const A = '198.51.100.7';
+    const B = '203.0.113.50';
+    await post('/api/contact/draft', step1, A);
+    for (let i = 0; i < HOURLY_LIMIT - 1; i++) expect((await post('/api/contact', question(`B${i}`), B)).status).toBe(201);
+    expect((await post('/api/contact', { kind: 'trial', draftId: DRAFT, name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' }, B)).status).toBe(201);
+    expect((await post('/api/contact', question('B-over'), B)).status).toBe(429);
+    expect((await post('/api/contact', question('A-fine'), A)).status).toBe(201);
+  });
+
+  it('enquiries added by hand in the admin never count toward anyone\'s limit', async () => {
+    d1.db.exec("INSERT INTO leads (id, name, email, ip_hash, completion, source) VALUES ('h1','A','',  'admin','complete','whatsapp'), ('h2','B','','admin','complete','phone'), ('h3','C','','admin','complete','email'), ('h4','D','','admin','complete','other'), ('h5','E','','admin','complete','phone'), ('h6','F','','admin','complete','phone')");
+    for (let i = 0; i < HOURLY_LIMIT; i++) expect((await post('/api/contact', question(`R${i}`))).status).toBe(201);
+    expect((await post('/api/contact', question('R-over'))).status).toBe(429);
+  });
+
+  it(`new drafts have their own flood guard (${DRAFT_HOURLY_LIMIT} an hour per address) that never blocks a send`, async () => {
+    for (let i = 0; i < DRAFT_HOURLY_LIMIT; i++) expect((await post('/api/contact/draft', { ...step1, draftId: draftNo(i) })).status).toBe(201);
+    expect((await post('/api/contact/draft', { ...step1, draftId: draftNo(DRAFT_HOURLY_LIMIT) })).status).toBe(429);
+    // An existing draft still saves, and sending works.
+    expect((await post('/api/contact/draft', { ...step1, draftId: draftNo(0), step: 2, reached: 3 })).status).toBe(200);
+    expect((await post('/api/contact', question('Ravi'))).status).toBe(201);
+    expect((await post('/api/contact', { kind: 'trial', draftId: draftNo(1), name: 'Priya', email: 'priya@example.com', phone: '', brand: 'Chai Co', service: '', message: '' })).status).toBe(201);
     // Another address is unaffected.
-    expect((await post('/api/contact/draft', step1, '198.51.100.99')).status).toBe(201);
+    expect((await post('/api/contact/draft', { ...step1, draftId: draftNo(50) }, '198.51.100.99')).status).toBe(201);
   });
 
   it('(save16) a long session saving on every press stays well inside the cap: Back and Edit saves keep the furthest step, and the send completes the same row', async () => {

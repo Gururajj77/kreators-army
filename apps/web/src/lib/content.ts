@@ -31,8 +31,6 @@ export const SITE = {
   city: 'Bengaluru, India',
   owner: { name: 'BrandingBum', url: 'https://brandingbum.com/' },
   operatorLine: 'Managed and owned by BrandingBum, Bengaluru.',
-  /** Live-site claim, kept (D6). */
-  rating: { creators: '500+ Creators', score: '5/5 (440)' },
 };
 
 /** The WhatsApp line, or undefined when the founder has removed it. */
@@ -54,8 +52,67 @@ export function whatsappHref(format?: FormatSlug): string | null {
 
 // ---------- The one primary action ----------
 
-/** The one primary action, everywhere: same words, same red (content §6.1). Never "free". */
+/** The one primary action, everywhere: same words, same red (content §6.1). The label stays as it is; the trial itself may now be called free
+ *  (founder answer 2, 2026-11-30, which retires the old "never free" rule). */
 export const PRIMARY_ACTION = { label: 'Request a trial video', to: '/contact' } as const;
+
+/** The retainer's terms (founder follow-up 2, 2026-11-30), shared by every FACTS.retainer* sentence so they never drift. */
+const retainerTerms = (prices: string) => `3 months minimum, paid monthly at ${prices}. Taxes are extra.`;
+
+/** (Follow-up 2, 2026-11-30) "email or whatsapp on 9019171505 for faster response": built from SITE.email and the WhatsApp line, so it never drifts. */
+const FASTER_WA = whatsappPhone();
+
+/**
+ * The founder's answers of 2026-11-30, one sentence each, so every page, the FAQ, llms.txt and the JSON-LD say the same thing. Answer numbers in
+ * brackets (.work/growth/BACKLOG.md section 11 as re-listed to the founder). Change one here and every page that shows it follows.
+ */
+export const FACTS = {
+  /** [2] Most trials are 1 to 3 videos, and free. The 7 to 14 days is the founder's 2026-11-13 fact. (Follow-up 1, 2026-11-30: "trials are free unless
+   *  stated otherwise", so a direct answer on the trial's cost carries the qualifier; a CTA's "free trial" stays as it is.) */
+  trial: 'The trial is free unless we agree otherwise in writing before it starts. Most trials are 1 to 3 videos, usually ready in 7 to 14 days.',
+  /** [2] Kept from before: the scope is still confirmed in writing. Only llms.txt uses it, right after FACTS.trial, so it does not repeat "in writing
+   *  before ... starts". */
+  trialScope: "We also confirm the trial's scope in writing.",
+  /** [3] The short restriction, linked to Terms section 4 where a page has room for a link. */
+  trialUse: "Trial videos are for review only. They can't be posted or used in ads unless you buy a package.",
+  /** [2] The pilot, in neutral words. */
+  pilot: "The pilot is a month to check we're a good fit. It isn't a retainer contract.",
+  /** (Follow-ups 1 and 2, 2026-11-30) "its always a retainer after pilot 3 months minimum" and "3 months paid monthly the pricing is exclusive of any
+   *  taxes and as per the pricing page". No notice period, renewal rule or discount is stated, so none is said. Shown wherever the pilot is said not
+   *  to be a retainer. Pages that render it as JSX link "our pricing page" (components/FactText.tsx). */
+  retainer: `If we carry on after the pilot, it's on a retainer: ${retainerTerms('the prices on our pricing page')}`,
+  /** The same fact where it sits on /pricing itself. */
+  retainerOnPricing: `If we carry on after the pilot, it's on a retainer: ${retainerTerms('the package prices on this page')}`,
+  /** The terms alone, for a sentence that has already named the retainer ("Is there a retainer?", whose meta description must differ from
+   *  "Can we order more videos later?"). */
+  retainerTerms: retainerTerms('the prices on our pricing page'),
+  /** [4] The pilot agreement has delivery guarantee terms, and no refunds. */
+  refunds: 'There are no refunds. Delivery guarantee terms are in the pilot agreement.',
+  /** [6] */
+  reply: 'We usually reply within 48 to 72 hours.',
+  /** (Follow-up 2) Shown wherever FACTS.reply is. JSX renders the email as a mailto link and the number as the wa.me link (components/FactText.tsx);
+   *  llms.txt and meta keep it as plain text. No email alerts are built (the founder: "no need for alerts yet"). */
+  faster: `For a faster reply, email ${SITE.email}${FASTER_WA ? ` or WhatsApp ${FASTER_WA.display}` : ''}.`,
+  /** [8] Schema areaServed stays Bengaluru. */
+  where: "We shoot in Bengaluru. Soon we'll shoot in other major Indian cities too, at an extra cost.",
+  /** [8] */
+  languages: 'We shoot in English, Hindi or Hinglish. Hindi is optional.',
+  /** [10] */
+  realPeople: 'Real strangers, never AI or paid actors.',
+  /** [10] */
+  rights: 'Usage rights included on full payment, including ads.',
+  /** [5] Everyone on camera consents. Nothing more is confirmed (no written-release or minors detail). */
+  consent: 'Everyone on camera agrees to be filmed.',
+} as const;
+
+/** [7] What no package includes. /pricing#not-included, Home #pricing and the FAQ. */
+export const NOT_INCLUDED = ['Travel', 'Thank-you gifts for the people we interview', 'Permits', 'Props', 'Raw footage'] as const;
+
+/** Terms section 4 (trial content), for the links beside FACTS.trialUse. The anchor is Reading.tsx anchor('4. Trial content'). */
+export const TRIAL_TERMS_HREF = '/legal/terms#4-trial-content';
+
+/** The consent guide (founder answer 5): linked from How we work, the FAQ answer page and About. */
+export const CONSENT_GUIDE = { to: '/blog/street-interview-consent-india', title: 'Filming street interviews in India: consent and releases' } as const;
 
 /** What the visitor already told us, carried to the form in the URL (content §2). */
 export interface ContactIntent {
@@ -90,13 +147,25 @@ export const OWN_ACTION_ROUTES: readonly string[] = ['/contact', '/contact-us', 
 /** The footer ask (content §1.3). Hidden on OWN_ACTION_ROUTES, legal pages and the 404; the secondary is hidden on /video-library. */
 export const CLOSING = {
   eyebrow: 'Get started',
-  title: 'Start with a trial on your own brand',
-  body: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.',
+  title: 'Start with a free trial on your own brand',
+  body: 'See the format on your own brand before you spend anything. Most trials are 1 to 3 videos, ready in 7 to 14 days. We confirm the scope in writing.',
   secondary: 'Browse video library',
 };
 
+/**
+ * The brand's channels: the footer and Contact icons (one per FOOTER_CAST_ORDER colour, four at most). (Follow-up 2, 2026-11-30) The Instagram handle
+ * is now kreators.army (the old one is not live); "linkedin page is brandingbum and youtube is same": the LinkedIn company page and the YouTube
+ * channel are BrandingBum's, the parent's (blog/seo.ts puts them on the parent Organization's sameAs, Instagram on Kreators.Army's).
+ */
 export const SOCIALS = [
-  { label: 'Instagram', url: 'https://www.instagram.com/kreatorsdotagency' },
+  { label: 'Instagram', url: 'https://www.instagram.com/kreators.army' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/brandingbum' },
+  { label: 'X', url: 'https://x.com/brandingbum' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@brandingbum' },
+];
+
+/** The founder's own profiles (About's founder card, the founder's Person in the JSON-LD): their LinkedIn and X, never the studio's channels. */
+export const FOUNDER_PROFILES = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/brandingbum' },
   { label: 'X', url: 'https://x.com/brandingbum' },
 ];
@@ -117,8 +186,9 @@ export const BRAND_LOGOS: Record<string, string> = {
   'Ansh Mehra': '/logos/ansh-mehra.jpg',
 };
 
-/** "Trusted by". Hackdaily is not added until the founder confirms it (D5). */
-export const BRANDS: { name: string; logo?: string }[] = ['FyndFlow', 'CircleStore', 'Waxys', 'Rode', 'BrandingBum', 'Ansh Mehra', '8Club'].map((name) => ({
+/** "Trusted by": outside clients only. Hackdaily was a paying client (founder, 2026-11-30, settles D5). FyndFlow and BrandingBum are the founder's own
+ *  brands, so they are never listed here, or anywhere the site presents its clients. */
+export const BRANDS: { name: string; logo?: string }[] = ['CircleStore', 'Hackdaily', 'Waxys', 'Rode', 'Ansh Mehra', '8Club'].map((name) => ({
   name,
   logo: BRAND_LOGOS[name],
 }));
@@ -137,6 +207,16 @@ export const IMPACT: Stat[] = [
   { end: 100, suffix: 'M+', label: 'Views' },
   { end: 250, suffix: 'K+', label: 'Followers' },
   { end: 280, suffix: '%', label: 'Engagement' },
+];
+
+/**
+ * What the studio has made, in the founder's words (follow-up 2, 2026-11-30): "more than 500 short videos created" and "more than 100 hours of footage
+ * created". The home hero's proof row shows them after IMPACT[0] ("100M+ fine"). They replace the old creators count and star rating, which the founder
+ * said are not true: neither may come back anywhere on the site.
+ */
+export const OUTPUT: Stat[] = [
+  { end: 500, suffix: '+', label: 'Short videos made' },
+  { end: 100, suffix: '+', label: 'Hours of footage shot' },
 ];
 
 export const TEAM: Stat[] = [
@@ -160,17 +240,17 @@ export const PLATFORMS = [
 ];
 
 /** The strip's two-tone heading: `strong` in ink, `rest` muted. */
-export const PLATFORMS_HEAD = { strong: 'Vox pop as a service for brands.', rest: 'One shoot, cut for every short-form feed your customers already watch.' };
+export const PLATFORMS_HEAD = { strong: 'Vox pop as a service for brands.', rest: 'One shoot, cut for every short-form feed your customers already watch. Post the videos, run them as ads, or both.' };
 
 // ---------- The journey and the pilot ----------
 
 /** Five steps, trial to batch (content §2.4). Home How it works, Why Kreators, Contact. */
 export const JOURNEY = [
   { name: 'Send the brief', body: 'Tell us your goal, how your brand should show up and what every video must include.' },
-  { name: 'The trial', body: 'We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Scope, the number of videos and any fee are confirmed in writing.' },
+  { name: 'The trial', body: 'We make a free trial on your brand, usually 1 to 3 videos in 7 to 14 days. We confirm the scope in writing before we start.' },
   { name: 'Feedback and a package', body: 'Send all your feedback through one contact. Then pick a 5, 10 or 20 video package for one brand.' },
-  { name: 'Prepay and plan', body: 'Sign the pilot agreement and pay for the package up front. Before each shoot, we lock the goal, products, audience and must-haves.' },
-  { name: 'Shoot, edit, deliver', body: 'We make the batch in one planned cycle, usually 14 to 21 days, with check-ins where useful. Minor edits are included. Usage rights pass to you on full payment.' },
+  { name: 'Prepay and plan', body: `Sign the pilot agreement and pay up front. The pilot is a month to check we're a good fit, not a retainer. ${FACTS.retainer} Before each shoot, we lock the goal, products and must-haves.` },
+  { name: 'Shoot, edit, deliver', body: 'We make the batch in one planned cycle, usually 14 to 21 days, with check-ins where useful. Minor edits are included. Usage rights, including ads, pass to you on full payment.' },
 ];
 
 /** After the trial: the paid pilot, seven steps (content §2.5). /trial#after. */
@@ -178,10 +258,13 @@ export const PILOT_STEPS = [
   { name: 'Trial review', body: 'We share the trial videos for you to review.' },
   { name: 'Consolidated feedback', body: 'You send feedback through one main contact. Edit changes follow our rules on revisions.' },
   { name: 'Package selection', body: 'You choose a 5, 10 or 20 video package for a single brand.' },
-  { name: 'Pilot agreement and prepayment', body: 'We sign a pilot agreement and send an invoice. You pay the full package fee up front. Work starts when the payment arrives.' },
+  {
+    name: 'Pilot agreement and prepayment',
+    body: `We sign a pilot agreement: a month to check we're a good fit, not a retainer contract. You pay the full package fee up front, and work starts when it arrives. There are no refunds. ${FACTS.retainer}`,
+  },
   { name: 'Pre-production alignment', body: 'Before each shoot, we lock the goal, products, audience, message and must-haves. Your brief is where we start.' },
   { name: 'Shoot, edit and delivery', body: 'We make the agreed batch in one planned cycle, usually 14 to 21 days, with check-ins where useful. Minor edits are included.' },
-  { name: 'Usage rights', body: 'The rights to use the final videos pass to you on full payment, on the terms of the pilot agreement.' },
+  { name: 'Usage rights', body: 'The rights to use the final videos, including in ads, pass to you on full payment, on the terms of your signed agreement.' },
 ];
 
 /** Always under the pilot steps, outside any animation. */
@@ -190,8 +273,8 @@ export const PILOT_FOOTNOTE = 'A batch usually takes 14 to 21 days. We confirm t
 // ---------- Packages and pricing (content §2.1 to §2.3, §3.4, §4) ----------
 
 export const PACKAGES = [
-  { videos: 5, fee: 50000, perVideo: 10000, name: '5 video package', line: 'A first batch to put the format to work.' },
-  { videos: 10, fee: 85000, perVideo: 8500, name: '10 video package', line: 'More room for creative variety across the batch.' },
+  { videos: 5, fee: 50000, perVideo: 10000, name: '5 video package', line: 'A first batch, with a different idea in each video.' },
+  { videos: 10, fee: 85000, perVideo: 8500, name: '10 video package', line: 'Twice the ideas to test, at a lower rate per video.' },
   { videos: 20, fee: 150000, perVideo: 7500, name: '20 video package', line: 'The lowest rate per video of the three.' },
 ] as const;
 
@@ -214,7 +297,7 @@ export const PACKAGE_INCLUDES = [
   'Check-ins where useful',
   'Minor edit changes',
   'Vertical videos ready for Reels, Shorts and other short-form feeds',
-  'Usage rights on full payment',
+  'Usage rights on full payment, including ads',
 ];
 
 /**
@@ -226,8 +309,8 @@ export const PRICING_RULES = [
   { title: 'Beyond 20 videos,', body: 'add blocks of 5 at ₹35,000 a block (₹7,000 a video).' },
   { title: 'Quantities in between', body: 'the packages are quoted in writing before work begins.' },
   { title: 'Taxes:', body: 'GST and any other taxes that apply are extra.' },
-  { title: 'Fully prepaid:', body: 'you pay the whole package fee up front, before planning starts.' },
-  { title: 'Usage rights', body: 'for the final videos pass to you on full payment.' },
+  { title: 'Fully prepaid:', body: 'you pay the whole package fee up front, before planning starts. There are no refunds.' },
+  { title: 'Usage rights', body: 'for the final videos pass to you on full payment, including for ads.' },
 ];
 
 /** How payment works, four steps (content §3.4 #payment). */
@@ -241,7 +324,8 @@ export const PAYMENT_STEPS = [
 /** The box under the payment steps. */
 export const LATE_PAYMENT = {
   title: 'If a payment is late or partial',
-  lines: ['Work may be paused', 'We may hold back edited videos or raw footage', 'Usage rights stay on hold'],
+  // (founder answer 7) Raw footage is not part of any package, so it is not something we could hold back.
+  lines: ['Work may be paused', 'We may hold back the edited videos', 'Usage rights stay on hold'],
 };
 
 // ---------- The creative system (content §2.6) ----------
@@ -337,7 +421,7 @@ export const TESTIMONIALS = [
 
 export const FOUNDER_QUOTE = { quote: 'Our engagement rates multiplied and connected with the right audience without feeling salesy.', who: 'Founder of Startup' };
 
-// ---------- FAQ (content §7.1): 25 questions in five groups, every v1 slug kept ----------
+// ---------- FAQ (content §7.1): five groups, every v1 slug kept; growth round 2 (2026-11-30) added the founder's answers 2 to 8 and 10 ----------
 
 export const FAQ_GROUPS = [
   { label: 'The format', id: 'the-format' },
@@ -361,13 +445,19 @@ export const FAQS: Faq[] = [
     slug: 'what-is-voxpop-content',
     group: 'The format',
     q: 'What is vox pop content?',
-    a: 'Vox pop means "voice of the people". We take a question to the street, real people answer on camera, and we build the strongest reactions into short videos. The answers aren\'t scripted, and that\'s what makes the format work.',
+    a: 'Vox pop means "voice of the people". We take a question to the street, real people answer on camera, and we cut the best reactions into short videos. Nobody knows what a stranger will say next, so viewers stay to hear the answer. The answers aren\'t scripted, and that\'s what makes the format work.',
   },
   {
     slug: 'will-this-work-for-my-brand',
     group: 'The format',
     q: 'Will this format work for my brand?',
-    a: 'It works best for brands with physical products, because real people can try the product and react honestly on camera. Got several products? We can plan the batch across them, with one main goal per video.',
+    a: 'It works best for brands with physical products, because real people can try the product and react honestly on camera. Apps and services can work too, when the question is about the problem you solve. Got several products? We can plan the batch across them, with one main goal per video.',
+  },
+  {
+    slug: 'are-these-real-people',
+    group: 'The format',
+    q: 'Are these real people, or actors or AI?',
+    a: 'Real people. We film real strangers, never AI or paid actors. We plan the questions, but we never script the answers.',
   },
   {
     slug: 'are-the-answers-scripted',
@@ -382,22 +472,40 @@ export const FAQS: Faq[] = [
     a: "Our interviewer, or your founder if you'd like them on camera, with our team beside them. When the interviewer speaks for your brand, we agree how they introduce themselves before the shoot. That way, it's clear who they're speaking for.",
   },
   {
+    slug: 'do-people-agree-to-be-filmed',
+    group: 'The format',
+    q: 'Do the people on camera agree to be filmed?',
+    a: 'Yes. Everyone on camera consents to being filmed.',
+  },
+  {
     slug: 'do-participants-get-anything',
     group: 'The format',
     q: 'Do the people you interview get anything?',
-    a: 'Sometimes. A small thank-you helps people stop and spend time with us. It works best as something they can hold or use on the spot. It never decides what they say. We agree the exact gift before the shoot.',
+    a: "Sometimes. A small thank-you helps people stop and spend time with us. It works best as something they can hold or use on the spot. It never decides what they say. We agree the exact gift before the shoot. Thank-you gifts aren't part of the package price.",
+  },
+  {
+    slug: 'which-languages',
+    group: 'The format',
+    q: 'Which languages do you shoot in?',
+    a: 'English, Hindi or Hinglish. Hindi is optional, so tell us which one suits your audience.',
+  },
+  {
+    slug: 'do-i-need-to-sell-online',
+    group: 'The format',
+    q: 'Do I need to sell online?',
+    a: 'No. Each video can end by telling people where to buy: your website, a marketplace or a store.',
   },
   {
     slug: 'is-the-trial-free',
     group: 'The trial',
     q: 'Is the trial free?',
-    a: "The trial's scope, the number of trial videos and any trial fee are confirmed in writing between us. Ask us about a trial for your brand and we'll set it out.",
+    a: `Yes. ${FACTS.trial} We confirm the scope in writing too, and nothing in the trial commits you to a package.`,
   },
   {
     slug: 'how-does-the-trial-work',
     group: 'The trial',
     q: 'How does the trial work?',
-    a: 'You complete a short brief, we make the trial on your brand, usually in 7 to 14 days, and you review it. Nothing in the trial commits you, or us, to a package.',
+    a: "You fill in a short brief. We make the trial on your brand, usually 1 to 3 videos in 7 to 14 days, and you review it. It's free unless we agree otherwise in writing before it starts, and nothing in it commits you, or us, to a package.",
   },
   {
     slug: 'what-do-you-need-for-the-trial',
@@ -409,7 +517,13 @@ export const FAQS: Faq[] = [
     slug: 'can-i-post-the-trial-video',
     group: 'The trial',
     q: 'Can I post the trial video?',
-    a: "No. Trial videos are for review only. They can't be posted, boosted, used in ads, reused or sublicensed unless a paid project is confirmed in writing. If we don't go ahead, unposted trial videos stay unused. Anything already posted must come down if we ask.",
+    a: "No. Trial videos are for review only. They can't be posted or used in ads unless you buy a package. If we don't go ahead, they stay unused. Section 4 of our Terms has the details.",
+  },
+  {
+    slug: 'how-soon-will-you-reply',
+    group: 'The trial',
+    q: 'How soon will you reply?',
+    a: `${FACTS.reply} ${FACTS.faster}`,
   },
   {
     slug: 'how-much-does-it-cost',
@@ -418,16 +532,46 @@ export const FAQS: Faq[] = [
     a: '5 videos for ₹50,000 (₹10,000 each), 10 for ₹85,000 (₹8,500 each), or 20 for ₹1,50,000 (₹7,500 each). Beyond 20, add blocks of 5 at ₹35,000 a block. GST is extra where it applies.',
   },
   {
+    slug: 'do-you-work-with-small-brands',
+    group: 'Packages and pricing',
+    q: 'Do you work with small brands and startups?',
+    a: 'Yes. Packages start at ₹50,000 for 5 videos. The trial is free unless we agree otherwise in writing, so you can see the format on your own brand before you spend anything.',
+  },
+  {
     slug: 'is-this-a-monthly-plan',
     group: 'Packages and pricing',
     q: 'Is it a monthly plan?',
-    a: 'No. You pay per package: one batch of videos for one brand, paid in full in advance. A batch usually takes 14 to 21 days.',
+    a: `After the pilot, yes. You start with the pilot: one batch of videos for one brand, paid in full in advance. ${FACTS.pilot} ${FACTS.retainer} A batch usually takes 14 to 21 days.`,
+  },
+  {
+    slug: 'is-there-a-retainer',
+    group: 'Packages and pricing',
+    q: 'Is there a retainer?',
+    a: `Yes. Work after the pilot is always on a retainer: ${FACTS.retainerTerms} ${FACTS.pilot} You pay for the pilot up front, as one package for one brand.`,
+  },
+  {
+    slug: 'what-is-not-included',
+    group: 'Packages and pricing',
+    q: "What isn't included in a package?",
+    a: 'Travel, thank-you gifts for the people we interview, permits, props and raw footage. If your shoot needs any of them, we agree it with you before the shoot.',
+  },
+  {
+    slug: 'do-i-get-raw-footage',
+    group: 'Packages and pricing',
+    q: 'Do I get the raw footage?',
+    a: "No. Raw footage isn't part of any package. You get the edited videos, ready to post.",
   },
   {
     slug: 'can-i-order-a-different-number',
     group: 'Packages and pricing',
     q: 'Can I order 7 or 15 videos?',
     a: 'We quote any number between the packages in writing before work begins. Beyond 20, you add videos in blocks of 5.',
+  },
+  {
+    slug: 'can-we-order-more',
+    group: 'Packages and pricing',
+    q: 'Can we order more videos later?',
+    a: `Yes. ${FACTS.retainer} Need more than 20 videos in one batch? Add blocks of 5 at ₹35,000 a block.`,
   },
   {
     slug: 'can-an-agency-split-a-package',
@@ -445,7 +589,13 @@ export const FAQS: Faq[] = [
     slug: 'how-does-payment-work',
     group: 'Packages and pricing',
     q: 'How does payment work?',
-    a: 'Everything is prepaid. When you confirm the package and sign the pilot agreement, we send an invoice. You pay the full fee up front, and work starts when the payment arrives. If a payment is late or partial, work may pause, delivery may be held and usage rights stay on hold. Refund and delivery guarantee terms are in the pilot agreement.',
+    a: `Everything is prepaid. When you confirm the package and sign the pilot agreement, we send an invoice. You pay the full fee up front, and work starts when the payment arrives. If a payment is late or partial, work may pause, delivery may be held and usage rights stay on hold. There are no refunds. Delivery guarantee terms are in the pilot agreement. ${FACTS.retainer}`,
+  },
+  {
+    slug: 'can-i-get-a-refund',
+    group: 'Packages and pricing',
+    q: 'Can I get a refund?',
+    a: "No. Packages are prepaid, and there are no refunds. Delivery guarantee terms are in the pilot agreement. That's why the free trial comes first: you see the format on your own brand before you pay.",
   },
   {
     slug: 'how-long-does-production-take',
@@ -458,6 +608,36 @@ export const FAQS: Faq[] = [
     group: 'Production',
     q: 'Do you handle the shoot as well as the edit?',
     a: 'Yes. We plan the ideas and questions, pick and approach the people, run the interviews and direct on the street. Then we shoot and edit.',
+  },
+  {
+    slug: 'where-do-you-shoot',
+    group: 'Production',
+    q: 'Where do you shoot?',
+    a: "In Bengaluru. Soon we'll shoot in other major Indian cities too, at an extra cost. Travel isn't part of the package price.",
+  },
+  {
+    slug: 'how-do-we-keep-control-of-the-message',
+    group: 'Production',
+    q: 'How do we keep control of the message?',
+    a: 'Through the brief. Before each shoot, we lock your goal, the products, your key message, the must-haves and the things to avoid. The answers on the street are real, but the questions and the edit follow your brief.',
+  },
+  {
+    slug: 'does-our-founder-need-to-be-good-on-camera',
+    group: 'Production',
+    q: 'Does our founder need to be good on camera?',
+    a: "No. There's no script to learn. Our anchor and crew stand beside your founder, and we plan the questions with you first.",
+  },
+  {
+    slug: 'can-you-film-at-our-event-or-store',
+    group: 'Production',
+    q: 'Can you film at our event, store or office?',
+    a: "Yes, if the venue allows it. Permits aren't part of the package, so the venue's permission comes first.",
+  },
+  {
+    slug: 'is-this-event-coverage',
+    group: 'Production',
+    q: 'Is event vox pop the same as event coverage?',
+    a: 'No. Coverage films the stage. We talk to the people in the room and cut their honest reactions into short videos.',
   },
   {
     slug: 'can-i-request-revisions',
@@ -487,7 +667,7 @@ export const FAQS: Faq[] = [
     slug: 'where-can-i-use-the-videos',
     group: 'Rights and results',
     q: 'Where can I use the videos?',
-    a: 'On your own brand channels, across Instagram, YouTube Shorts and other platforms, including ads, on the terms of your pilot agreement. Usage rights transfer on full payment.',
+    a: 'On your own brand channels, across Instagram, YouTube Shorts and other platforms, including ads, on the terms of your signed agreement. Usage rights are included on full payment.',
   },
   {
     slug: 'do-i-post-on-your-channel',
@@ -511,12 +691,27 @@ export const FAQS: Faq[] = [
 
 export const faqBySlug = (slug: string) => FAQS.find((f) => f.slug === slug);
 
-/** Home #faq, as a chat (content §3.1 section 8). */
-export const HOME_FAQ_SLUGS = ['is-the-trial-free', 'how-much-does-it-cost', 'is-this-a-monthly-plan', 'how-long-does-production-take', 'can-i-request-revisions', 'do-you-guarantee-views'];
+/** Home #faq, as a chat (content §3.1 section 8). The first three are the ones a phone shows first. */
+export const HOME_FAQ_SLUGS = ['is-the-trial-free', 'how-much-does-it-cost', 'are-these-real-people', 'how-long-does-production-take', 'where-do-you-shoot', 'do-you-guarantee-views'];
 /** Home #pricing's four objection links. */
-export const OBJECTION_SLUGS = ['is-the-trial-free', 'can-an-agency-split-a-package', 'how-does-payment-work', 'where-can-i-use-the-videos'];
-/** /pricing's four question links. */
-export const PRICING_FAQ_SLUGS = ['is-this-a-monthly-plan', 'can-i-order-a-different-number', 'can-an-agency-split-a-package', 'are-taxes-included'];
+export const OBJECTION_SLUGS = ['is-the-trial-free', 'what-is-not-included', 'how-does-payment-work', 'where-can-i-use-the-videos'];
+/** /pricing's question links. */
+export const PRICING_FAQ_SLUGS = [
+  'is-this-a-monthly-plan',
+  'is-there-a-retainer',
+  'what-is-not-included',
+  'can-i-get-a-refund',
+  'do-i-get-raw-footage',
+  'can-i-order-a-different-number',
+  'can-an-agency-split-a-package',
+  'are-taxes-included',
+];
+/** The questions each format page answers in place (founder answers 5, 7, 8, 10). */
+export const FORMAT_FAQ_SLUGS: Record<FormatSlug, string[]> = {
+  founders: ['does-our-founder-need-to-be-good-on-camera', 'who-asks-the-questions', 'are-these-real-people'],
+  events: ['is-this-event-coverage', 'can-you-film-at-our-event-or-store', 'where-can-i-use-the-videos'],
+  retail: ['do-i-need-to-sell-online', 'will-this-work-for-my-brand', 'can-you-film-at-our-event-or-store'],
+};
 
 // ---------- Format pages ----------
 
@@ -549,17 +744,17 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
     path: '/founders',
     eyebrow: 'Vox pop for founders',
     title: ['Put the founder ', 'on the', ' street'],
-    lead: 'Your founder takes the mic, asks real people about the problem your product solves, and hears the answers live on camera.',
+    lead: 'Your founder takes the mic, asks real people about the problem your product solves, and hears the answers live on camera. No script to learn.',
     whyTitle: ['A founder asking beats ', 'a brand telling'],
-    whyBody: 'People scroll past ads. They stop for a person they recognise having a real conversation. A founder on the street turns the story behind the product into content your channels can keep posting.',
+    whyBody: 'A founder asking strangers about the problem is easy to believe. Viewers meet the person who made the product and hear honest answers, not a pitch.',
     cardsTitle: 'Ways to put a founder on camera',
     cards: [
       { name: 'Founder with the mic', body: 'The founder runs the interviews with our anchors and crew beside them.' },
       { name: 'Product in hand', body: 'People try the product in front of the person who made it and say what they think.' },
       { name: 'Question of the week', body: 'One sharp question from your category, asked again and again, built into a repeatable series.' },
     ],
-    metaDescription: 'Founder-led vox pop from Kreators.Army. Your founder takes the mic, asks real people about the problem you solve, and we cut it for Reels and Shorts.',
-    // The founder has not yet named the videos that feature founders (open question): nothing listed, so the page draws at random.
+    metaDescription: 'Founder-led vox pop from Kreators.Army. Your founder asks real people about the problem you solve, with our crew beside them. No script to learn.',
+    // (founder answer 18, 2026-11-30: "none") No library video features a founder, so none is listed, and /founders shows no videos as founder examples.
     videoMatch: [],
     ideas: ['Personal experiences', 'Product reactions', 'Debates and opposing opinions', 'Unexpected questions'],
     introLine: "We agree the introduction before the shoot, so people know who's asking.",
@@ -570,7 +765,7 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
     title: ['The crowd is ', 'already', ' talking'],
     lead: 'Launches, pop-ups, meetups and conferences are full of people with opinions. We bring the mic and leave you with short-form videos.',
     whyTitle: ['Every event is ', 'a street interview'],
-    whyBody: 'Your audience is standing in one place, already interested in the same thing. We plan the questions before the doors open, interview people on the floor, and edit the best reactions for your feeds.',
+    whyBody: "We don't film the stage. We talk to the people in the room, who are already in one place and already interested. We plan the questions before the doors open, interview people on the floor, and edit the best reactions for your feeds.",
     cardsTitle: 'What we cover on the day',
     cards: [
       { name: 'Launches and pop-ups', body: 'First reactions from the first people to see or try what you made.' },
@@ -592,10 +787,10 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
     title: ['From the street ', 'to the', ' shelf'],
     lead: 'Vox pop works best when people can hold the product. We put yours in their hands and film what happens next.',
     whyTitle: ['A reaction people can ', 'go and buy'],
-    whyBody: 'Physical products are made for this format. Someone picks it up, tries it and says what they honestly think. Add where to find it, and the video tells people what to look for the next time they are in a store.',
+    whyBody: 'Physical products are made for this format. Someone picks it up, tries it and says what they honestly think. Each video can then end by telling people where to find it: your website, a marketplace or a store.',
     cardsTitle: 'Built for physical products',
     cards: [
-      { name: 'First try on camera', body: 'Real people meet the product for the first time and react honestly.' },
+      { name: 'First try on camera', body: 'First taste, first sniff, first try: real people meet the product on camera and react honestly.' },
       { name: 'Category questions', body: 'Questions about the category come first, so the product arrives as the answer.' },
       { name: 'Where to find it', body: 'Each edit can close on where your product is sold, in store or online.' },
     ],
@@ -610,7 +805,7 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
   },
 };
 
-/** The format's own videos, in the order listed; empty when none of them is live (the page then draws at random). */
+/** The format's own videos, in the order listed; empty when none of them is live (Events and Retail then draw at random; Founders shows none). */
 export function formatVideos<V extends { id: string; brand: string; title: string }>(content: FormatPageContent, videos: readonly V[]): V[] {
   return matchVideos(videos, content.videoMatch);
 }
@@ -806,7 +1001,7 @@ export const CAST_LINES = {
   'contact.question': { who: 'bolu', line: 'Ask away. I love a good question.' },
   'whyKreators.scripted': { who: 'tiko', line: 'Zzz. Another ad.' },
   'whyKreators.voxpop': { who: 'bolu', line: 'Real answers only.' },
-  'whyVoxpop.hero': { who: 'bolu', line: 'They skip ads. They stop for people.' },
+  'whyVoxpop.hero': { who: 'bolu', line: 'Good question first. Good answers follow.' },
   'founders.hero': { who: 'bolu', line: "Your founder takes the mic. I'll hold the cable." },
   'events.hero': { who: 'tiko', line: 'Doors open. Tally light on.' },
   'retail.shelf': { who: 'gola', line: 'Fresh stock. Who wants to try it first?' },
@@ -878,10 +1073,10 @@ export const STILLS = {
 // ---------- Navigation and footer (content §1.2, §1.3) ----------
 
 export const NAV_GROUPS = [
-  { label: 'The work', links: [['Video library', '/video-library'], ['Testimonials', '/testimonials'], ['The numbers', '/numbers'], ['Pricing', '/pricing']] },
+  { label: 'The work', links: [['Video library', '/video-library'], ['Case studies', '/case-studies'], ['Testimonials', '/testimonials'], ['The numbers', '/numbers'], ['Pricing', '/pricing']] },
   { label: 'How we work', links: [['How we work', '/how-we-work'], ['The trial', '/trial'], ['Why Kreators', '/why-kreators'], ['Why vox pop', '/why-voxpop']] },
   { label: 'Formats', links: [['Founders', '/founders'], ['Events', '/events'], ['Retail', '/retail']] },
-  { label: 'Company', links: [['Blog', '/blog'], ['Careers', '/careers'], ['FAQ', '/faq'], ['Contact', '/contact']] },
+  { label: 'Company', links: [['About us', '/about'], ['Blog', '/blog'], ['Careers', '/careers'], ['FAQ', '/faq'], ['Contact', '/contact']] },
 ] as const;
 
 /** The desktop nav: Work and How we work go straight to a page and also have a menu; Formats and Company open a menu only. Pricing is the last

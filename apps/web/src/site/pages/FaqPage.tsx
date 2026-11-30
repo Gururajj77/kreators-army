@@ -3,11 +3,12 @@ import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
+import { FasterReply } from '../../components/FactText';
 import { FAQ_GROUP_LINK, FaqItem } from '../../components/FaqItem';
 import { useSectionAt } from '../../components/brief/onView';
 import { ChipRail, IndexRail } from '../../components/tabs';
 import { Cta, HeroCopy, Reveal, Seo } from '../../components/ui';
-import { FAQ_GROUPS, FAQS, SITE, callPhone, contactHref, whatsappHref, whatsappPhone } from '../../lib/content';
+import { FACTS, FAQ_GROUPS, FAQS, contactHref } from '../../lib/content';
 
 // content §3.14 and §7.1; layout V2-SPEC 5.9 and visual §2.9. Two calm columns on desktop: the left one stays with you and holds the group index and
 // Sochu, thinking. Phones get the groups as a sticky row of chips under the nav. Single-open accordions. The first time a person opens an answer, Sochu
@@ -29,9 +30,6 @@ export default function FaqPage() {
   const { hash } = useLocation();
   // With a question in the URL the first answer stays shut, or closing it would move the page out from under the scroll below.
   const deepLinked = FAQS.some((f) => `#${f.slug}` === hash);
-  const wa = whatsappHref();
-  const phone = whatsappPhone();
-  const call = callPhone();
 
   // A link straight to a question opens it. This page is a lazy chunk, so on a cold load the shell's hash scroll has already run and found nothing.
   useEffect(() => {
@@ -56,7 +54,10 @@ export default function FaqPage() {
 
   return (
     <div className="faq">
-      <Seo title="Vox pop FAQ: trial, pricing, rights" description="Straight answers about vox pop with Kreators.Army: the format, the trial, packages and pricing, production, usage rights and what we can promise." />
+      <Seo
+        title="Vox pop FAQ: trial, pricing, rights"
+        description="Straight answers about vox pop with Kreators.Army: the free trial, prices, what isn't included, consent, where we shoot, usage rights and results."
+      />
       <div className="ground" aria-hidden />
       <div className="wrap faq-in">
         <div className="faqp-side">
@@ -127,25 +128,10 @@ export default function FaqPage() {
           ))}
 
           <div className="faq-foot">
+            {/* (Follow-up 2, 2026-11-30) The reply time, then the faster way: email or WhatsApp (the number is the wa.me link). It replaces the old
+                "Email ... or WhatsApp / call ..." line, which named the same contacts before the reply time. */}
             <p className="faq-more">
-              Still have a question? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              {wa && phone ? (
-                <>
-                  {' '}
-                  or{' '}
-                  <a href={wa} target="_blank" rel="noreferrer">
-                    WhatsApp
-                  </a>{' '}
-                  / call <a href={`tel:${phone.tel}`}>{phone.display}</a>.
-                </>
-              ) : call ? (
-                <>
-                  {' '}
-                  or call <a href={`tel:${call.tel}`}>{call.display}</a>.
-                </>
-              ) : (
-                '.'
-              )}
+              Still have a question? {FACTS.reply} <FasterReply />
             </p>
             <Cta to={contactHref({ topic: 'question' })} kind="ghost" arrow>
               Ask a question

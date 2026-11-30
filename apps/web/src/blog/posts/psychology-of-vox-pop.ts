@@ -589,7 +589,7 @@ const post: Post = {
 
     `Where it breaks: reposting the same clip. Change the question and the shape each time, and keep only the element that repeats.`,
 
-    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- All seven in one video
     { type: 'h2', id: 'one-video', text: 'What do the seven effects look like in one video?', toc: 'All seven in one video' },
@@ -664,7 +664,7 @@ const post: Post = {
       items: [
         `**Consent first.** Tell people where the video will appear, get a signed release from everyone you feature, and have a lawyer check the release. No one under 18 appears without a parent's written consent.`,
         `**Real reactions only.** No staged stumbles, no planted answers, no actors passed off as passers-by.`,
-        `**Disclose connections.** If anyone in your vox pop is paid, works for you or was cast, [India's endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect a clear label such as "advertisement", "sponsored" or "paid promotion"[^dca-endorsements].`,
+        `**Disclose connections.** If anyone in your vox pop is paid, works for you or was cast, [India's endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect a clear label such as "advertisement", "sponsored" or "paid promotion"[^dca-endorsements].`,
         `**No claims a street answer can't carry.** ASCI, India's advertising self-regulator, says factual claims "should be capable of substantiation"[^asci-code]. A stranger's opinion doesn't substantiate a health or efficacy claim, so keep questions about habits and feelings.`,
         `**Close the loops you open.** A hook that promises a reveal must deliver one.`,
         `**Laugh with people, never at them.** A pratfall or a contradiction belongs to the participant. Cut it with respect, and drop any clip the person asks you to drop.`,
@@ -808,7 +808,7 @@ const post: Post = {
 
     { type: 'divider' },
 
-    `If you'd rather have the questions planned, the shoot run and the edit made for you, that's the work we do. See the format on your own brand first: scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).`,
+    `If you'd rather have the questions planned, the shoot run and the edit made for you, that's the work we do. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).`,
   ],
 
   faqs: [
@@ -994,9 +994,9 @@ const post: Post = {
     },
     {
       id: 'dca-endorsements',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS 5.7/E26: disclose material connections with "advertisement", "sponsored" or "paid promotion".',
     },

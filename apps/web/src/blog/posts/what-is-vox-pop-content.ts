@@ -696,16 +696,16 @@ const post: Post = {
       ordered: true,
       items: [
         '**Send the brief.** The objective, how your brand should show up and what every video must include.',
-        `**The trial.** We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Scope, the number of videos and any fee are confirmed in writing. Trial videos are for evaluation only and can't be published.`,
+        `**The trial.** We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.`,
         '**Feedback and a package.** Consolidated feedback through one point of contact, then a 5, 10 or 20 video package for one brand.',
-        '**Prepay and plan.** Before each shoot we lock the objective, products, audience and must-haves.',
+        "**Prepay and plan.** Sign the pilot agreement and pay the package in advance. If we carry on after the pilot, it's on a retainer: 3 months minimum, paid monthly at the prices on our [pricing page](/pricing). Taxes are extra. Before each shoot we lock the objective, products, audience and must-haves.",
         '**Shoot, edit, deliver.** One planned production cycle, usually 14 to 21 days, with minor revisions included. Usage rights transfer on full payment.',
       ],
     },
 
     `Packages start at 5 videos for ₹50,000 (₹10,000 a video), GST extra where applicable. Our guide to [what vox pop videos cost in India](/blog/vox-pop-video-cost-india) explains what goes into the price.`,
 
-    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     `If you keep one thing from this guide, keep the question. Before you think about cameras, hosts or streets, sit with this one: which two of your products would your customers argue about?`,
 
@@ -875,9 +875,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-know-hows',
-      title: 'Endorsement Know-hows! for celebrities, influencers and virtual influencers on social media platforms',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose material connections with labels such as "advertisement", "sponsored" or "paid promotion". CLAIMS E26 / 5.7.',
     },

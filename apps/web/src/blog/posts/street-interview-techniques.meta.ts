@@ -15,7 +15,7 @@ const meta: PostMeta = {
     'second question rule',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 31,
   author: {
     kind: 'person',

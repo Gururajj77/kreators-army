@@ -190,7 +190,7 @@ const post: Post = {
       text: 'The mirror is the moment a viewer sees someone like them on screen and thinks "that\'s exactly how I feel". The door is the brand, the link or the offer. Open the door first and the viewer files the video as an ad. That switch rarely flips back.',
     },
 
-    "Order matters more than polish, and Indian feeds show why. In PwC's 2024 survey of Indian shoppers, 77% said they discover new brands on social media and 81% check reviews there. Yet social media was their least-trusted channel, with privacy the main worry[^pwc-voice-2024]. Trust on the feed is thin, so a moment that looks like an ad has little to fall back on.",
+    "Order matters more than polish, and Indian feeds show why. In PwC's 2024 survey of Indian shoppers, 77% said they discover new brands on social media and 81% check reviews there. Yet social media was their least-trusted channel, with 76% worried about privacy and data sharing[^pwc-voice-2024]. Trust on the feed is thin, so a moment that looks like an ad has little to fall back on.",
 
     'Where each option tends to work:',
 
@@ -717,22 +717,22 @@ const post: Post = {
       ],
     },
 
-    { type: 'cta', text: 'Brief written? See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'Brief written? See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------- What happens next ----------
 
     { type: 'h2', id: 'after-you-send-it', text: 'What happens after you send the brief?', toc: 'What happens next' },
 
-    'We plan a short trial on your brand from it, usually 7 to 14 days, so you can see the format before you commit. Its scope, the number of trial videos and any fee are confirmed in writing first.',
+    'We plan a short trial on your brand from it, usually 7 to 14 days, so you can see the format before you commit. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
 
     {
       type: 'list',
       ordered: true,
       items: [
-        "**The trial.** We plan and shoot from your brief. Trial videos are for evaluation only, and can't be published or used in ads unless a paid engagement is confirmed in writing.",
+        "**The trial.** We plan and shoot from your brief. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.",
         '**Consolidated feedback.** You review the trial and send feedback through one main point of contact.',
         '**A package.** If you go ahead, you choose a 5, 10 or 20 video package for one brand.',
-        '**Pilot agreement and prepayment.** We sign a pilot agreement, and the full package fee is paid in advance.',
+        '**Pilot agreement and prepayment.** We sign a pilot agreement, and the full package fee is paid in advance. The pilot is a month to check we\'re a good fit. It isn\'t a retainer contract. If we carry on after the pilot, it\'s on a retainer: 3 months minimum, paid monthly at the prices on our [pricing page](/pricing). Taxes are extra.',
         '**Pre-production alignment.** Before each shoot we lock the nine points above. Your completed brief is the starting point.',
         '**Shoot, edit, deliver.** We produce the batch in one planned cycle, usually 14 to 21 days, with review checkpoints where useful and minor revisions included. Usage rights transfer on full payment.',
       ],
@@ -776,7 +776,7 @@ const post: Post = {
     },
     {
       q: "What's the difference between the brief and the pilot agreement?",
-      a: 'The brief is creative: objective, brand integration, viewer response, must-haves, brand guide and references. You send it before the trial. The pilot agreement is the contract for a paid package, covering the package, prepayment, delivery timelines and usage rights, which transfer on full payment. It is signed after you choose a package, and your completed brief becomes the starting point for pre-production.',
+      a: 'The brief is creative: objective, brand integration, viewer response, must-haves, brand guide and references. You send it before the trial. The pilot agreement is the contract for your first paid package, covering the package, prepayment, delivery timelines and usage rights, which transfer on full payment. It is signed after you choose a package, and your completed brief becomes the starting point for pre-production.',
     },
   ],
 
@@ -792,10 +792,10 @@ const post: Post = {
     {
       id: 'pwc-voice-2024',
       title: 'Voice of the Consumer Survey 2024, India (press release)',
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: '77% discover new brands on social media, 81% seek reviews there; social media is the least-trusted channel, with 76% concerned about privacy and data sharing (CLAIMS.md S17, E13).',
+      date: '2024-07-11',
+      note: '77% discover new brands on social media, 81% seek reviews there; social media is the least-trusted channel, with 76% concerned about privacy and data sharing (CLAIMS.md S17, E13). Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'vox-pop-vs-expert',
@@ -837,9 +837,9 @@ const post: Post = {
     },
     {
       id: 'dca-endorsement',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose material connections with terms such as "advertisement", "sponsored" or "paid promotion" (CLAIMS.md E26).',
     },
@@ -852,9 +852,9 @@ const post: Post = {
     },
     {
       id: 'beckers-walgrave',
-      title: 'How ordinary is the ordinary (wo)man on the street? An analysis of vox pop characteristics in television news',
-      url: 'https://informahealthcare.com/doi/abs/10.1080/17512786.2016.1223551',
-      publisher: 'Beckers et al., Journalism Practice 11',
+      title: 'How Ordinary is the Ordinary (Wo)man on the Street? An analysis of vox pop characteristics in television news',
+      url: 'https://doi.org/10.1080/17512786.2016.1223551',
+      publisher: 'Journalism Practice 11(8) (Kathleen Beckers)',
       date: '2017',
       note: '2,000 Flemish TV vox pops: representative of age and gender, not of ethnic minorities or people with disabilities; journalists hardly ever flag this (CLAIMS.md E07).',
     },

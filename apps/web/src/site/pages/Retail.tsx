@@ -6,7 +6,7 @@ import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble } from '../../components/chat';
 import { HeroCopy, Reveal, Seo } from '../../components/ui';
 import { FORMATS } from '../../lib/content';
-import { FormatActions, FormatIdeas, FormatTitle, Reel, useFormat, useLineOnView } from './FormatPage';
+import { FormatActions, FormatFaq, FormatIdeas, FormatTitle, Reel, useFormat, useLineOnView } from './FormatPage';
 
 // A real shelf: three bays, with reels of different heights standing on one plank, and a label hanging off the edge of each bay.
 
@@ -18,6 +18,13 @@ const NEXT = [
   { to: '/pricing', label: 'See packages and pricing' },
   { to: '/trial', label: 'How the trial works' },
   { to: '/blog/street-interview-marketing-playbooks', label: 'Guide: 10 street interview playbooks' },
+];
+
+/** (founder answer 17) The product brands' case studies (lib/caseStudies.ts): facts from the library and the brands' own sites, no results. */
+const CASES = [
+  { to: '/case-studies/waxys', label: 'Waxys: home fragrance' },
+  { to: '/case-studies/breadberry', label: 'BreadBerry: food and drink' },
+  { to: '/case-studies/clotrio', label: 'Clotrio: apparel' },
 ];
 
 /** Which videos stand in which bay. Whatever is not live is filled from the rest of the format's list, so a bay is never bare. */
@@ -109,11 +116,22 @@ export default function Retail() {
                 </Link>
               ))}
             </p>
+            <h3 className="eyebrow mt-8 mb-0">Case studies</h3>
+            <p className="tr-links fmt-next">
+              {CASES.map((l) => (
+                <Link key={l.to} to={l.to} className="tr-link">
+                  {l.label}
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              ))}
+            </p>
           </Reveal>
         </div>
       </section>
 
       <FormatIdeas content={content} />
+
+      <FormatFaq content={content} />
 
       {player.dialog}
     </>

@@ -19,7 +19,7 @@ import { TextArrow } from '../../components/TextArrow';
 // ---------- Scripted vs Vox pop: one stage, two worlds, a divider you can drag. ----------
 
 const SCRIPTED = ['Feels scripted', 'Reads as an ad', 'Gets scrolled past'];
-const VOXPOP = ['Real people, real reactions', 'Feels like a conversation', 'Built to stop the scroll'];
+const VOXPOP = ['Real strangers, never AI or paid actors', 'Feels like a conversation', 'Built to stop the scroll'];
 
 /** The real reels on the vox pop side. The middle one, cut in half by the divider at rest, is the one that comes alive: the hero's own video, from the library. */
 const REACTIONS = [
@@ -369,11 +369,11 @@ const PRICE_LINE = `${PRICE_PARTS.slice(0, -1).join(', ')} or ${PRICE_PARTS[PRIC
 
 const REASONS: { Glyph: LucideIcon; title: string; body: string; link?: { label: string; to: string } }[] = [
   { Glyph: IndianRupee, title: 'Prices on the website', body: `${PRICE_LINE}. GST extra.`, link: { label: 'See pricing', to: '/pricing' } },
-  { Glyph: Eye, title: 'See it on your brand first', body: 'A short trial on your own brand, usually in 7 to 14 days, before you buy a package.', link: { label: 'How the trial works', to: '/trial' } },
+  { Glyph: Eye, title: 'A free trial first', body: 'A free trial on your own brand, usually 1 to 3 videos in 7 to 14 days, before you buy a package.', link: { label: 'How the trial works', to: '/trial' } },
   { Glyph: Users, title: 'One team does it all', body: 'We plan the questions, pick and approach the people, run the interviews, film with pro framing and sound, and edit for the feed.' },
   { Glyph: CalendarClock, title: 'One planned batch', body: 'We make your videos in one planned cycle, usually 14 to 21 days, with check-ins where useful.' },
   { Glyph: Shuffle, title: 'Variety by design', body: 'Eleven ways to set up a moment, and we take care not to repeat a question in a batch.', link: { label: 'How we work', to: '/how-we-work' } },
-  { Glyph: BadgeCheck, title: 'Yours to post', body: 'Usage rights pass to you on full payment. Use the videos on your own brand channels, including ads, on the terms of your pilot agreement.' },
+  { Glyph: BadgeCheck, title: 'Yours to post', body: 'Usage rights included on full payment, including ads. Use the videos on your own brand channels, on the terms of your signed agreement.' },
 ];
 
 function Reasons() {
@@ -384,7 +384,7 @@ function Reasons() {
           <h2 id="wk-why-h" className="h2">
             Why brands pick {SITE.name}
           </h2>
-          <p className="lead">Prices on the website, a trial on your brand first, and one team from the question to the final cut.</p>
+          <p className="lead">Prices on the website, a free trial on your brand first, and one team from the question to the final cut.</p>
         </Reveal>
         <ol className="wk-why-grid">
           {REASONS.map(({ Glyph, title, body, link }, i) => (
@@ -420,7 +420,10 @@ function Reasons() {
 export default function WhyKreators() {
   return (
     <>
-      <Seo title="Why Kreators" description="Most influencer and creator videos feel scripted. Kreators.Army takes the conversation to the street and films real reactions to what you sell." />
+      <Seo
+        title="Why brands pick us for vox pop"
+        description="Real strangers, never AI or paid actors. Prices on the website, a free trial on your brand first, and one team from the question to the final cut."
+      />
 
       <section className="wk-top">
         <div className="ground" aria-hidden />
@@ -433,7 +436,7 @@ export default function WhyKreators() {
                 We take it to the <span className="g-word">street</span>
               </>
             }
-            lead="Most influencer and creator videos today feel scripted. So, we do the opposite."
+            lead="Scripted creator videos are starting to look the same. So we go the other way: strangers on the street, answering in their own words, with nothing read from a script."
           />
           <Compare />
         </div>
@@ -443,7 +446,11 @@ export default function WhyKreators() {
 
       <section className="section wk-case">
         <div className="wrap wk-case-in">
-          <SectionHead center={false} title="Not another editing agency" lead="We take the conversation to the street and film real reactions to what you sell." />
+          <SectionHead
+            center={false}
+            title="Not another editing agency"
+            lead="Anyone can hold a mic on a street corner. The hard part is the question, the people and the edit. We plan all three, then film real reactions to what you sell."
+          />
           <Reveal className="wk-case-side">
             <dl className="wk-figures">
               {IMPACT.map((s) => (
@@ -492,7 +499,13 @@ export default function WhyKreators() {
                 real people, enough variety on the street and the best moments built into the&nbsp;edit.
               </p>
             </blockquote>
-            <p className="wk-quote-who">From working with brands such as Hackdaily, CircleStore and others across consumer categories.</p>
+            <p className="wk-quote-who">
+              From working with brands such as Hackdaily, CircleStore and others across consumer categories.{' '}
+              <Link to="/case-studies" className="wk-why-link">
+                Read the case studies
+                <TextArrow />
+              </Link>
+            </p>
             </Tile>
           </Reveal>
         </div>

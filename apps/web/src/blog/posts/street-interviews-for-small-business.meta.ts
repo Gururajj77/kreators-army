@@ -14,7 +14,7 @@ const meta: PostMeta = {
     'monthly content plan small business',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 30,
   author: {
     kind: 'person',

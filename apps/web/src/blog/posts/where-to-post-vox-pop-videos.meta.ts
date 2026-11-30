@@ -16,7 +16,7 @@ const meta: PostMeta = {
     'short-form video platforms india',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 29,
   author: {
     kind: 'person',

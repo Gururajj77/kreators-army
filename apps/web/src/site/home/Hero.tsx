@@ -1,12 +1,11 @@
-import type { Video } from '@kreators/shared';
-import { Star } from 'lucide-react';
+import { formatInr, type Video } from '@kreators/shared';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { Character, castLookAt, type CastId, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { FrameDeck, StoryRing, WALL_DEAL, deckOrder, usePhone } from '../../components/frames';
 import { Street } from '../../components/street';
 import { Cta, PrimaryCta } from '../../components/ui';
-import { BRANDS, HERO, IMPACT, RESULTS_NOTE, SITE, type CastLineKey } from '../../lib/content';
+import { BRANDS, HERO, IMPACT, OUTPUT, PACKAGES, RESULTS_NOTE, type CastLineKey, type Stat } from '../../lib/content';
 
 // The hero stands on the street (V2-SPEC 5.2, visual §1.3): the copy on the left, and on the right the reel deck on the footpath's back edge with the
 // four around it, Sochu and Gola further back, Bolu and Tiko in front. The deck paints HERO.poster before /api/videos answers, so the preloaded poster
@@ -15,7 +14,11 @@ import { BRANDS, HERO, IMPACT, RESULTS_NOTE, SITE, type CastLineKey } from '../.
 
 const INTRO_KEY = 'kreators-hero-seen';
 
-const figure = IMPACT[0];
+/** The proof row's figures (follow-up 2, 2026-11-30): the views, then what the studio has made (content OUTPUT). The old creators count and
+ *  star rating were not true and are gone. */
+const FIGURES = [IMPACT[0], ...OUTPUT].filter((s): s is Stat => s !== undefined);
+/** The smallest package: the hero's price anchor. */
+const FROM = PACKAGES[0];
 
 // Real logos first and letter discs after them, so the row reads as clients, not initials. Stable, so the order in content.ts holds within each group.
 const PROOF_BRANDS = [...BRANDS].sort((a, b) => Number(!a.logo) - Number(!b.logo));
@@ -31,22 +34,15 @@ function firstVisit() {
 function Proof() {
   return (
     <dl className="proof">
-      {figure && (
-        <div className="proof-item">
-          <dt>{figure.label}</dt>
+      {FIGURES.map((f) => (
+        <div key={f.label} className="proof-item">
+          <dt>{f.label}</dt>
           <dd className="proof-figure">
-            {figure.end}
-            {figure.suffix}
+            {f.end}
+            {f.suffix}
           </dd>
         </div>
-      )}
-      <div className="proof-item">
-        <dt>{SITE.rating.creators}</dt>
-        <dd className="proof-figure">
-          <Star className="proof-star" aria-hidden />
-          {SITE.rating.score}
-        </dd>
-      </div>
+      ))}
       <div className="proof-item proof-brands">
         <dt>
           Trusted by<span className="proof-word"> brands</span>
@@ -163,8 +159,10 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
           <h1 className="display-md" style={rise(1)}>
             Turning real <span className="g-word">reactions</span> into brand content
           </h1>
+          {/* (founder answer 9) The price anchor and the free trial in the lead; no city in the hero. */}
           <p className="lead hero-lead" style={rise(2)}>
-            We take your question to the street, real people answer on camera, and we build the strongest moments into short-form videos.
+            We take your question to the street, real people answer on camera, and we cut the best moments into short videos. Packages start at{' '}
+            {formatInr(FROM.fee)} for {FROM.videos} videos, after a free trial on your own brand.
           </p>
           <div className="hero-actions" style={rise(3)} onPointerOver={onAction}>
             <PrimaryCta size="lg" className="hero-cta" />

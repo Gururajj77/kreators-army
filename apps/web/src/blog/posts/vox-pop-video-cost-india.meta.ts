@@ -15,8 +15,8 @@ const meta: PostMeta = {
     'video production cost india reels',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
-  readingMinutes: 24,
+  dateModified: '2026-11-30',
+  readingMinutes: 25,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

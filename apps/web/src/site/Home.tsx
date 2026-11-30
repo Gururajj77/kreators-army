@@ -43,7 +43,7 @@ export function Home() {
 
   return (
     <>
-      <Seo description="Street interview (vox pop) videos for D2C brands. We take your question to the street and turn real reactions into short videos for Reels, Shorts and more." />
+      <Seo description="Vox pop street interview videos for D2C brands: real people, real reactions, cut for Reels and Shorts. From ₹50,000 for 5 videos, after a free trial." />
       <Hero videos={data} onOpen={open} paused={viewing} />
       <Work videos={videos} loading={isPending} failed={isError} onRetry={() => void refetch()} onOpen={open} />
       <WhyUs />

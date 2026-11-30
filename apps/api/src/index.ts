@@ -5,6 +5,7 @@ import { secureHeaders } from 'hono/secure-headers';
 import type { AppEnv, Env } from './env';
 import { blockedPath, NOINDEX, originAllowed, PAGE_HEADERS } from './headers';
 import { errorBody, HttpError } from './http';
+import { runLeadHousekeeping } from './leadPipeline';
 import { serveMedia } from './media';
 import { servePoster } from './posters';
 import { servePreview } from './previews';
@@ -111,4 +112,17 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
   return withPageHeaders(await env.ASSETS.fetch(req));
 }
 
-export default { fetch: handle };
+/**
+ * The cron trigger (wrangler.jsonc "triggers"): once a day, the enquiry housekeeping of src/leadPipeline.ts. It deletes untouched partial
+ * leads 180 days after their last save and repairs the stage of any row an older Worker moved. The counts go to the log, never a row's text.
+ */
+async function scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+  ctx.waitUntil(
+    runLeadHousekeeping(env.DB).then(
+      (r) => console.log(`lead housekeeping: ${r.deletedPartials} partial lead(s) deleted, ${r.syncedStages} stage(s) repaired`),
+      (err: unknown) => console.error('lead housekeeping failed', err instanceof Error ? `${err.name}: ${err.message}` : 'error'),
+    ),
+  );
+}
+
+export default { fetch: handle, scheduled };

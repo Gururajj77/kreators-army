@@ -476,7 +476,7 @@ const post: Post = {
 
     'Why does an unpolished reaction matter so much? Partly because of how people weigh ordinary voices. In [a 2022 experiment with TV news items](https://www.degruyterbrill.com/document/doi/10.1515/commun-2019-0186/html)[^vox-pop-vs-expert], viewers rated vox pops as less trustworthy than an expert quoting a poll. Yet the vox pops moved their personal opinions more.',
 
-    "We'd argue that only holds while the reaction is real. A participant you coach, or a moment you prompt too hard, stops being a reaction. If anyone in your video is paid to appear, works for you or was cast, [India's endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf)[^endorsement-guidelines] expect you to say so clearly.",
+    "We'd argue that only holds while the reaction is real. A participant you coach, or a moment you prompt too hard, stops being a reaction. If anyone in your video is paid to appear, works for you or was cast, [India's endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527)[^endorsement-guidelines] expect you to say so clearly.",
 
     { type: 'h2', id: 'step-6-edit', text: 'Step 6: The edit' },
 
@@ -662,9 +662,9 @@ const post: Post = {
       ordered: true,
       items: [
         '**Send the brief.** The objective, how your brand should show up and what every video must include.',
-        '**The trial.** We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Scope, the number of videos and any fee are confirmed in writing.',
+        '**The trial.** We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
         '**Feedback and a package.** Consolidated feedback through one point of contact, then a 5, 10 or 20 video package for one brand.',
-        '**Prepay and plan.** Sign the pilot agreement and pay the package in advance. Before each shoot we lock the objective, products, audience and must-haves.',
+        '**Prepay and plan.** Sign the pilot agreement and pay the package in advance. The pilot is a month to check we\'re a good fit. It isn\'t a retainer contract. If we carry on after the pilot, it\'s on a retainer: 3 months minimum, paid monthly at the prices on our [pricing page](/pricing). Taxes are extra. Before each shoot we lock the objective, products, audience and must-haves.',
         '**Shoot, edit, deliver.** We produce the batch in one planned cycle, usually 14 to 21 days, with review checkpoints where useful and minor revisions included. Usage rights transfer on full payment.',
       ],
 
@@ -718,7 +718,7 @@ const post: Post = {
     {
       id: 'impro-glossary',
       title: 'Improv glossary',
-      url: 'https://www.hooplaimpro.com/?p=1866',
+      url: 'https://www.hooplaimpro.com/improv-glossary.html',
       publisher: 'Hoopla Impro',
       note: 'Status, offers and blocking as improv terms, from Keith Johnstone, Impro (1979). CLAIMS.md R15.',
     },
@@ -747,9 +747,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-guidelines',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose any material connection with labels such as advertisement, sponsored or paid promotion. CLAIMS.md E26.',
     },

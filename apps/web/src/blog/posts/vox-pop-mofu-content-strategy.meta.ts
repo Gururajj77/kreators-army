@@ -8,7 +8,7 @@ const meta: PostMeta = {
   primaryQuery: 'mofu content',
   secondaryQueries: ['middle of funnel content ideas', 'mofu video content', 'consideration stage content', 'mofu content examples', 'two answer rule interview'],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 30,
   author: {
     kind: 'person',

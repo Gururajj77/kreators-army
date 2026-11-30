@@ -6,7 +6,7 @@ import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble } from '../../components/chat';
 import { HeroCopy, SectionHead, Seo, Tile, TileBody } from '../../components/ui';
 import { FORMATS, LOCK_LIST } from '../../lib/content';
-import { FormatActions, FormatIdeas, FormatTitle, VideoDeck, useFormat, useLineOnView } from './FormatPage';
+import { FormatActions, FormatFaq, FormatIdeas, FormatTitle, VideoDeck, useFormat, useLineOnView } from './FormatPage';
 
 // A run of show: three beats down one spine. The spine fills as you scroll, from CSS alone, and just sits lit when animations are paused. Each beat's
 // video is a deck of posters (M8); Tiko hosts with the tally light on.
@@ -144,6 +144,8 @@ export default function Events() {
       </section>
 
       <FormatIdeas content={content} />
+
+      <FormatFaq content={content} />
 
       {player.dialog}
     </>

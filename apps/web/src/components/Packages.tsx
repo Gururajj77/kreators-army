@@ -129,7 +129,7 @@ export function PackageCards({ compact = false, className }: { compact?: boolean
       </div>
       {/* (KA-32) Why every package's button asks for a trial. A sibling of the grid, never a cell of it: the cards' tones count .pkg children. */}
       <p className="pkgs-trial">
-        Your first package starts with a trial on your own brand.{' '}
+        Your first package starts with a free trial on your own brand.{' '}
         <Link to="/trial" className="pkgs-trial-link">
           How the trial works<TextArrow />
         </Link>

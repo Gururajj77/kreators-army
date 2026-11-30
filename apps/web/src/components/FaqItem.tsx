@@ -1,7 +1,8 @@
 import { useRef, type SyntheticEvent } from 'react';
 import { Link } from 'react-router';
-import type { Faq, FaqGroup } from '../lib/content';
+import { TRIAL_TERMS_HREF, type Faq, type FaqGroup } from '../lib/content';
 import { tieLast } from '../lib/typo';
+import { linkFacts } from './FactText';
 
 /**
  * (KA-30) Where each FAQ group leads on: the page that covers it. /faq shows one per group, and every answer page shows its group's.
@@ -30,6 +31,8 @@ const GUIDE = {
   vary: { slug: 'eleven-ways-to-vary-a-vox-pop-batch', title: 'Eleven ways to vary a vox pop batch' },
   techniques: { slug: 'street-interview-techniques', title: 'Street interview techniques: 10 frameworks with scripts' },
   where: { slug: 'where-to-post-vox-pop-videos', title: 'Where to post vox pop videos: a platform guide' },
+  consent: { slug: 'street-interview-consent-india', title: 'Filming street interviews in India: consent and releases' },
+  vsUgc: { slug: 'vox-pop-vs-ugc', title: 'Vox pop vs UGC vs testimonials: which should you use?' },
 } satisfies Record<string, Guide>;
 
 /** (KA-30) Each group's guide, unless the answer has a closer one below. */
@@ -51,6 +54,19 @@ const ANSWER_GUIDE: Record<string, Guide> = {
   'how-long-is-each-video': GUIDE.edit,
   'will-every-video-look-different': GUIDE.vary,
   'where-can-i-use-the-videos': GUIDE.where,
+  // (growth round 2) The founder's answers of 2026-11-30.
+  'do-people-agree-to-be-filmed': GUIDE.consent,
+  'are-these-real-people': GUIDE.vsUgc,
+  'what-is-not-included': GUIDE.cost,
+  'can-i-get-a-refund': GUIDE.cost,
+  'do-you-work-with-small-brands': GUIDE.cost,
+  'how-do-we-keep-control-of-the-message': GUIDE.brief,
+  'does-our-founder-need-to-be-good-on-camera': GUIDE.techniques,
+};
+
+/** (post-gate N5) An answer that points at a page section gets that link beside it (founder answer 3: the trial restriction links to the Terms). */
+export const ANSWER_LINK: Record<string, { to: string; label: string }> = {
+  'can-i-post-the-trial-video': { to: TRIAL_TERMS_HREF, label: 'Read section 4 of our Terms' },
 };
 
 /** The one blog guide an answer page links to, as its title and href. */
@@ -66,6 +82,7 @@ export function faqGuide(faq: Faq): { title: string; to: string } {
  */
 export function FaqItem({ faq, open, name, onOpen, id }: { faq: Faq; open?: boolean; name?: string; onOpen?: (answer: HTMLElement) => void; id?: string }) {
   const answer = useRef<HTMLParagraphElement>(null);
+  const extra = ANSWER_LINK[faq.slug];
   const onToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
     if (e.currentTarget.open && answer.current) onOpen?.(answer.current);
   };
@@ -77,7 +94,12 @@ export function FaqItem({ faq, open, name, onOpen, id }: { faq: Faq; open?: bool
       </summary>
       <div className="faqi-a">
         <div className="faqi-a-in">
-          <p ref={answer}>{tieLast(faq.a)}</p>
+          <p ref={answer}>{linkFacts(tieLast(faq.a))}</p>
+          {extra && (
+            <Link to={extra.to} className="faqi-link mr-5">
+              {extra.label}
+            </Link>
+          )}
           <Link to={`/faq/${faq.slug}`} className="faqi-link">
             Link to this answer<span className="sr-only">: {faq.q}</span>
           </Link>

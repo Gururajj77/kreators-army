@@ -13,6 +13,7 @@ import { ChipRail } from '../components/tabs';
 import { withArrows } from '../components/TextArrow';
 import { Seo } from '../components/ui';
 import '../styles/admin.css';
+import './pipeline.css';
 import { AdminApiError, adminApi, enableSessionSheet, keys, useAdminUi } from './api';
 import { Modal, SplitButton, Spinner, inField } from './bits';
 import { EnquiriesScreen } from './EnquiriesScreen';
@@ -22,6 +23,7 @@ import { LockScreen, type PassState } from './LockScreen';
 import { startAuto } from './mediaGen/auto';
 import { MediaGenChip, MediaGenPanel } from './mediaGen/MediaGenControl';
 import { stop as stopMedia } from './mediaGen/runner';
+import { ReportsScreen } from './ReportsScreen';
 import { SessionSheet } from './SessionSheet';
 import { Toasts, toast } from './Toasts';
 import { VideosScreen } from './VideosScreen';
@@ -120,8 +122,9 @@ function Shell({
   const [shortcuts, setShortcuts] = useState(false);
   const newLeads = useQuery({
     queryKey: keys.leads({ counts: true }),
-    queryFn: () => adminApi.leads({ status: 'new', limit: 1 }),
-    select: (d) => d.counts.new,
+    queryFn: () => adminApi.leads({ stage: 'new', limit: 1 }),
+    // (lead pipeline) Sent enquiries still in New.
+    select: (d) => d.stages?.new ?? d.counts.new,
     staleTime: 30_000,
   });
 
@@ -186,6 +189,7 @@ function Shell({
               { to: '/admin/videos', label: 'Videos' },
               { to: '/admin/import', label: 'Import' },
               { to: '/admin/enquiries', label: 'Enquiries', count: count > 0 ? count : undefined },
+              { to: '/admin/reports', label: 'Reports' },
             ]}
           />
           <MediaGenChip />
@@ -220,6 +224,7 @@ function Shell({
           <Route path="videos/*" element={<VideosScreen />} />
           <Route path="import" element={<ImportScreen />} />
           <Route path="enquiries/*" element={<EnquiriesScreen />} />
+          <Route path="reports/*" element={<ReportsScreen />} />
           <Route path="*" element={<Navigate to="/admin/videos" replace />} />
         </Routes>
       </main>

@@ -161,7 +161,8 @@ const RAIL = 6;
 /** The bento's frames are 9:16: vertical reels before landscape ones, posters first within each. */
 const bentoTier = (v: Video) => (v.aspect === 'landscape' ? 2 : 0) + posterFirst(v);
 
-// (work16) Phones show two reels in the bento and move the third to the head of the rail, and put the results note under the stats row.
+// (work16) Phones put the results note under the stats row. (growth round 2, founder answer 13) Phones show no reels in the bento: its reels were
+// the same size as the rail's cards right under them, so they lead the rail instead (one row of reels, not two) and the bento is the stats row.
 const PHONE = '(max-width: 734px)';
 const onPhoneChange = (cb: () => void) => {
   const q = matchMedia(PHONE);
@@ -172,7 +173,7 @@ const usePhone = () => useSyncExternalStore(onPhoneChange, () => matchMedia(PHON
 
 export function Work({ videos, loading, failed, onRetry, onOpen }: { videos: Video[]; loading: boolean; failed: boolean; onRetry: () => void; onOpen: (v: Video) => void }) {
   const phone = usePhone();
-  const slots = phone ? 2 : SLOTS.length;
+  const slots = phone ? 0 : SLOTS.length;
   // (r18) This page load's random order (the same on every render of the visit, new on each load), so every reel gets its turn here. The bento's
   // three frames are 9:16, so vertical reels with a poster take them first (a landscape one would be cropped, a posterless one is a blank card);
   // the rail gets the rest in the same order, posters first.
@@ -182,19 +183,16 @@ export function Work({ videos, loading, failed, onRetry, onOpen }: { videos: Vid
   const pool = useMemo(() => randomPool(videos, SLOTS.length + RAIL, 'work', videos, bentoTier), [videos]);
   const mixed = useMemo(() => shuffleForLoad(pool, 'work', { tier: bentoTier }), [pool]);
   const order = [...mixed];
-  // The hero's front reel (the same random deck, deckOrder) never opens the bento. (homefix17) Phones: the hero has just shown it alone, so the two
-  // bento reels are the next ones and that reel leads the rail; wider screens move it to the bento's second frame.
+  // The hero's front reel (the same random deck, deckOrder) never opens the bento, or the phone's rail: it moves to the second frame.
   const heroFront = deckOrder(videos)[0];
   const heroAt = heroFront ? order.indexOf(heroFront) : -1;
-  if (phone && heroAt >= 0 && heroAt < slots && order.length > slots) order.splice(slots, 0, ...order.splice(heroAt, 1));
-  else if (!phone && heroAt === 0 && order.length > 1) order.splice(1, 0, ...order.splice(0, 1));
+  if (heroAt === 0 && order.length > 1) order.splice(1, 0, ...order.splice(0, 1));
   const picks = order.slice(0, SLOTS.length);
   const reels = picks.slice(0, slots);
-  // Phones: the third pick (the hero's front reel, when it was moved) leads the rail, then the rail's usual six.
+  // Phones: the three picks lead the rail, then the rail's usual six.
   const rest = useMemo(() => shuffleForLoad(pool, 'work', { tier: posterFirst }), [pool]);
   const rail = [...picks.slice(slots), ...rest.filter((v) => !picks.includes(v)).slice(0, RAIL)];
-  const [first] = reels;
-  const empty = !loading && !first;
+  const empty = !loading && picks.length === 0;
 
   return (
     <section id="work" className="work-section">
@@ -204,9 +202,10 @@ export function Work({ videos, loading, failed, onRetry, onOpen }: { videos: Vid
             center={false}
             eyebrow="Work"
             title="Content people actually watch"
-            lead={'Vox pop means "voice of the people": short street interviews made for Reels, Shorts and every short-form feed.'}
+            lead={'Vox pop means "voice of the people": real people answering one good question, cut into short videos for Reels, Shorts and every short-form feed.'}
             action={
-              <Cta to="/video-library" kind="ghost" arrow>
+              // Phones hide this one (home.css): the hero's "Browse video library" is a screen above and the rail ends on "View more work".
+              <Cta to="/video-library" kind="ghost" arrow className="work-head-more">
                 View more work
               </Cta>
             }

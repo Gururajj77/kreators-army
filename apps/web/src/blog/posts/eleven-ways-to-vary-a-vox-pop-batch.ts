@@ -813,7 +813,7 @@ const post: Post = {
 
     'We control the question, the setup, who we approach, the follow-up and the edit. We can\'t control exactly how a stranger will respond in the moment. Mixing mechanisms is how we create more chances for a good one, and [how we work](/how-we-work#variety) explains the rest.',
 
-    'If you\'d like to see the format on your own brand first, request a trial video. Scope, the number of trial videos and any fee are confirmed in writing.',
+    'If you\'d like to see the format on your own brand first, request a trial video. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
   ],
 
   faqs: [
@@ -907,7 +907,7 @@ const post: Post = {
     {
       id: 'improv-offers',
       title: 'Improv Glossary',
-      url: 'https://www.hooplaimpro.com/?p=1866',
+      url: 'https://www.hooplaimpro.com/improv-glossary.html',
       publisher: 'Hoopla Impro',
       note: 'CLAIMS.md R15 (verified): offers and blocking, from Keith Johnstone, Impro (1979).',
     },

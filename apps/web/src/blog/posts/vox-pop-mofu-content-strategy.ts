@@ -178,11 +178,11 @@ const post: Post = {
       ],
     },
 
-    "Indian shoppers show the gap clearly. In [PwC's 2024 survey of Indian shoppers](https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), 77% said they discover new brands on social media and 81% check reviews there. Yet social media was their least-trusted channel[^pwc-india-2024].",
+    "Indian shoppers show the gap clearly. In [PwC's 2024 survey of Indian shoppers](https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), 77% said they discover new brands on social media and 81% check reviews there. Yet social media was their least-trusted channel[^pwc-india-2024].",
 
     'People check you out in the place they trust least.',
 
-    "There's a money reason too. As [Forbes India put it in February 2026](https://www.thirdeyesight.in/?p=6940), India's D2C brands have moved from rapid scale-up to discipline: margins, repeat purchases and a path to profit[^forbes-india-d2c]. Paid reach gets more expensive whenever more brands bid for the same audience. A brand that can't keep buying its way past the middle has to build one.",
+    "There's a money reason too. As [Forbes India put it in February 2026](https://www.forbesindia.com/article/enterprise/startups/indias-d2c-journey-after-a-rapid-scale-up-why-its-now-all-about-discipline/2991796/1), India's D2C brands have moved from rapid scale-up to discipline: margins, repeat purchases and a path to profit[^forbes-india-d2c]. Paid reach gets more expensive whenever more brands bid for the same audience. A brand that can't keep buying its way past the middle has to build one.",
 
     // ---------------------------------------------------------------- 3
     { type: 'h2', id: 'the-messaging-gap', text: 'What is a messaging gap, and how do you find yours?', toc: 'The messaging gap' },
@@ -614,7 +614,7 @@ const post: Post = {
 
     'For a very small team, [street interviews for small businesses](/blog/street-interviews-for-small-business) stretches the same habit into a 30-day system, with one city lens a month.',
 
-    { type: 'cta', text: "If you'd rather hand over the street part, we plan the questions and follow-ups, run the shoot and edit every cut. See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing." },
+    { type: 'cta', text: "If you'd rather hand over the street part, we plan the questions and follow-ups, run the shoot and edit every cut. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start." },
 
     // ---------------------------------------------------------------- 9
     { type: 'h2', id: 'approaching-strangers', text: 'How do you approach strangers without feeling awkward?', toc: 'Approaching strangers' },
@@ -654,7 +654,7 @@ const post: Post = {
       items: [
         "India's data protection rules [are coming into force in phases through 2027](https://www.theweek.in/wire-updates/business/2025/11/14/del148-biz-dpdp-rules-ld-govt.html)[^dpdp-rules], so check your release form with a lawyer.",
         "Don't film anyone under 18 without a parent's written consent.",
-        "If anyone on camera is paid, works for you or was cast, [India's endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect you to say so clearly[^endorsement].",
+        "If anyone on camera is paid, works for you or was cast, [India's endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect you to say so clearly[^endorsement].",
         "Bengaluru's Namma Metro needs prior permission for shoots[^bmrcl], and malls are private property, so ask first. [Consent and releases for street interviews](/blog/street-interview-consent-india) covers the detail.",
       ],
     },
@@ -729,7 +729,7 @@ const post: Post = {
 
     'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands. We plan the questions and follow-ups, choose and approach the people, run the shoot and edit the batch for short-form feeds.',
 
-    "If you'd like to see a street interview built around your buyers' doubts first, [request a trial video](/contact). Scope, the number of trial videos and any fee are confirmed in writing.",
+    "If you'd like to see a street interview built around your buyers' doubts first, [request a trial video](/contact). Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start.",
   ],
 
   faqs: [
@@ -795,16 +795,16 @@ const post: Post = {
     {
       id: 'pwc-india-2024',
       title: "PwC's Voice of the Consumer Survey 2024 (India): press release",
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: '77% discover brands on social media, 81% seek reviews there, least-trusted channel (CLAIMS S17).',
+      date: '2024-07-11',
+      note: '77% discover brands on social media, 81% seek reviews there, least-trusted channel (CLAIMS S17). Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'forbes-india-d2c',
       title: "India's D2C journey: After a rapid scale-up, why it's now all about discipline",
-      url: 'https://www.thirdeyesight.in/?p=6940',
-      publisher: 'Forbes India (Samar Srivastava), syndicated by Third Eyesight',
+      url: 'https://www.forbesindia.com/article/enterprise/startups/indias-d2c-journey-after-a-rapid-scale-up-why-its-now-all-about-discipline/2991796/1',
+      publisher: 'Forbes India (Samar Srivastava)',
       date: '2026-02-27',
       note: 'D2C moved from rapid scale-up to discipline: margins, repeat purchases, profit (CLAIMS S07).',
     },
@@ -857,9 +857,9 @@ const post: Post = {
     },
     {
       id: 'endorsement',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose material connections with "advertisement", "sponsored" or "paid promotion" (CLAIMS E26).',
     },

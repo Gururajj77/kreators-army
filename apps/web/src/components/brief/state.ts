@@ -2,11 +2,11 @@ import {
   BRIEF_LIMITS,
   BRIEF_STEP_TITLES,
   LEAD_EMAIL,
-  INTEGRATION_LABELS,
-  MUST_HAVE_LABELS,
-  OBJECTIVE_LABELS,
   PACKAGE_LABELS,
   emptyBrief,
+  integrationAnswer,
+  mustHavesAnswer,
+  objectiveAnswer,
   isHttpUrl,
   isPhone,
   validateBrief,
@@ -342,12 +342,10 @@ export const answered = {
   5: (d: Draft) => d.refs.some((r) => r.trim()) || Boolean(d.guide.trim()) || Boolean(d.message.trim()),
 };
 
-export const objectiveText = (d: Draft) =>
-  d.objective ? `${OBJECTIVE_LABELS[d.objective]}${d.objective === 'other' && d.objectiveOther.trim() ? `: ${d.objectiveOther.trim()}` : ''}` : '';
-export const integrationText = (d: Draft) =>
-  d.integration ? `${INTEGRATION_LABELS[d.integration]}${d.integration === 'other' && d.integrationOther.trim() ? `: ${d.integrationOther.trim()}` : ''}` : '';
-export const mustHavesText = (d: Draft) =>
-  d.mustHaves.map((m) => (m === 'other' && d.mustHavesOther.trim() ? `${MUST_HAVE_LABELS[m]}: ${d.mustHavesOther.trim()}` : MUST_HAVE_LABELS[m])).join(', ');
+// (alerts) The wording lives in @kreators/shared, so the email alert (apps/api src/alerts.ts) says exactly what this review shows.
+export const objectiveText = (d: Draft) => objectiveAnswer(d.objective, d.objectiveOther);
+export const integrationText = (d: Draft) => integrationAnswer(d.integration, d.integrationOther);
+export const mustHavesText = (d: Draft) => mustHavesAnswer(d.mustHaves, d.mustHavesOther);
 
 /** The answers as plain lines, for the email fallback when sending fails. */
 export function summary(mode: Mode, draft: Draft, intent: Intent): string {

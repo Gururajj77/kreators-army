@@ -6,11 +6,13 @@ import { Character, type CharacterHandle } from '../../cast';
 import { BRAND_GUIDE_COVERS, BRAND_GUIDE_TITLE } from '../../components/brief/copy';
 import { sayPatiently, useOnView } from '../../components/brief/onView';
 import { CastBubble, useCastLine } from '../../components/chat';
+import { FasterReply } from '../../components/FactText';
 import { VideoFrame } from '../../components/frames';
 import { Street } from '../../components/street';
 import { Cta, HeroCopy, PrimaryCta, Reveal, SectionHead, Seo } from '../../components/ui';
 import { EditTimeline } from '../../components/visuals';
-import { HERO, PILOT_FOOTNOTE, PILOT_STEPS } from '../../lib/content';
+import { FACTS, HERO, PILOT_FOOTNOTE, PILOT_STEPS, TRIAL_TERMS_HREF } from '../../lib/content';
+import '../../styles/pages-f.css';
 import { useVideos } from '../../lib/queries';
 import { heroVideo } from '../../lib/videoFind';
 
@@ -48,16 +50,17 @@ function Hero() {
           eyebrow="The trial"
           title={
             <>
-              See it on your <span className="g-word">own</span> brand first
+              See it on your <span className="g-word">own</span> brand, free
             </>
           }
-          lead="A short test run on your own brand, so you can judge the format before you buy a package."
+          lead="A short trial on your own brand, so you can judge the format before you buy a package. Most trials are 1 to 3 videos, made in 7 to 14 days. It's free, and it doesn't commit you to anything."
         >
           <PrimaryCta size="lg" />
           <Cta to="#brief" kind="ghost" size="lg">
             What goes in the brief
           </Cta>
         </HeroCopy>
+        <QuietLine />
       </div>
       <Street variant="band" className="tr-street">
         <span className="street-stand tr-bolu">
@@ -70,11 +73,21 @@ function Hero() {
   );
 }
 
+/** (founder answers 6 and 10) The quiet second way in, under the hero's actions: when we reply and (follow-up 2, 2026-11-30) the faster way, email or
+ *  WhatsApp. The faster-reply line carries the WhatsApp link, so "Prefer WhatsApp? Message us." is folded into it. The primary action is unchanged. */
+function QuietLine() {
+  return (
+    <p className="quiet-line">
+      {FACTS.reply} <FasterReply />
+    </p>
+  );
+}
+
 // ---------- What the trial is ----------
 
 const WHAT: { Glyph: LucideIcon; title: string; body: string }[] = [
-  { Glyph: Frame, title: 'A short test run', body: 'A look at the format on your own brand, before any package. It usually takes 7 to 14 days.' },
-  { Glyph: FileSignature, title: 'Agreed in writing', body: 'The scope, the number of trial videos and any trial fee are confirmed in writing between us.' },
+  { Glyph: Frame, title: 'Free, and short', body: 'Most trials are 1 to 3 videos on your own brand, usually ready in 7 to 14 days. The trial is free unless we agree otherwise in writing before it starts.' },
+  { Glyph: FileSignature, title: 'Agreed in writing', body: "We confirm the scope in writing too, so you know what you'll get." },
   { Glyph: DoorOpen, title: 'No obligation either way', body: 'Nothing in the trial commits you, or us, to a package.' },
 ];
 
@@ -247,13 +260,8 @@ const SAMPLE = {
   links: { instagram: null, youtube: null },
 } as Video;
 
-const RULES = [
-  'Anything we make in the trial is for review and approval only.',
-  "Trial videos can't be posted, shared, boosted, used in ads, reused, sublicensed or used for business in any other way, unless a paid project is confirmed in writing.",
-  "If we don't go ahead, unposted trial videos stay unused. Anything already posted must come down if we ask.",
-  "Unless we agree otherwise in writing, the trial alone doesn't give you ownership or usage rights. Commercial rights come from the final agreement.",
-  'Either of us may step back if a conflict of interest or a clash with a competitor comes up. If we spot one, we may ask you to stop using the trial videos.',
-];
+/** (founder answer 3) The short version; Terms section 4 keeps the full one, linked under the list. */
+const RULES = ['Trial videos are for review only.', "They can't be posted or used in ads unless you buy a package.", "If we don't go ahead, they stay unused."];
 
 /**
  * (hover7) The phone plays on hover like every video on the site: the poster's own reel (heroVideo, by HERO.brand), its stored clip only (pub8: a MEGA reel never
@@ -284,6 +292,12 @@ function TrialContent() {
               </li>
             ))}
           </Reveal>
+          <p className="m-0">
+            <Link to={TRIAL_TERMS_HREF} className="tr-link">
+              The full terms for trial videos
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </p>
         </div>
         <div ref={side} className="tr-content-side" data-bubble-bounds="">
           <VideoFrame video={sample} variant="phone" width="var(--tr-phone)" className="tr-phone" preview="hover">
@@ -310,7 +324,7 @@ function After() {
   return (
     <section id="after" className="section band-dark tr-after">
       <div className="wrap">
-        <SectionHead title="If you want to continue" lead="This is how a package runs." />
+        <SectionHead title="If you want to continue" lead="This is how a package runs, from your feedback to your batch." />
         <div ref={box} className="tr-after-tl">
           <EditTimeline
             mode="reveal"
@@ -344,8 +358,8 @@ export default function Trial() {
   return (
     <div className="tr">
       <Seo
-        title="Vox pop trial video for your brand"
-        description="See Kreators.Army's vox pop style on your own brand before you commit. What the trial is, the brief, how trial videos may be used, and what happens after."
+        title="Free vox pop trial video for your brand"
+        description="See vox pop on your own brand before you buy. The trial is free unless agreed otherwise in writing. Most are 1 to 3 videos, ready in 7 to 14 days."
       />
       <Hero />
       <WhatItIs />

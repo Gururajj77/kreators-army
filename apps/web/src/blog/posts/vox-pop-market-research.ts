@@ -795,10 +795,10 @@ const post: Post = {
     {
       id: 'pwc-2024',
       title: 'Voice of the Consumer Survey 2024 (India), press release',
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: '77% discover new brands on social media, 81% seek reviews there, yet it is the least-trusted channel (CLAIMS S17).',
+      date: '2024-07-11',
+      note: '77% discover new brands on social media, 81% seek reviews there, yet it is the least-trusted channel (CLAIMS S17). Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'trial-reels',
@@ -817,9 +817,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-2023',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose any material connection with terms such as advertisement, sponsored or paid promotion (CLAIMS E26).',
     },

@@ -1,0 +1,618 @@
+/* Owner: B3 (growth round 2). The lead pipeline's pieces (stage tabs and summary, the stage select, the deal value, the Add enquiry sheet) and the
+   Reports screen with its Markdown. Imported by admin/AdminApp.tsx right after styles/admin.css, so it splits with the admin chunk and never reaches
+   the public site. Same tokens, plates and radii as admin.css; only colour and shadow change on hover. */
+@layer components {
+  /* ---------- Enquiries: the pipeline ---------- */
+  .adm-pipe-sum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin: -4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .adm-pipe-sum b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .adm-tab-n {
+    margin-left: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .adm-lead-stage {
+    font-size: 12px;
+  }
+
+  .adm-stage-ctl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .adm-stage-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .adm .adm-stage-select {
+    width: auto;
+    min-width: 150px;
+    min-height: 40px;
+    padding-block: 7px;
+    font-size: 15px;
+  }
+
+  .adm-won {
+    display: grid;
+    gap: 6px;
+    max-width: 320px;
+  }
+
+  .adm-won .adm-label {
+    margin: 0;
+  }
+
+  .adm-won-field {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .adm-won .adm-error {
+    margin: 0;
+  }
+
+  /* Add enquiry: the video drawer's sheet, narrower and in one column. */
+  .adm-drawer.adm-enq-add {
+    width: min(640px, 100vw);
+  }
+
+  .adm-drawer-body.adm-enq-add-body {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 4px;
+  }
+
+  .adm-enq-add-body > .adm-help {
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .adm-enq-add .segment {
+    width: 100%;
+  }
+
+  .adm-enq-add .adm-stage-select {
+    width: 100%;
+  }
+
+  /* ---------- Reports ---------- */
+  .adm-reports {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .adm-report-card {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px 14px;
+    padding: 16px 20px 16px 16px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--plate-edge);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color var(--dur-hover) ease;
+  }
+
+  .adm-report-card:hover {
+    background: color-mix(in oklab, var(--ink) 4%, var(--surface));
+  }
+
+  .adm-report-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--sunken);
+    color: var(--muted);
+  }
+
+  .adm-report-main {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .adm-report-title {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 23px;
+  }
+
+  .adm-report-summary {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .adm-report-date {
+    padding-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .adm-report-skel {
+    display: grid;
+    gap: 8px;
+  }
+
+  .adm-report-back {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .adm-report-head {
+    display: grid;
+    gap: 8px;
+    max-width: 75ch;
+  }
+
+  .adm-title.adm-report-h1 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .adm-report-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .adm-report-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+
+  .adm-report-contents details {
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--plate-edge);
+  }
+
+  .adm-report-contents summary {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .adm-report-contents ol {
+    display: grid;
+    margin: 6px 0 4px;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  .adm-report-contents a {
+    display: inline-block;
+    padding: 5px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .adm-report-contents a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .adm-report-body {
+    min-width: 0;
+    padding: 28px 32px 20px;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: var(--plate-edge);
+  }
+
+  @media (min-width: 1100px) {
+    .adm-report-layout[data-has-contents] {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .adm-report-contents {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100dvh - 104px);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
+  /* ---------- A report's Markdown (admin/Markdown.tsx) ---------- */
+  .md {
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .md > :is(p, ul, ol, blockquote, .md-h) {
+    max-width: 80ch;
+  }
+
+  .md > :first-child {
+    margin-top: 0;
+  }
+
+  .md p {
+    margin: 0 0 12px;
+  }
+
+  .md-h {
+    margin: 28px 0 10px;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    scroll-margin-top: 88px;
+  }
+
+  .md-h:focus {
+    outline: none;
+  }
+
+  .md-h[data-level='1'] {
+    font-size: 26px;
+  }
+
+  .md-h[data-level='2'] {
+    padding-top: 20px;
+    border-top: 0.5px solid var(--line);
+    font-size: 22px;
+  }
+
+  .md > .md-h[data-level='2']:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .md-h[data-level='3'] {
+    font-size: 18px;
+  }
+
+  .md-h:is([data-level='4'], [data-level='5'], [data-level='6']) {
+    font-size: 16px;
+  }
+
+  /* The base styles reset list markers; reports need them back. */
+  .md :is(ul, ol) {
+    margin: 0 0 12px;
+    padding-left: 22px;
+  }
+
+  .md ul {
+    list-style: disc;
+  }
+
+  .md ul ul {
+    list-style: circle;
+  }
+
+  .md ul ul ul {
+    list-style: square;
+  }
+
+  .md ol {
+    list-style: decimal;
+  }
+
+  .md li::marker {
+    color: var(--muted);
+  }
+
+  .md li {
+    margin: 3px 0;
+  }
+
+  .md li > :is(ul, ol) {
+    margin: 4px 0 6px;
+  }
+
+  .md li > p {
+    margin: 0 0 6px;
+  }
+
+  .md li[data-task] {
+    position: relative;
+    padding-left: 26px;
+    list-style: none;
+  }
+
+  .md ul[data-tasks] {
+    padding-left: 4px;
+  }
+
+  .md-task {
+    position: absolute;
+    top: 0.3em;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid var(--muted);
+    border-radius: 5px;
+    color: var(--surface);
+  }
+
+  .md-task[data-done] {
+    border-color: var(--adm-ok);
+    background: var(--adm-ok);
+  }
+
+  .md a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent);
+    text-underline-offset: 2px;
+  }
+
+  .md a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .md-code {
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--sunken);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+
+  .md-pre-wrap {
+    position: relative;
+    margin: 0 0 14px;
+  }
+
+  .md-pre {
+    margin: 0;
+    padding: 14px 56px 14px 16px;
+    overflow-x: auto;
+    border-radius: 14px;
+    background: var(--sunken);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+
+  .md-copy {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+  }
+
+  .md-table {
+    margin: 0 0 16px;
+    overflow-x: auto;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 0.5px var(--line);
+  }
+
+  :is(.md-table, .md-pre):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .md table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: normal;
+  }
+
+  .md :is(th, td) {
+    min-width: 7em;
+    padding: 8px 12px;
+    border-bottom: 0.5px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .md th {
+    background: var(--sunken);
+    font-weight: 600;
+  }
+
+  .md tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .md blockquote {
+    margin: 0 0 12px;
+    padding: 2px 0 2px 14px;
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+  }
+
+  .md hr {
+    margin: 24px 0;
+    border: 0;
+    border-top: 0.5px solid var(--line);
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 734px) {
+    .adm-report-card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+      padding: 14px 16px;
+    }
+
+    .adm-report-icon {
+      display: none;
+    }
+
+    .adm-title.adm-report-h1 {
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    .adm-report-body {
+      padding: 20px 16px 12px;
+      border-radius: 20px;
+    }
+
+    .md {
+      font-size: 15px;
+    }
+
+    .adm-stage-ctl {
+      flex: 1 1 100%;
+    }
+
+    .adm .adm-stage-select {
+      flex: 1;
+    }
+
+    .adm-won {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 734px), (pointer: coarse) {
+    .adm-report-contents summary,
+    .adm-report-contents a {
+      min-height: 44px;
+    }
+
+    .adm-report-contents a {
+      display: flex;
+      align-items: center;
+      padding: 0;
+    }
+
+    .adm .adm-stage-select {
+      min-height: 44px;
+    }
+  }
+
+  /* ---------- (alerts) Email alerts: a one-line disclosure under the pipeline summary ---------- */
+  .adm-alerts {
+    justify-self: start;
+    width: min(100%, 560px);
+    padding: 0 16px;
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--plate-edge);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .adm-alerts summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 0;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .adm-alerts summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .adm-alerts-chev {
+    margin-left: auto;
+    color: var(--muted);
+    transition: transform var(--dur-hover) ease;
+  }
+
+  .adm-alerts[open] .adm-alerts-chev {
+    transform: rotate(180deg);
+  }
+
+  .adm-alerts-body {
+    display: grid;
+    gap: 10px;
+    padding: 0 0 14px;
+  }
+
+  .adm-alerts-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .adm-alerts-result {
+    display: grid;
+    gap: 6px;
+  }
+
+  .adm-alerts-result:empty {
+    display: none;
+  }
+
+  .adm-alerts-result p,
+  .adm-alerts-result .adm-error {
+    margin: 0;
+  }
+
+  .adm-alerts-ok {
+    color: var(--adm-ok);
+    font-weight: 600;
+  }
+
+  .adm-alerts-names {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  /* On a phone the open enquiry has the page to itself (the list hides at the same width). */
+  @media (max-width: 960px) {
+    .adm-enq[data-open] .adm-alerts {
+      display: none;
+    }
+  }
+
+  @media (max-width: 734px), (pointer: coarse) {
+    .adm-alerts summary {
+      min-height: 44px;
+    }
+  }
+}

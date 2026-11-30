@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Lightbulb, Package, ThumbsUp, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CalendarRange, Compass, Eye, Hourglass, Lightbulb, Package, ThumbsUp, Users, Wrench, type LucideIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Character, type CastId, type CharacterHandle } from '../../cast';
@@ -9,13 +9,18 @@ import { Vignette, type VignetteName } from '../../components/street/Vignette';
 import { ChipRail, IndexRail } from '../../components/tabs';
 import { Cta, HeroCopy, PrimaryCta, Reveal, Seo } from '../../components/ui';
 import { EditTimeline, InteractionChain } from '../../components/visuals';
-import { EDIT_PRIORITIES, INTERACTION_EXAMPLES, LOCK_LIST, MECHANISMS, VIDEO_JOBS, type CastLineKey } from '../../lib/content';
+import { CONSENT_GUIDE, EDIT_PRIORITIES, FACTS, INTERACTION_EXAMPLES, LOCK_LIST, MECHANISMS, VIDEO_JOBS, type CastLineKey } from '../../lib/content';
+import '../../styles/pages-f.css';
 import { finePointer, motionOk } from '../../lib/motionOk';
 import { tieLast } from '../../lib/typo';
+import { PhoneMore, railStop, usePhone } from '../home/phone';
 
 // content §3.2; layout visual §2.2, V2-SPEC 5.3. Fifteen sections of the founder's doc read as six calm stops. Desktop: a sticky "On this page" index in a
 // 240 px column (the page's one sticky element; no sticky stage). Phones: a sticky row of chapter chips under the nav with "Ch. n of 6". The cast
 // appears chapter by chapter, each line once, on its own trigger. Chapters 2 and 6 sit on the alternate plate, chapter 4 on the dark one.
+// (growth round 2, founder answer 13) Phones only, desktop unchanged: the example, mechanism and street cards are sideways snap rails, and five
+// secondary blocks (one job per video, the first two seconds, feedback, the production cycle, how to judge the videos, the creative system, what
+// we've learned) are closed disclosures (PhoneMore).
 
 const CHAPTERS = [
   { id: 'the-idea', name: 'The idea' },
@@ -87,6 +92,7 @@ function TheIdea() {
   const chainBox = useRef<HTMLDivElement>(null);
   const tiko = useRef<CharacterHandle>(null);
   const cast = useCastLine();
+  const phone = usePhone();
   const sayChain = () => void sayPatiently(() => cast.say('hww.chain', { by: tiko.current }));
   // Under Pause animations the chain is lit from the start and never "finishes": the line comes when the chain is in view instead.
   useEffect(() => {
@@ -112,7 +118,7 @@ function TheIdea() {
           </span>
           <InteractionChain mode="auto" onLit={sayChain} />
         </div>
-        <ul className="hww-examples">
+        <ul className="hww-examples" aria-label="Examples" {...railStop(phone)}>
           {INTERACTION_EXAMPLES.map((e, i) => (
             <ExampleCard key={e.text} text={e.text} mechanism={e.mechanism} tone={toneAt(i)} />
           ))}
@@ -131,6 +137,7 @@ function TheIdea() {
 const JOB_GLYPHS: LucideIcon[] = [Lightbulb, Wrench, Package, ThumbsUp, Users, Compass];
 
 function Variety() {
+  const phone = usePhone();
   const grid = useRef<HTMLUListElement>(null);
   const sochu = useRef<CharacterHandle>(null);
   const cast = useCastLine();
@@ -148,15 +155,14 @@ function Variety() {
           </Character>
         </span>
       </div>
-      <ul ref={grid} className="hww-mechs" aria-label="Mechanisms">
+      <ul ref={grid} className="hww-mechs" aria-label="Mechanisms" {...railStop(phone)}>
         {MECHANISMS.map((m, i) => (
           <MechanismCard key={m} as="li" name={m} tone={toneAt(i)} />
         ))}
         <li className="hww-mechs-note">It's a far easier way to get variety than making every video its own shoot.</li>
       </ul>
 
-      <div className="hww-sub">
-        <h3 className="h3">One main job per video</h3>
+      <PhoneMore title="One main job per video" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">
           Got several products? We're happy to plan the batch across them. We suggest one main goal per video. Don't try to fit every product, feature and
           call to action into one. A video might be built to:
@@ -175,7 +181,7 @@ function Variety() {
           })}
         </ul>
         <p className="hww-line">Each video gets a clear purpose, and the batch still covers the wider range.</p>
-      </div>
+      </PhoneMore>
       <GuideLink guide={GUIDES.variety} />
     </Chapter>
   );
@@ -286,13 +292,31 @@ function StreetTileView({ tile, i }: { tile: StreetTile; i: number }) {
 }
 
 function OnTheStreet() {
+  const phone = usePhone();
   return (
     <Chapter n={3} title="On the street">
-      <ul className="hww-street">
+      <ul className="hww-street" aria-label="On the street" {...railStop(phone)}>
         {STREET.map((t, i) => (
           <StreetTileView key={t.vignette} tile={t} i={i} />
         ))}
       </ul>
+      {/* (founder answers 5 and 8) Consent, and where and in which languages we shoot. */}
+      <div className="hww-sub">
+        <div className="hww-two hww-facts">
+          <div className="plate hww-two-plate">
+            <h3 className="hww-two-title">Everyone agrees to be filmed</h3>
+            <p>
+              {FACTS.consent} Real strangers, never AI or paid actors. <Link to={CONSENT_GUIDE.to}>How consent works for street interviews in India</Link>
+            </p>
+          </div>
+          <div className="plate hww-two-plate">
+            <h3 className="hww-two-title">Where, and in which language</h3>
+            <p>
+              {FACTS.where} {FACTS.languages}
+            </p>
+          </div>
+        </div>
+      </div>
       <GuideLink guide={GUIDES.street} />
     </Chapter>
   );
@@ -309,6 +333,26 @@ function InTheEdit() {
         Every video is made for short-form feeds. But we won't force one fixed length if it cuts the context or the payoff that makes a moment work. The
         goal isn't just shorter. It's as tight and gripping as the story allows.
       </p>
+      {/* (growth round 2) The first seconds, with a cited figure (CLAIMS.md N06), and the shape of a video in four beats. */}
+      <PhoneMore title="The first two seconds" titleClass="h3" bodyClass="hww-sub">
+        <p className="hww-body">
+          On a phone, people give a post about 1.7 seconds before they move on. So the edit opens on something happening: the question, or a face reacting.
+          Then it runs in four beats.
+        </p>
+        <ol className="hww-anatomy" aria-label="The four beats of a video">
+          <li>1. The question</li>
+          <li>2. The first reaction</li>
+          <li>3. The moment that proves it</li>
+          <li>4. A clean close</li>
+        </ol>
+        <p className="hww-source">
+          Source:{' '}
+          <a href="https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative" target="_blank" rel="noreferrer">
+            Facebook IQ, 2016
+          </a>
+          .
+        </p>
+      </PhoneMore>
       <div className="hww-edit-tl">
         <EditTimeline
           mode="reveal"
@@ -323,8 +367,7 @@ function InTheEdit() {
           }
         />
       </div>
-      <div className="hww-sub">
-        <h3 className="h3">Feedback and revisions</h3>
+      <PhoneMore title="Feedback and revisions" titleClass="h3" bodyClass="hww-sub">
         <div className="hww-two">
           <div className="plate hww-two-plate">
             <h4 className="hww-two-title">Included</h4>
@@ -338,14 +381,13 @@ function InTheEdit() {
         <p className="hww-line">
           Please send feedback through one main contact. That way the team gets one clear direction, not several that clash.
         </p>
-      </div>
-      <div className="hww-sub">
-        <h3 className="h3">One planned production cycle</h3>
+      </PhoneMore>
+      <PhoneMore title="One planned production cycle" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">
           We make the agreed batch in one planned cycle, usually 14 to 21 days. We don't change direction from one video to the next. We can share work at agreed check-ins, mostly
           early on, while the batch keeps to its plan. Working this way is how we keep our prices where they are.
         </p>
-      </div>
+      </PhoneMore>
       <GuideLink guide={GUIDES.edit} />
     </Chapter>
   );
@@ -412,13 +454,23 @@ function BeforeTheShoot() {
           <strong>You bring the goal, the facts about your product and the must-haves.</strong> We handle the creative side: ideas, questions, interactions and
           what happens on the street.
         </p>
-        <p className="hww-small">You give us the right context. You never have to manage each conversation.</p>
+        <p className="hww-small">
+          Tell us why people hesitate to buy: the price, the ingredients, "does it work?". We build questions around those doubts and let real people answer
+          them. You give us the right context. You never have to manage each conversation.
+        </p>
       </Reveal>
     </Chapter>
   );
 }
 
 // ---------- Chapter 6: results ----------
+
+/** (growth round 2) How to judge a batch, in three questions. General measurement sense, and no promise: it sits under "we can't guarantee results". */
+const JUDGE: { Glyph: LucideIcon; text: string }[] = [
+  { Glyph: Eye, text: 'Did people stop?' },
+  { Glyph: Hourglass, text: 'Did they keep watching?' },
+  { Glyph: CalendarRange, text: 'Did they act, over a few weeks?' },
+];
 
 function Results() {
   return (
@@ -430,12 +482,27 @@ function Results() {
       <div className="plate hww-callout" data-tone="ink">
         <p>We can't guarantee results. That covers views, virality, reach and engagement. It also covers sales, conversions, cost per customer and return on ad spend.</p>
       </div>
-      <div className="hww-sub">
-        <h3 className="h3">What we do control: the creative system</h3>
+      <PhoneMore title="How to judge the videos" titleClass="h3" bodyClass="hww-sub">
+        <p className="hww-body">Judge a vox pop video on attention first, then on what people do over the next few weeks.</p>
+        <ul className="hww-jobs">
+          {JUDGE.map(({ Glyph, text }, i) => (
+            <Reveal key={text} as="li" className="plate hww-job" i={i}>
+              <span className="hww-job-glyph" aria-hidden>
+                <Glyph className="size-5" strokeWidth={1.8} />
+              </span>
+              <span className="hww-job-name">{text}</span>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="hww-line">
+          Sales usually come from many touches, not one video. So compare the batch with your other content over a few weeks.{' '}
+          <Link to="/faq/do-you-guarantee-views">Why we never promise views</Link>
+        </p>
+      </PhoneMore>
+      <PhoneMore title="What we do control: the creative system" titleClass="h3" bodyClass="hww-sub">
         <CreativeLoop className="hww-loop" caption="Every batch shows us what works, and we bring it to the next one." />
-      </div>
-      <div className="hww-sub">
-        <h3 className="h3">What we've learned</h3>
+      </PhoneMore>
+      <PhoneMore title="What we've learned" titleClass="h3" bodyClass="hww-sub">
         <figure className="plate hww-quote" data-tone="sochu">
           <blockquote>
             <p>
@@ -443,9 +510,11 @@ function Results() {
               mechanism, good chats with real people, enough variety on the street and the best moments built into the&nbsp;edit.
             </p>
           </blockquote>
-          <figcaption>From working with brands such as Hackdaily, CircleStore and others across consumer categories.</figcaption>
+          <figcaption>
+            From working with brands such as Hackdaily, CircleStore and others across consumer categories. <Link to="/case-studies">Read the case studies</Link>
+          </figcaption>
         </figure>
-      </div>
+      </PhoneMore>
     </Chapter>
   );
 }
@@ -471,7 +540,7 @@ export default function HowWeWork() {
     <div className="hww">
       <Seo
         title="How we plan, shoot and edit vox pop videos"
-        description="How Kreators.Army plans, shoots and edits vox pop street interviews: the setup, the variety, the planning, revisions, and what we can and can't promise."
+        description="How we plan, shoot and edit vox pop street interviews: real strangers who agree to be filmed, varied ideas, a tight edit, and what we can and can't promise."
       />
       <section className="page-hero hww-hero" data-align="center">
         <div className="ground" aria-hidden />

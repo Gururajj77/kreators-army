@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ContactForm, initialMode } from '../../components/ContactForm';
 import type { Mode } from '../../components/brief/state';
+import { FasterReply } from '../../components/FactText';
 import { CopyButton, HeroCopy, Seo } from '../../components/ui';
 import { SITE, SOCIALS, whatsappHref, whatsappPhone } from '../../lib/content';
 
@@ -13,13 +14,13 @@ import { SITE, SOCIALS, whatsappHref, whatsappPhone } from '../../lib/content';
 
 /** content §3.5, "What happens next", trial mode. */
 const NEXT_STEPS = [
-  'We read your brief.',
-  "We confirm the trial's scope, number of videos and any fee in writing.",
-  'We make the trial on your brand, usually in 7 to 14 days.',
+  'We read your brief and usually reply within 48 to 72 hours.',
+  "We confirm the trial's scope in writing. The trial is free unless we agree otherwise.",
+  'We make the trial on your brand, usually 1 to 3 videos in 7 to 14 days.',
   'You review it and decide whether to continue.',
 ];
 
-/** Three brand marks in one weight, on a 24 px grid (lucide has no brand icons). The same drawings as the footer's. */
+/** The brand marks in one weight, on a 24 px grid (lucide has no brand icons). The same drawings as the footer's. */
 const SOCIAL_ICON: Record<string, ReactNode> = {
   Instagram: (
     <>
@@ -36,6 +37,12 @@ const SOCIAL_ICON: Record<string, ReactNode> = {
   ),
   X: (
     <path d="M17.75 2.5h3.07l-6.71 7.67L22 21.5h-6.18l-4.84-6.33-5.54 6.33H2.37l7.18-8.21L2 2.5h6.34l4.38 5.79 5.03-5.79Zm-1.08 17.2h1.7L7.4 4.2H5.57l11.1 15.5Z" />
+  ),
+  YouTube: (
+    <path
+      fillRule="evenodd"
+      d="M6.4 5h11.2A4.4 4.4 0 0 1 22 9.4v5.2a4.4 4.4 0 0 1-4.4 4.4H6.4A4.4 4.4 0 0 1 2 14.6V9.4A4.4 4.4 0 0 1 6.4 5Zm3.6 4v6l5.2-3L10 9Z"
+    />
   ),
 };
 
@@ -121,7 +128,7 @@ export default function Contact() {
     <section className="contact">
       <Seo
         title="Request a trial video"
-        description="Ask Kreators.Army for a trial, or just ask us a question. Fill in the guided brief form, send us an email, or reach us on WhatsApp or by phone."
+        description="Request a free vox pop trial video, or ask a question. Fill in the guided brief, email us, or WhatsApp or call. We usually reply within 48 to 72 hours."
         canonical="/contact"
       />
       <div className="ground" aria-hidden />
@@ -135,7 +142,7 @@ export default function Contact() {
                 Tell us about your <span className="g-word">brand</span>
               </>
             }
-            lead="Send the trial brief, or as much of it as you have now. We'll confirm the trial's scope, number of videos and any fee in writing."
+            lead="Send the trial brief, or as much of it as you have now. The trial is free unless we agree otherwise, and we usually reply within 48 to 72 hours."
           />
         </div>
 
@@ -168,8 +175,12 @@ export default function Contact() {
               </Link>
             </>
           ) : (
-            <p className="contact-q-line">Ask us anything about the format, the trial or the packages.</p>
+            <p className="contact-q-line">Ask us anything about the format, the trial or the packages. We usually reply within 48 to 72 hours.</p>
           )}
+          {/* (Follow-up 2, 2026-11-30) Beside the reply time, in both modes: the faster way, email or WhatsApp. */}
+          <p className="contact-faster">
+            <FasterReply />
+          </p>
           <Socials />
         </div>
       </div>

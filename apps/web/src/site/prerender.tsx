@@ -2,7 +2,8 @@
 // module in Node through Vite's SSR loader after the client build and writes what it returns into dist:
 //
 //   index.html (home: written last, after the blog has used the untouched template), pricing.html, trial.html, … , contact-us.html (canonical
-//   /contact), faq.html, faq/<slug>.html for every answer, legal/privacy.html, legal/terms.html, and 404.html (noindex; still boots the app)
+//   /contact), faq.html, faq/<slug>.html for every answer, about.html, case-studies.html, case-studies/<slug>.html for every case study
+//   (lib/caseStudies.ts), legal/privacy.html, legal/terms.html, and 404.html (noindex; still boots the app)
 //
 // Each page is the real Layout (backdrop, nav, page, footer) rendered by React Router's static router, so a crawler that runs no JavaScript (most AI
 // and answer engines, every link preview) reads the same words, links, title, description, canonical, Open Graph tags and JSON-LD as a visitor.
@@ -26,6 +27,7 @@ import { STATIC_ROUTES } from '../blog/routes';
 import { headTags, siteJsonLd, type SitePageKind } from '../blog/seo';
 import { Backdrop } from '../components/backdrop/Backdrop';
 import { SSR_HEAD } from '../components/ui';
+import { CASE_STUDIES, caseStudyBySlug, caseStudyPath } from '../lib/caseStudies';
 import { FAQS, NAV_GROUPS } from '../lib/content';
 import features from '../lib/motionFeatures';
 import { SITE_ORIGIN, page, socialImage, titleOf, type SeoHead } from '../lib/prerenderPage';
@@ -33,7 +35,10 @@ import { NotFound } from '../screens/NotFound';
 import { Home } from './Home';
 import { Layout } from './Layout';
 import { VideoLibrary } from './VideoLibrary';
+import About from './pages/About';
 import Careers from './pages/Careers';
+import CaseStudies from './pages/CaseStudies';
+import CaseStudy from './pages/CaseStudy';
 import Contact from './pages/Contact';
 import Events from './pages/Events';
 import FaqAnswer from './pages/FaqAnswer';
@@ -66,6 +71,9 @@ const PAGES: Record<string, { Page: ComponentType; chunk: string | null; kind: S
   '/retail': { Page: Retail, chunk: 'Retail', kind: { type: 'page' } },
   '/numbers': { Page: Numbers, chunk: 'Numbers', kind: { type: 'page' } },
   '/careers': { Page: Careers, chunk: 'Careers', kind: { type: 'page' } },
+  '/about': { Page: About, chunk: 'About', kind: { type: 'about' } },
+  // The cards' posters load at run time: statically each card is its brand, its line and its link.
+  '/case-studies': { Page: CaseStudies, chunk: 'CaseStudies', kind: { type: 'case-studies' } },
   '/contact': { Page: Contact, chunk: 'Contact', kind: { type: 'contact' } },
   '/contact-us': { Page: Contact, chunk: 'Contact', kind: { type: 'contact' } },
   '/faq': { Page: FaqPage, chunk: 'FaqPage', kind: { type: 'faq' } },
@@ -106,6 +114,7 @@ const SITE_ROUTES: RouteObject[] = [
     children: [
       ...Object.entries(PAGES).map(([path, p]) => ({ path, element: <p.Page /> })),
       { path: '/faq/:slug', element: <FaqAnswer /> },
+      { path: '/case-studies/:slug', element: <CaseStudy /> },
       { path: '*', element: <NotFound /> },
     ],
   },
@@ -158,6 +167,17 @@ export function wordsOf(html: string): number {
   return text ? text.split(' ').filter((w) => /[\p{L}\p{N}]/u.test(w)).length : 0;
 }
 
+/** Every VideoObject node in a parsed JSON-LD block, however deep. */
+function videoObjects(data: unknown, out: Record<string, unknown>[] = []): Record<string, unknown>[] {
+  if (Array.isArray(data)) for (const d of data) videoObjects(d, out);
+  else if (data && typeof data === 'object') {
+    const o = data as Record<string, unknown>;
+    if (o['@type'] === 'VideoObject') out.push(o);
+    for (const v of Object.values(o)) videoObjects(v, out);
+  }
+  return out;
+}
+
 /** The build's checks on one finished page (the whole HTML file). Returns the problems; none means it ships. */
 export function checkPage(path: string, html: string, opts: { minWords?: number } = {}): string[] {
   const problems: string[] = [];
@@ -178,7 +198,24 @@ export function checkPage(path: string, html: string, opts: { minWords?: number 
     }
   }
   if (!/application\/ld\+json/.test(html) && !/name="robots" content="noindex/.test(html)) problems.push('no JSON-LD');
-  if (/"@type":"(?:AggregateRating|Review|JobPosting|VideoObject)"/.test(html)) problems.push('AggregateRating, Review, JobPosting or VideoObject markup');
+  if (/"@type":"(?:AggregateRating|Review|JobPosting)"/.test(html)) problems.push('AggregateRating, Review or JobPosting markup');
+  // (founder answer 20) A VideoObject only for a video posted on YouTube: its player and thumbnail are YouTube's, never a MEGA or library file.
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    let data: unknown;
+    try {
+      data = JSON.parse(m[1] ?? '');
+    } catch {
+      continue;
+    }
+    for (const v of videoObjects(data)) {
+      const embed = typeof v.embedUrl === 'string' ? v.embedUrl : '';
+      const thumbs = ([] as unknown[]).concat(v.thumbnailUrl ?? []);
+      if (!/^https:\/\/www\.youtube\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(embed)) problems.push(`a VideoObject without a YouTube embedUrl (${embed || 'none'})`);
+      if ('contentUrl' in v) problems.push('a VideoObject with a contentUrl (only YouTube embeds are allowed)');
+      if (!thumbs.length || thumbs.some((t) => typeof t !== 'string' || !/^https:\/\//.test(t))) problems.push('a VideoObject without an absolute thumbnailUrl');
+      if (typeof v.uploadDate !== 'string' || typeof v.name !== 'string' || typeof v.description !== 'string') problems.push('a VideoObject without name, description or uploadDate');
+    }
+  }
   if (/"@type":"Offer"[^}]*"price":0[,}]/.test(html)) problems.push('an Offer with a price of 0 (reads as "free")');
   return problems.map((p) => `${path}: ${p}`);
 }
@@ -199,6 +236,7 @@ export async function prerenderSite(input: SitePrerenderInput): Promise<SitePrer
   const jobs: { path: string; kind: SitePageKind; chunk: string | null; noindex?: boolean; minWords?: number }[] = [
     ...Object.entries(PAGES).map(([path, p]) => ({ path, kind: p.kind, chunk: p.chunk, minWords: p.minWords })),
     ...FAQS.map((f) => ({ path: `/faq/${f.slug}`, kind: { type: 'faq-answer', slug: f.slug } as SitePageKind, chunk: 'FaqAnswer' })),
+    ...CASE_STUDIES.map((c) => ({ path: caseStudyPath(c), kind: { type: 'case-study', slug: c.slug } as SitePageKind, chunk: 'CaseStudy' })),
     { path: NOT_FOUND_PATH, kind: { type: 'page' } as SitePageKind, chunk: null, noindex: true },
   ];
 
@@ -222,6 +260,7 @@ export async function prerenderSite(input: SitePrerenderInput): Promise<SitePrer
     const title = titleOf(head);
     const canonical = head.canonical ?? `${SITE_ORIGIN}${job.path}`;
     const faq = job.kind.type === 'faq-answer' ? FAQS.find((f) => f.slug === (job.kind as { slug: string }).slug) : undefined;
+    const study = job.kind.type === 'case-study' ? caseStudyBySlug(job.kind.slug) : undefined;
     const crumbs =
       job.path === '/'
         ? []
@@ -230,7 +269,12 @@ export async function prerenderSite(input: SitePrerenderInput): Promise<SitePrer
               { name: NAV_LABELS['/faq'] ?? 'FAQ', url: `${SITE_ORIGIN}/faq` },
               { name: faq.q, url: canonical },
             ]
-          : [{ name: NAV_LABELS[new URL(canonical).pathname] ?? head.title ?? title, url: canonical }];
+          : study
+            ? [
+                { name: NAV_LABELS['/case-studies'] ?? 'Case studies', url: `${SITE_ORIGIN}/case-studies` },
+                { name: study.brand, url: canonical },
+              ]
+            : [{ name: NAV_LABELS[new URL(canonical).pathname] ?? head.title ?? title, url: canonical }];
     const chunk = job.chunk ? input.chunks[job.chunk] : undefined;
     if (job.chunk && !chunk) problems.push(`${job.path}: no chunk named ${job.chunk} in the bundle`);
     const html = page(template, {
@@ -245,7 +289,7 @@ export async function prerenderSite(input: SitePrerenderInput): Promise<SitePrer
         type: 'website',
         image,
         // The 404 is no page to describe: no canonical, no graph.
-        jsonLd: job.noindex ? undefined : siteJsonLd({ url: canonical, title, description: head.description, kind: job.kind, crumbs }),
+        jsonLd: job.noindex ? undefined : siteJsonLd({ url: canonical, title, description: head.description, kind: job.kind, crumbs, image: image.url }),
         noindex: job.noindex,
       }),
       css: chunk?.css ?? [],

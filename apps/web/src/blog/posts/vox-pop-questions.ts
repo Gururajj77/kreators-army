@@ -153,7 +153,7 @@ const post: Post = {
       ],
     },
 
-    'The stakes question lands harder than "What do you like about it?" for a reason. Behavioural economists estimate that a loss weighs roughly twice as much as an equal gain, though the ratio varies from person to person[^loss-aversion]. Asking what someone would lose makes them weigh the thing properly.',
+    'The stakes question lands harder than "What do you like about it?" for a reason. Behavioural economists estimate that a loss weighs roughly twice as much as an equal gain[^loss-aversion]. Asking what someone would lose makes them weigh the thing properly.',
 
     'The whole order fits in one exchange. The middle three questions follow a simple funnel: a surface question, then a pressure question, then an identity question.',
 
@@ -444,7 +444,7 @@ const post: Post = {
 
     'Whatever the lens, cast widely on purpose. A study of 2,000 vox pops in Flemish TV news found they rarely reflected minorities, and journalists hardly ever told viewers the people interviewed might not represent everyone[^beckers-walgrave]. A later study of the same sample found most vox pop news items showed only one side[^opinion-balance]. Ask more kinds of people, and keep answers that disagree.',
 
-    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
     { type: 'h2', id: 'follow-up-questions', text: 'Which follow-up questions reach the second answer?', toc: 'Follow-ups that reach the second answer' },
@@ -684,7 +684,7 @@ const post: Post = {
 
     'A good question gives more of those moments a chance to happen.',
 
-    'If you’d rather see a street interview on your own product first, [request a trial video](/contact). Scope, the number of trial videos and any fee are confirmed in writing.',
+    'To see a street interview on your own product, [request a trial video](/contact). Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
   ],
 
   faqs: [
@@ -734,11 +734,11 @@ const post: Post = {
     },
     {
       id: 'loss-aversion',
-      title: 'Empirical estimates of loss aversion',
-      url: 'https://healthcare-economist.com/2024/06/26/empirical-estimates-of-loss-aversion',
-      publisher: 'Healthcare Economist',
-      date: '2024-06-26',
-      note: 'CLAIMS R03: losses weigh roughly twice an equal gain (λ 2.25 in 1992; meta-analysis average about 1.96).',
+      title: 'Meta-analysis of empirical estimates of loss aversion',
+      url: 'https://www.aeaweb.org/articles?id=10.1257/jel.20221698',
+      publisher: 'Journal of Economic Literature 62(2) (Brown, Imai, Vieider and Camerer)',
+      date: '2024',
+      note: 'CLAIMS R03: 607 estimates from 150 articles; "the mean loss aversion coefficient is 1.955".',
     },
     {
       id: 'voss-mirroring',
@@ -750,15 +750,15 @@ const post: Post = {
     {
       id: 'impro-offers',
       title: 'Improv glossary',
-      url: 'https://www.hooplaimpro.com/?p=1866',
+      url: 'https://www.hooplaimpro.com/improv-glossary.html',
       publisher: 'Hoopla Impro',
       note: 'CLAIMS R15: offers, accepting and blocking as established improv terms (Keith Johnstone, Impro, 1979).',
     },
     {
       id: 'beckers-walgrave',
-      title: 'Who speaks for the (TV) people? The representativeness of vox pops on television news',
-      url: 'https://informahealthcare.com/doi/abs/10.1080/17512786.2016.1223551',
-      publisher: 'Journalism Practice',
+      title: 'How Ordinary is the Ordinary (Wo)man on the Street? An analysis of vox pop characteristics in television news',
+      url: 'https://doi.org/10.1080/17512786.2016.1223551',
+      publisher: 'Journalism Practice 11(8) (Kathleen Beckers)',
       date: '2017',
       note: 'CLAIMS E07: 2,000 Flemish TV vox pops; minorities under-represented; journalists hardly ever flag it.',
     },
@@ -779,9 +779,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-guidelines',
-      title: 'Endorsement Know-hows! for celebrities, influencers and virtual influencers on social media platforms',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose any material connection with terms such as "advertisement", "sponsored" or "paid promotion".',
     },

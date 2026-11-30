@@ -27,7 +27,7 @@ export function Interaction({ videos, onOpen }: { videos: Video[] | undefined; o
           center={false}
           eyebrow="The interaction"
           title="Every video starts with a question"
-          lead="A question that looks good on paper doesn't make a good video by itself. The setup, the person, the follow-up and the edit all count."
+          lead="Ask a good question and viewers answer it in their heads, then stay to hear what a stranger said. But a question alone isn't enough: the setup, the person, the follow-up and the edit all count."
         />
         <InteractionChain ref={chain} mode={thread ? 'controlled' : 'auto'} className="ix-chain" label="The interaction, in order" />
         {pairs && pairs.length > 0 && <ChatThread pairs={pairs} chain={chain} onOpen={onOpen} label="Real questions we've filmed" className="ix-thread" />}

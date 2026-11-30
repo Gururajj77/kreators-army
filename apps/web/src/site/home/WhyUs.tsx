@@ -13,7 +13,7 @@ import { ArmySentence } from './ArmySentence';
 // the tab order: A11Y-03), the team figures, and the mascots note under it.
 
 const LEDE_INK = 'We build videos around real reactions.';
-const LEDE_REST = 'Natural chats with real people, made for the feed. Planned to grab attention and hold it, never scripted.';
+const LEDE_REST = 'Real strangers, never AI or paid actors. Natural chats, made for the feed. Planned to grab attention and hold it, never scripted.';
 
 /** The statement's words for the scrub, numbered across both tones so the whole sentence brightens in one reading order. */
 function Lede() {
@@ -129,7 +129,10 @@ export function WhyUs() {
                 <div className="why-copy">
                   <span className="eyebrow">Meet the Army</span>
                   <h3 className="why-copy-title">One team, from the question to the final cut</h3>
-                  <p className="why-copy-body">Most influencer and creator videos today feel scripted. So we do the opposite. We take the conversation to the street and film real reactions to what you sell.</p>
+                  <p className="why-copy-body">
+                    Scripted creator videos are starting to look the same. No two street answers are the same. We take your question to real people and film how they react to
+                    what you sell.
+                  </p>
                   <p className="why-copy-foot">
                     <Link to="/video-library" className="why-copy-foot-link">
                       {count ? `See ${count} of our videos in the library.` : 'See our videos in the library.'}

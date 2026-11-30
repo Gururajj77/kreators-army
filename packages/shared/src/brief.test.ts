@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { briefLabel, emptyBrief, MUST_HAVE_OPTIONS, OBJECTIVE_OPTIONS, PACKAGE_OPTIONS, validateBrief } from './brief.ts';
+import { briefLabel, emptyBrief, integrationAnswer, mustHavesAnswer, MUST_HAVE_OPTIONS, objectiveAnswer, OBJECTIVE_OPTIONS, PACKAGE_OPTIONS, validateBrief } from './brief.ts';
 
 describe('brief options', () => {
   it('lists the labels in the form order, without the unanswered value', () => {
@@ -45,5 +45,19 @@ describe('validateBrief', () => {
   it('refuses something that is not an object', () => {
     expect(validateBrief(null).ok).toBe(false);
     expect(validateBrief([]).ok).toBe(false);
+  });
+});
+
+describe('(alerts) answers as one line, for the review and the email alert', () => {
+  it('words the objective, the integration and the must-haves as the review does', () => {
+    expect(objectiveAnswer('', 'x')).toBe('');
+    expect(objectiveAnswer('paid', 'ignored')).toBe('Paid ads or performance marketing');
+    expect(objectiveAnswer('other', '  Launch teasers ')).toBe('Something else: Launch teasers');
+    expect(objectiveAnswer('other', ' ')).toBe('Something else');
+    expect(integrationAnswer('other', 'Logo on the mic')).toBe('Something else: Logo on the mic');
+    expect(integrationAnswer('subtle', '')).toBe('Subtle branding throughout');
+    expect(mustHavesAnswer(['logo', 'cta', 'other'], 'Our jingle')).toBe('Logo visible, Call to action, Something else: Our jingle');
+    expect(mustHavesAnswer(['other'], '')).toBe('Something else');
+    expect(mustHavesAnswer([], 'x')).toBe('');
   });
 });

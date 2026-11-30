@@ -8,7 +8,9 @@ import { MechanismChip, toneAt } from '../../components/demos';
 import { DeckCard, playLabel } from '../../components/frames';
 import { Cta, PrimaryCta, Reveal, whenSeen } from '../../components/ui';
 import { VideoTile, useVideoPlayer } from '../../components/video';
-import { IDEAS_CAPTION, formatVideos, type CastLineKey, type FormatPageContent, type FormatSlug } from '../../lib/content';
+import { FaqItem } from '../../components/FaqItem';
+import { FORMAT_FAQ_SLUGS, IDEAS_CAPTION, faqBySlug, formatVideos, type CastLineKey, type FormatPageContent, type FormatSlug } from '../../lib/content';
+import '../../styles/pages-f.css';
 import { useVideos } from '../../lib/queries';
 import { posterFirst, randomPool, shuffleForLoad } from '../../lib/videoFind';
 import { TextArrow } from '../../components/TextArrow';
@@ -54,8 +56,9 @@ export function FormatActions({ content }: { content: FormatPageContent }) {
   return (
     <>
       <PrimaryCta size="lg" intent={{ format: formatSlug(content) }} />
+      {/* (founder answer 18) "Browse video library", as on Home: the library is everyone's work, so it is never presented as this format's. */}
       <Cta to="/video-library" kind="ghost" size="lg" arrow>
-        See the work
+        Browse video library
       </Cta>
     </>
   );
@@ -112,6 +115,36 @@ export function FormatIdeas({ content }: { content: FormatPageContent }) {
           {IDEAS_CAPTION}{' '}
           <Link to="/how-we-work" className="fmt-ideas-link">
             <TextArrow lead />How we work
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** (growth round 2) The questions buyers ask about this format, answered in place from the one FAQ list (content FORMAT_FAQ_SLUGS), with the way on to
+ *  every question. Single-open, like /faq. */
+export function FormatFaq({ content }: { content: FormatPageContent }) {
+  const faqs = FORMAT_FAQ_SLUGS[formatSlug(content)].flatMap((slug) => faqBySlug(slug) ?? []);
+  if (!faqs.length) return null;
+  const name = `fmt-faq-${formatSlug(content)}`;
+  return (
+    <section className="section band-alt fmt-faq-section" aria-labelledby={`${name}-h`}>
+      <div className="wrap fmt-faq">
+        <Reveal variant="rise">
+          <h2 id={`${name}-h`} className="h3">
+            Questions about this format
+          </h2>
+        </Reveal>
+        <div className="qa-plate">
+          {faqs.map((f) => (
+            <FaqItem key={f.slug} faq={f} name={name} />
+          ))}
+        </div>
+        <p className="fmt-faq-foot">
+          <Link to="/faq" className="tr-link">
+            All questions
+            <ArrowRight className="size-4" aria-hidden />
           </Link>
         </p>
       </div>

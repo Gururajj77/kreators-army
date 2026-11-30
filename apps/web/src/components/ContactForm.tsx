@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ChangeE
 import { Link, useSearchParams } from 'react-router';
 import { Character, cascade, castLookAt, type CastId, type CharacterHandle, type Expression } from '../cast';
 import { ApiError, api } from '../lib/api';
-import { CAST_LINES, PRIMARY_ACTION, SITE, callPhone, whatsappHref, whatsappPhone, type CastLineKey } from '../lib/content';
+import { CAST_LINES, PRIMARY_ACTION, SITE, type CastLineKey } from '../lib/content';
 import { motionOk, useMotionOk } from '../lib/motionOk';
 import { spring } from '../lib/spring';
 import { ChoiceCards, Field, FieldError, GuideDisclosure, Label, OtherField, StepDots, type Control } from './brief/fields';
@@ -49,6 +49,7 @@ import {
   type Step,
 } from './brief/state';
 import { CastBubble, useCastLine, type CastLine } from './chat';
+import { FasterReply } from './FactText';
 import { ChipRail, Segment } from './tabs';
 import { ActionLit, Cta } from './ui';
 
@@ -637,9 +638,6 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
   // Too many sends from this connection: retrying fails for up to an hour, so the email is the only way on.
   const limited = send.error instanceof ApiError && send.error.status === 429;
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(trial ? 'Trial video request' : 'Question for Kreators.Army')}&body=${encodeURIComponent(summary(mode, draft, intent))}`;
-  const call = callPhone();
-  const wa = whatsappHref();
-  const waPhone = whatsappPhone();
 
   // ---------- Pieces ----------
 
@@ -1100,7 +1098,15 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
               <h2 ref={doneRef} tabIndex={-1} className="h2-sm">
                 {trial ? 'Thanks, your brief is in' : 'Thanks, we have your question'}
               </h2>
-              <p className="lead">{trial ? "Next, we'll confirm the trial's scope, number of videos and any fee in writing." : "We'll reply by email."}</p>
+              {/* (founder answers 2 and 6) The trial is free; we usually reply within 48 to 72 hours. */}
+              <p className="lead">
+                {trial ? "Next, we'll confirm the trial's scope in writing. We usually reply within 48 to 72 hours." : "We'll reply by email, usually within 48 to 72 hours."}
+              </p>
+              {/* (Follow-up 2, 2026-11-30) Right under the reply time, on both thank-you screens: the faster way, email or WhatsApp (the number is the
+                  wa.me link). It replaces the old "You can also reach us at ..." line, which named the same two. */}
+              <p className="m-0 small text-muted cf-faster">
+                <FasterReply className="cf-link" />
+              </p>
               <div className="cf-done-actions">
                 <Cta to="/video-library" kind="ghost" arrow>
                   Browse video library
@@ -1109,38 +1115,6 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
                   How we work
                 </Cta>
               </div>
-              <p className="m-0 small text-muted">
-                You can also reach us at{' '}
-                <a href={`mailto:${SITE.email}`} className="cf-link">
-                  {SITE.email}
-                </a>
-                {/* (KA-40) WhatsApp as its own link, as on /faq: the number alone only opens a call. */}
-                {wa && waPhone ? (
-                  <>
-                    {' '}
-                    or{' '}
-                    <a href={wa} target="_blank" rel="noreferrer" className="cf-link">
-                      WhatsApp
-                    </a>{' '}
-                    / call{' '}
-                    <a href={`tel:${waPhone.tel}`} className="cf-link">
-                      {waPhone.display}
-                    </a>
-                    .
-                  </>
-                ) : call ? (
-                  <>
-                    {' '}
-                    or call{' '}
-                    <a href={`tel:${call.tel}`} className="cf-link">
-                      {call.display}
-                    </a>
-                    .
-                  </>
-                ) : (
-                  '.'
-                )}
-              </p>
             </div>
           )}
         </div>

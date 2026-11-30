@@ -735,7 +735,7 @@ const post: Post = {
       },
     },
 
-    { type: 'cta', text: 'Want the kit run for you, on your own product? See the format first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'Want the kit run for you, on your own product? See the format first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     { type: 'h2', id: 'consent-language-locations', text: 'How do you handle consent, language and locations?', toc: 'Consent, language, locations' },
 
@@ -778,7 +778,7 @@ const post: Post = {
 
     'Like talking to strangers? So do we. [Our careers page](/careers) is the place to start.',
 
-    "If you'd rather hand the footpath to a crew, Kreators.Army plans, shoots and edits street interviews for D2C brands. See the format on your own brand first: scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).",
+    "If you'd rather hand the footpath to a crew, Kreators.Army plans, shoots and edits street interviews for D2C brands. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).",
   ],
 
   faqs: [
@@ -871,9 +871,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-know-hows',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose material connections with terms such as "advertisement", "sponsored" or "paid promotion". CLAIMS.md E26.',
     },

@@ -561,7 +561,7 @@
     left: 32px;
   }
 
-  /* gate13: side by side, the reach block's first line ("Part of Kreators.App", centred in its 44 px target) sits on the link groups' title
+  /* gate13: side by side, the reach block's first line ("Sister brand: Kreators.App", centred in its 44 px target) sits on the link groups' title
      line instead of 13 px under it, so both columns start on one line. */
   @media (min-width: 1180px) {
     .ft-lead {

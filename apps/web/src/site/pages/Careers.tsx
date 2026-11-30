@@ -10,7 +10,7 @@ import { useLineOnView } from './FormatPage';
 
 /** What each role does, in the words the site already uses for those stages of a shoot. */
 const ROLE_BODY: Record<CastId, string> = {
-  bolu: 'Take the mic to the street and get real people answering on camera.',
+  bolu: "Take the mic to the street and get real people answering on camera. You'll hear 'no' a lot. Good anchors smile and ask the next person.",
   tiko: 'Go out with the anchors and capture real reactions, picture and sound.',
   gola: 'Turn the best reactions into short videos for Reels and Shorts.',
   sochu: 'Write simple, sharp questions that get honest answers.',
@@ -73,7 +73,7 @@ export default function Careers() {
                 Talk to <span className="g-word">strangers</span> for a living
               </>
             }
-            lead="We're a team of creative people. We take the conversation to the street and turn real reactions into videos people actually watch."
+            lead="We're a team of creative people in Bengaluru. We take the conversation to the street, in English, Hindi or Hinglish, and turn real reactions into videos people actually watch."
           />
           <Character ref={bolu} who="bolu" size="clamp(112px, 30vw, 150px)" prop expression="talking" className="cr-hero-bolu">
             <CastBubble {...cast.bubble('careers.hero')} side="end" />

@@ -12,6 +12,9 @@
     { "pattern": "www.kreators.army", "custom_domain": true }
   ],
   "vars": { "PUBLIC_URL": "https://kreators.army" },
+  // Once a day at 03:17 UTC (08:47 IST): delete untouched partial enquiries 180 days after their last save, and repair the stage of any row
+  // an older Worker moved (src/leadPipeline.ts, the scheduled handler in src/index.ts). Cron triggers are part of the Free plan.
+  "triggers": { "crons": ["17 3 * * *"] },
   // The built web app is served as static assets by the same Worker.
   // Any /api/* request runs the Worker; everything else is a file. Every public page is prerendered (/pricing is pricing.html, /pricing/ redirects
   // to /pricing), so an address that holds nothing gets 404.html with a 404: a noindex "Page not found" that still boots the app, so a route the

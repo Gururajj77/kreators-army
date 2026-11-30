@@ -1,0 +1,245 @@
+import { formatInr } from '@kreators/shared';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { Character } from '../../cast';
+import { FasterReply, linkFacts } from '../../components/FactText';
+import { Cta, HeroCopy, PrimaryCta, Reveal, Seo } from '../../components/ui';
+import { FACTS as SITE_FACTS, FOUNDER_PROFILES, PACKAGES, SITE, TRIAL_TERMS_HREF } from '../../lib/content';
+import '../../styles/pages-e.css';
+
+// /about (founder answers 14 and 15, 2026-11-30). Every line comes from the verified facts in .work/growth2/research/r2-brandingbum.txt (our Terms,
+// brandingbum.com, BrandingBum's own Contra and SlideShare pages, kreators.app), the blog's approved author bio, or the founder's answers 2, 3, 5,
+// 6, 8, 10 and 15. No founding year, no years of experience, no client results: the public sources disagree on the years, and results are not
+// ours to print. "Managed and owned by BrandingBum" is the one parent line; "formerly Kreators.Agency" is said here once, and nowhere else.
+
+export const ABOUT_DESCRIPTION =
+  'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands. Managed and owned by BrandingBum, founded by Shubham Aggarwal.';
+
+const FOUNDER = 'Shubham Aggarwal';
+const KREATORS_APP = 'https://kreators.app/';
+const CONSENT_GUIDE = '/blog/street-interview-consent-india';
+
+/** The founder's own profiles (lib/content FOUNDER_PROFILES): their LinkedIn and X, never the studio's channels. */
+const FOUNDER_LINKS = FOUNDER_PROFILES;
+
+const PROMISES: { text: string; link?: { to: string; label: string } }[] = [
+  { text: 'Real strangers, never AI or paid actors.' },
+  { text: 'Everyone on camera agrees to be filmed.', link: { to: CONSENT_GUIDE, label: 'How consent works for street interviews in India' } },
+  { text: 'Usage rights included on full payment, including ads.' },
+];
+
+const packages = PACKAGES.map((p, i) => `${i === PACKAGES.length - 1 ? 'or ' : ''}${p.videos} for ${formatInr(p.fee)}`).join(', ');
+
+const STEPS: { name: string; body: ReactNode }[] = [
+  { name: 'Send the brief', body: 'Tell us your goal, how your brand should show up and what every video must include.' },
+  {
+    name: 'See a trial on your brand',
+    body: (
+      <>
+        Most trials are 1 to 3 videos and take 7 to 14 days. The trial is free unless we agree otherwise in writing before it starts, and we confirm the
+        scope in writing too. Trial videos are for review only. They can't be posted or used in ads unless you buy a package (see our <Link to={TRIAL_TERMS_HREF} className="ab-inline">Terms</Link>).
+      </>
+    ),
+  },
+  {
+    name: 'Pick a package',
+    body: linkFacts(
+      `Choose ${packages}, for one brand. You sign the pilot agreement and pay in full up front. The pilot is a month to check we're a good fit. It isn't a retainer contract. ${SITE_FACTS.retainer}`,
+      'ab-inline',
+    ),
+  },
+  { name: 'Shoot, edit, deliver', body: 'We make your batch in one planned cycle, usually 14 to 21 days. Usage rights, including ads, pass to you on full payment.' },
+];
+
+/** The facts card beside the hero: the answers a visitor (or an answer engine) looks for first. */
+const FACTS: { term: string; detail: ReactNode }[] = [
+  { term: 'Based in', detail: 'Bengaluru, India' },
+  { term: 'Where we shoot', detail: 'Bengaluru. Other major Indian cities soon, at an additional cost.' },
+  { term: 'Languages', detail: 'English, Hindi or Hinglish. Hindi is optional.' },
+  {
+    term: 'Owned by',
+    detail: (
+      <a href={SITE.owner.url} target="_blank" rel="noreferrer" className="ab-out">
+        {SITE.owner.name}
+        <ArrowUpRight className="size-3.5" aria-hidden />
+      </a>
+    ),
+  },
+  { term: 'Founder', detail: FOUNDER },
+  {
+    term: 'Reply time',
+    detail: (
+      <>
+        {SITE_FACTS.reply} <FasterReply className="ab-inline" breakEmail />
+      </>
+    ),
+  },
+];
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <Reveal as="section" id={id} className="ab-section">
+      <h2 className="h3 ab-h">{title}</h2>
+      {children}
+    </Reveal>
+  );
+}
+
+export default function About() {
+  return (
+    <>
+      <Seo title="About us" description={ABOUT_DESCRIPTION} />
+
+      <section className="page-hero ab-hero" data-align="left">
+        <div className="ground" aria-hidden />
+        <div className="wrap ab-hero-in">
+          <HeroCopy
+            eyebrow="About us"
+            title={
+              <>
+                We take your question to the <span className="g-word">street</span>
+              </>
+            }
+            lead="Kreators.Army is a Bengaluru studio that makes vox pop videos for D2C brands. A host asks real people one question on the street. We cut the best answers into short videos for Reels and Shorts."
+          >
+            <PrimaryCta size="lg" />
+            <Cta to="/case-studies" kind="ghost" size="lg" arrow>
+              See case studies
+            </Cta>
+          </HeroCopy>
+
+          <aside className="ab-facts plate" aria-labelledby="ab-facts-h">
+            <Character who="bolu" size={88} prop className="ab-facts-cast" />
+            <h2 id="ab-facts-h" className="caption ab-facts-title">
+              At a glance
+            </h2>
+            <dl className="ab-dl">
+              {FACTS.map((f) => (
+                <div key={f.term} className="ab-dl-row">
+                  <dt>{f.term}</dt>
+                  <dd>{f.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <div className="wrap ab-body">
+        <Section id="who-we-are" title="Who we are">
+          <p className="ab-p">
+            We make vox pop videos: short street interviews built around your product or your category. People answer in their own words, on camera, with no
+            script. Real reactions make strong openings, and they feel more honest than an ad.
+          </p>
+          <p className="ab-p">Our team plans the questions, runs the interviews, films the shoot and edits each video for short-form feeds.</p>
+          <ul className="ab-promises">
+            {PROMISES.map((p) => (
+              <li key={p.text}>
+                <span className="ab-tick" aria-hidden>
+                  <Check className="size-4" strokeWidth={3} />
+                </span>
+                <span>
+                  {p.text}
+                  {p.link && (
+                    <>
+                      {' '}
+                      <Link to={p.link.to} className="ab-inline">
+                        {p.link.label}
+                      </Link>
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="brandingbum" title="Managed and owned by BrandingBum">
+          <p className="ab-p">
+            Kreators.Army is managed and owned by{' '}
+            <a href={SITE.owner.url} target="_blank" rel="noreferrer" className="ab-inline">
+              BrandingBum
+            </a>
+            , a Bengaluru studio run by {FOUNDER}. BrandingBum began with brand design: brand identities, brand strategy and websites for startups. Today it also
+            helps founders and creators with personal branding and content. Kreators.Army is the part of BrandingBum that makes videos for brands.
+          </p>
+          <p className="ab-p">
+            Our sister brand,{' '}
+            <a href={KREATORS_APP} target="_blank" rel="noreferrer" className="ab-inline">
+              Kreators.App
+            </a>
+            , is a daily planner app for creators, freelancers, founders and students. BrandingBum builds it too.
+          </p>
+        </Section>
+
+        <Section id="founder" title="The founder">
+          <div className="ab-person plate">
+            <div className="ab-person-head">
+              <span className="ab-monogram" aria-hidden>
+                SA
+              </span>
+              <div>
+                <p className="h4 ab-person-name">{FOUNDER}</p>
+                <p className="small ab-person-role">Founder, Kreators.Army and BrandingBum</p>
+              </div>
+            </div>
+            <p className="ab-p">
+              {FOUNDER} founded Kreators.Army. He also founded BrandingBum, where he works on brand strategy, personal branding and content for founders and
+              creators. He writes the guides on our blog. They share the methods our team uses on its shoots.
+            </p>
+            <p className="tr-links ab-links">
+              <Link to="/blog" className="tr-link">
+                Read his guides
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              {FOUNDER_LINKS.map((s) => (
+                <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="tr-link">
+                  {s.label}
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              ))}
+            </p>
+          </div>
+        </Section>
+
+        <Section id="how-we-work" title="How we work">
+          <ol className="ab-steps">
+            {STEPS.map((s, i) => (
+              <li key={s.name} className="ab-step">
+                <span className="ab-step-n" aria-hidden>
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="h4">{s.name}</h3>
+                  <p className="ab-p">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="tr-links ab-links">
+            <Link to="/how-we-work" className="tr-link">
+              How we work, step by step
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link to="/pricing" className="tr-link">
+              Packages and pricing
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </p>
+        </Section>
+
+        <Section id="where-we-shoot" title="Where we shoot">
+          <p className="ab-p">
+            We shoot in Bengaluru. Soon we'll also shoot in other major Indian cities, at an additional cost. We interview in English, Hindi or Hinglish. Hindi
+            is optional, so pick what suits your audience.
+          </p>
+        </Section>
+
+        <Section id="formerly-kreators-agency" title="Our old name">
+          <p className="ab-p">Before Kreators.Army, we were called Kreators.Agency. If you followed us under that name, you're in the right place.</p>
+        </Section>
+      </div>
+    </>
+  );
+}

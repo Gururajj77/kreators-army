@@ -308,7 +308,7 @@ export interface MechanismsBlock {
   caption?: Plain;
 }
 
-/** The site's one primary action ('Request a trial video', /contact), with an optional lead-in line. The label is fixed; never "free". */
+/** The site's one primary action ('Request a trial video', /contact), with an optional lead-in line. The label is fixed. (Founder answer 2 lets copy call the trial free.) */
 export interface CtaBlock {
   type: 'cta';
   text?: Inline;

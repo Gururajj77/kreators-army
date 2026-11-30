@@ -277,7 +277,7 @@ const post: Post = {
 
     `Plenty of viewers are thinking the same thing, and hearing a stranger say it out loud lowers their guard.`,
 
-    `The doubt has numbers behind it. In [PwC's 2024 survey of Indian shoppers](https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), 77% said they discover new brands on social media and 81% check reviews there, yet it was their least-trusted channel[^pwc-voice-2024]. People shop on the feed and doubt it at the same time. A sceptic on screen says the doubt for them.`,
+    `The doubt has numbers behind it. In [PwC's 2024 survey of Indian shoppers](https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), 77% said they discover new brands on social media and 81% check reviews there, yet it was their least-trusted channel[^pwc-voice-2024]. People shop on the feed and doubt it at the same time. A sceptic on screen says the doubt for them.`,
 
     {
       type: 'script',
@@ -734,7 +734,7 @@ const post: Post = {
 
     `Check the people figure before you trust the percentages. On 500 plays, a two-point lead is ten people. That's too few to rebuild an edit around, so run the test again on the next batch.`,
 
-    { type: 'cta', text: 'Want to see these hooks cut from footage of your own product? See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'Want to see these hooks cut from footage of your own product? See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- Backfire
     { type: 'h2', id: 'hooks-that-backfire', text: 'Which hooks backfire?', toc: 'Hooks that backfire' },
@@ -746,7 +746,7 @@ const post: Post = {
       items: [
         `**Bait with no payoff.** "The answers shocked everyone" over a run of polite answers. Viewers who stay feel tricked, and your next video starts with less goodwill.`,
         `**The participant as punchline.** A contrast or a contradiction works when viewers laugh with the person. Once it's at them, viewers take the stranger's side.`,
-        `**Staged moments.** A pause you asked for, a planted sceptic, a rehearsed correction. If anyone on screen is paid, employed or cast, [India's endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect that to be disclosed clearly[^endorsement].`,
+        `**Staged moments.** A pause you asked for, a planted sceptic, a rehearsed correction. If anyone on screen is paid, employed or cast, [India's endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect that to be disclosed clearly[^endorsement].`,
         `**Claims riding on a street answer.** India's advertising code expects factual claims to be [capable of substantiation](https://www.ascionline.in/the-asci-code-guidelines/)[^asci-code]. A stranger saying a product works proves nothing, so keep hooks about habits and feelings.`,
         `**Hype in the caption.** "Most shocking", "you won't believe". Real footage doesn't need either, and they make it look like everything else in the feed.`,
       ],
@@ -868,10 +868,10 @@ const post: Post = {
     {
       id: 'pwc-voice-2024',
       title: "82% of Indian consumers consider protection of personal data as the most crucial factor in building trust: PwC's Voice of the Consumer Survey 2024",
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
       date: '2024-07-11',
-      note: 'CLAIMS S17/E13: 77% discover new brands on social media and 81% seek reviews there; social media is the least-trusted channel.',
+      note: 'CLAIMS S17/E13: 77% discover new brands on social media and 81% seek reviews there; social media is the least-trusted channel. Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'ikea-effect',
@@ -887,7 +887,7 @@ const post: Post = {
       url: 'https://doi.org/10.1080/17512786.2016.1223551',
       publisher: 'Journalism Practice 11(8) (Kathleen Beckers, University of Antwerp)',
       date: '2017',
-      note: 'CLAIMS E07: a content analysis of 2,000 Flemish TV vox pops; journalists hardly ever say the interviewees may not represent the whole population. Sole author per Crossref; CLAIMS.md lists Beckers and Walgrave.',
+      note: 'CLAIMS E07: a content analysis of 2,000 Flemish TV vox pops; journalists hardly ever say the interviewees may not represent the whole population. Sole author per Crossref.',
     },
     {
       id: 'dissonance',
@@ -899,9 +899,9 @@ const post: Post = {
     },
     {
       id: 'endorsement',
-      title: 'Endorsement Know-hows! For celebrities, influencers and virtual influencers on social media platforms',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26 and 5.7: material connections must be disclosed with terms such as "advertisement", "sponsored" or "paid promotion".',
     },

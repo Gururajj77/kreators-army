@@ -34,12 +34,13 @@ const CAST_SIZE = 'var(--ft-cast)';
 
 const GLANCE_MS = 1800;
 
-/** The parent brand, named above the contacts. */
+/** (founder answer 15) The sister brand, named above the contacts. BrandingBum, in the bottom bar, is the only parent line. */
 const PARENT = { name: 'Kreators.App', url: 'https://kreators.app' } as const;
 
 const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
 
-/** Three brand marks in one weight: lucide has no brand icons, so these are drawn here. All on a 24 px grid. */
+/** The brand marks in one weight: lucide has no brand icons, so these are drawn here. All on a 24 px grid. (Follow-up 2, 2026-11-30) YouTube is the
+ *  fourth: a rounded screen with the play mark cut out, in the Instagram mark's weight. */
 const SOCIAL_ICON: Record<string, ReactNode> = {
   Instagram: (
     <>
@@ -55,6 +56,12 @@ const SOCIAL_ICON: Record<string, ReactNode> = {
     <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45Z" />
   ),
   X: <path d="M17.75 2.5h3.07l-6.71 7.67L22 21.5h-6.18l-4.84-6.33-5.54 6.33H2.37l7.18-8.21L2 2.5h6.34l4.38 5.79 5.03-5.79Zm-1.08 17.2h1.7L7.4 4.2H5.57l11.1 15.5Z" />,
+  YouTube: (
+    <path
+      fillRule="evenodd"
+      d="M6.4 5h11.2A4.4 4.4 0 0 1 22 9.4v5.2a4.4 4.4 0 0 1-4.4 4.4H6.4A4.4 4.4 0 0 1 2 14.6V9.4A4.4 4.4 0 0 1 6.4 5Zm3.6 4v6l5.2-3L10 9Z"
+    />
+  ),
 };
 
 // ---------- The CTA's ring (library-slider-cta-spec §3; round 13: interactive, as the library's) ----------
@@ -344,10 +351,10 @@ export function Footer() {
           <div className="ft-top">
             <div className="ft-lead">
               <div className="ft-reach">
-                {/* The parent brand first (round 13): its mark and "Part of Kreators.App", one link to it. */}
+                {/* The sister brand first (round 13; founder answer 15 made it a sister, not a parent): its mark and its name, one link to it. */}
                 <a className="ft-link ft-parent" href={PARENT.url} target="_blank" rel="noopener">
                   <img className="ft-parent-logo" src="/logos/kreators-app.svg" alt="" width={22} height={22} decoding="async" />
-                  Part of {PARENT.name}
+                  Sister brand: {PARENT.name}
                 </a>
                 <ul className="ft-contacts">
                   <li>

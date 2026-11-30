@@ -15,8 +15,8 @@ const meta: PostMeta = {
     'street interview setup',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
-  readingMinutes: 27,
+  dateModified: '2026-11-30',
+  readingMinutes: 28,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

@@ -1,4 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import { TextArrow } from '../../components/TextArrow';
 import { DeckCard } from '../../components/frames';
 import { HeroCopy, PrimaryCta, Reveal, ResultsNote, Seo, Tile, TileBody, type TileTone } from '../../components/ui';
 import { FOUNDER_QUOTE, TESTIMONIALS } from '../../lib/content';
@@ -35,7 +37,7 @@ export default function Testimonials() {
   }, [data]);
   return (
     <>
-      <Seo title="Testimonials" description="Founders and marketing teams on making vox pop videos with Kreators.Army." />
+      <Seo title="Testimonials" description="What founders and marketing teams told us after their vox pop videos with Kreators.Army went live, in their own words." />
       <section className="tm-page">
         <div className="ground" aria-hidden />
         <div className="wrap tm-wall">
@@ -90,6 +92,13 @@ export default function Testimonials() {
         </div>
         <div className="wrap">
           <ResultsNote className="tm-note" />
+          {/* (founder answer 17) The detail behind the quotes: what we made for each brand. */}
+          <p className="tr-links mt-6">
+            <Link to="/case-studies" className="tr-link">
+              Read the case studies: what we made for each brand
+              <TextArrow />
+            </Link>
+          </p>
           {/* (KA-34) The page's own ask, after the wall: the footer's is a long scroll away. */}
           <div className="mt-10 flex">
             <PrimaryCta size="lg" />

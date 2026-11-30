@@ -5,7 +5,8 @@ import { CastBubble, useCastLine } from '../../components/chat';
 import { Street } from '../../components/street';
 import { Cta, HeroCopy, PrimaryCta, Reveal, SectionHead, Seo, whenSeen } from '../../components/ui';
 import { TextArrow } from '../../components/TextArrow';
-import { FOUNDER_QUOTE, STILLS, type Still } from '../../lib/content';
+import { FACTS, FOUNDER_QUOTE, STILLS, type Still } from '../../lib/content';
+import '../../styles/pages-f.css';
 import { PlatformStrip } from '../home/Platforms';
 
 // Editorial: left-aligned, photo-led (V2-SPEC 5.8, visual §2.8). The hero's right side is the street in a 28-radius plate with Bolu holding the mic out.
@@ -16,30 +17,91 @@ import { PlatformStrip } from '../home/Platforms';
 const OPENING: Still[] = [STILLS.streetTrio, STILLS.streetCorner, STILLS.hostGroup];
 
 /**
- * (KA-37) Why it works, in three explained reasons instead of six bare labels, each with the guide that goes deeper. Every sentence is one the site
- * already states (content.ts: FAQS what-is-voxpop-content and are-the-answers-scripted, WE_CANNOT, POSTS what-is-vox-pop-content, PACKAGE_INCLUDES).
+ * (KA-37) Why it works, in three explained reasons instead of six bare labels, each with the guide that goes deeper. (growth round 2) Each now adds one
+ * general truth about the format, in our own words: viewers wait for the answer, a real person stands out among AI-made ads, several voices feel like
+ * proof. None is a promise.
  * The photos are frames in neither the band above nor the spread below, so no photo shows twice within a screen or two.
  */
 const REASONS: { still: Still; title: string; body: string; guide: { label: string; to: string } }[] = [
   {
     still: STILLS.fyndflow,
     title: 'Real answers hold attention',
-    body: "Nobody knows what a stranger will say next. That's what makes the format work.",
+    body: 'Nobody knows what a stranger will say next, so viewers stay to find out. A good question also gets them answering it in their heads.',
     guide: { label: 'Why vox pops work', to: '/blog/psychology-of-vox-pop' },
   },
   {
     still: STILLS.eightClub,
     title: 'Made for the feed',
-    body: "Real people talking, cut vertical for Reels and Shorts. It looks like something from a friend's feed, not like an ad.",
+    body: "Real people talking, cut vertical for Reels and Shorts. Feeds are filling up with AI-made ads, and a real person on a real street stands out.",
     guide: { label: 'Where to post vox pop videos', to: '/blog/where-to-post-vox-pop-videos' },
   },
   {
     still: STILLS.anshMehra,
     title: 'Planned, never scripted',
-    body: "We plan the objective, the questions, the setup and who we approach. We don't script what people say.",
+    body: "We plan the questions and who we approach. We don't script what people say. One answer is an opinion. Five strangers in one video start to feel like proof.",
     guide: { label: 'What is vox pop content?', to: '/blog/what-is-vox-pop-content' },
   },
 ];
+
+/** The two-tone statement: the plain half, then the bold half. (growth round 2) Reworded so it no longer echoes a competitor's heading. */
+const THESIS = ['Ads tell people what to think.', "A stranger's honest answer lets them decide for themselves."] as const;
+const THESIS_WORDS = THESIS.join(' ').split(' ').length;
+
+/**
+ * (growth round 2) What the research says: four general findings about trust and ads, each opened and quoted on 2026-11-30 (CLAIMS.md section 9:
+ * N01, N06, N03, N04), each with its source on the page. About ads and trust in general, never about our videos, and never beside a promise.
+ */
+const RESEARCH: { figure: string; text: string; source: string; url: string }[] = [
+  {
+    figure: '88%',
+    text: 'trust recommendations from people they know more than any other channel. People trust people.',
+    source: 'Nielsen, Trust in Advertising, 2021 (40,000+ people)',
+    url: 'https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/',
+  },
+  {
+    figure: '1.7 seconds',
+    text: 'is about how long people spend with a post in a mobile feed. So the first moment of a video has to earn the rest.',
+    source: 'Facebook IQ, 2016',
+    url: 'https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative',
+  },
+  {
+    figure: 'AI ads',
+    text: 'were spotted by most viewers, who found them more annoying, boring and confusing than other ads. Brain scans showed weaker memory activity, too.',
+    source: 'NielsenIQ, 2024 (2,000+ people)',
+    url: 'https://nielseniq.com/global/en/news-center/2024/niq-research-uncovers-hidden-consumer-attitudes-toward-ai-generated-ads/',
+  },
+  {
+    figure: 'Up to 89%',
+    text: "of a digital ad's success comes from the creative, when the creative is strong. The video is the part you control.",
+    source: 'Nielsen, 2017',
+    url: 'https://www.nielsen.com/insights/2017/perspectives-want-a-successful-ad-get-creative/',
+  },
+];
+
+function Research() {
+  return (
+    <section className="section band-alt vp-research-section" aria-labelledby="vp-research-h">
+      <div className="wrap">
+        <SectionHead center={false} title={<span id="vp-research-h">What the research says</span>} lead={`${FACTS.realPeople} Here is why that matters.`} />
+        <ul className="vp-research">
+          {RESEARCH.map((r, i) => (
+            <Reveal key={r.figure} as="li" i={i % 2} className="plate vp-research-item">
+              <p className="vp-research-figure">{r.figure}</p>
+              <p className="vp-research-text">{r.text}</p>
+              <p className="vp-research-source">
+                Source:{' '}
+                <a href={r.url} target="_blank" rel="noreferrer">
+                  {r.source}
+                </a>
+              </p>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="vp-research-note">These studies are about people and ads in general, not about our videos. How a video performs depends on many things, so we never promise views or sales.</p>
+      </div>
+    </section>
+  );
+}
 
 /** Bolu on the street, mic out, says the band's line once the plate is in view. */
 function StreetPlate() {
@@ -73,7 +135,10 @@ function StreetPlate() {
 export default function WhyVoxpop() {
   return (
     <>
-      <Seo title="Why vox pop" description="Vox pop means voice of the people: real people on the street answering real questions, built into short videos for Reels, Shorts and other feeds." />
+      <Seo
+        title="Why vox pop videos work for brands"
+        description="Why street interviews work: real people, honest answers, no script. What research says about trust, attention, AI-made ads and creative, with sources."
+      />
 
       <section className="vp-cover">
         <div className="ground" aria-hidden />
@@ -86,7 +151,7 @@ export default function WhyVoxpop() {
                 The voice of the <span className="g-word">people</span>
               </>
             }
-            lead="We film real people answering questions about what you sell. Their reactions are natural, so they feel more real than scripted ads."
+            lead="We film real people answering questions about what you sell. They aren't reading lines, so viewers believe them more than a scripted ad."
           >
             <PrimaryCta size="lg" />
           </HeroCopy>
@@ -103,7 +168,7 @@ export default function WhyVoxpop() {
         <span className="scrim vp-band-scrim" aria-hidden />
         <div className="wrap vp-band-line">
           <h2 id="vp-stop" className="display">
-            They skip ads. They stop for people.
+            A real answer is hard to scroll past.
           </h2>
         </div>
       </section>
@@ -117,16 +182,18 @@ export default function WhyVoxpop() {
             scrub
             title={
               <>
-                <span className="sr-only">People scroll past ads. But they stop when they see real people talking.</span>
-                <span aria-hidden className="vp-thesis-text" style={{ '--words': 13 } as CSSProperties}>
-                  {'People scroll past ads.'.split(' ').map((w, i) => (
+                <span className="sr-only">
+                  {THESIS[0]} {THESIS[1]}
+                </span>
+                <span aria-hidden className="vp-thesis-text" style={{ '--words': THESIS_WORDS } as CSSProperties}>
+                  {THESIS[0].split(' ').map((w, i) => (
                     <span key={i} className="scrub-word" style={{ '--w': i } as CSSProperties}>
                       {w}{' '}
                     </span>
                   ))}
                   <b>
-                    {'But they stop when they see real people talking.'.split(' ').map((w, i, all) => (
-                      <span key={i} className="scrub-word" style={{ '--w': i + 4 } as CSSProperties}>
+                    {THESIS[1].split(' ').map((w, i, all) => (
+                      <span key={i} className="scrub-word" style={{ '--w': i + THESIS[0].split(' ').length } as CSSProperties}>
                         {w}
                         {i < all.length - 1 ? ' ' : ''}
                       </span>
@@ -157,6 +224,7 @@ export default function WhyVoxpop() {
             ))}
           </ul>
           <p className="vp-reasons-foot">
+            Need a step-by-step demo or a tutorial? A creator video may do that job better.{' '}
             <Link to="/blog/vox-pop-vs-ugc" className="vp-reason-link">
               Vox pop vs UGC vs testimonials: which should you use?
               <TextArrow />
@@ -164,6 +232,8 @@ export default function WhyVoxpop() {
           </p>
         </div>
       </section>
+
+      <Research />
 
       <section className="band-dark vp-spread">
         <div className="vp-spread-photo">

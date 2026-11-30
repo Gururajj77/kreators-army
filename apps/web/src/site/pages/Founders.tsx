@@ -1,22 +1,33 @@
 import type { Video } from '@kreators/shared';
 import { ArrowRight, ChevronLeft, ChevronRight, Mic } from 'lucide-react';
 import { AnimatePresence, m, type Variants } from 'motion/react';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble } from '../../components/chat';
-import { ReelPause, VideoFrame, previewAllowed, usePlayback } from '../../components/frames';
+import { VideoFrame } from '../../components/frames';
 import { HeroCopy, PrimaryCta, Reveal, SectionHead, Seo, Tile } from '../../components/ui';
-import { VideoTile, useVideoPlayer } from '../../components/video';
+import { useVideoPlayer } from '../../components/video';
 import { FORMATS, INTERACTION_THREAD } from '../../lib/content';
 import { resolveThread } from '../../lib/thread';
 import { useMotionOk } from '../../lib/motionOk';
 import { useVideos } from '../../lib/queries';
 import { spring } from '../../lib/spring';
-import { FormatActions, FormatIdeas, FormatTitle, Reel, formatSlug, useFormat, useLineOnView } from './FormatPage';
+import { FormatActions, FormatFaq, FormatIdeas, FormatTitle, formatSlug, useLineOnView } from './FormatPage';
 
-// Portrait-led: one large video opens the page, a second carries the argument, and the question-of-the-week idea is a deck of polaroids you flick
-// through, each a real question we have filmed with its real video.
+// (founder answer 18, 2026-11-30: no library video features a founder) The page no longer opens on a library video: a random reel there read as a
+// founder example. The hero holds the story a founder tells, in three parts; the argument sits beside the "not used to being on camera?" block; and
+// the question-of-the-week deck keeps its real filmed questions, now labelled as brand shoots, not founder videos.
+
+/** How a founder-led video runs, in the format's own beats (growth round 2, post-gate fix M1). */
+const STORY = [
+  { title: 'The problem', body: 'Your founder asks strangers about the problem your product solves.' },
+  { title: 'Their answers', body: 'People say how they deal with it today.' },
+  { title: 'The product', body: 'When it fits, they try what you made, in front of the person who made it.' },
+];
+
+/** For founders who aren't used to a camera. Every line is how the format already works (FORMATS.founders, the FAQ). */
+const CAMERA = ['No script to learn.', 'We plan the questions with you first.', 'Our anchor and crew stand beside you.', 'We agree how you introduce yourself.'];
 
 const content = FORMATS.founders;
 
@@ -28,20 +39,25 @@ const NEXT = [
   { to: '/blog/vox-pop-for-b2b-brands', label: 'Guide: Vox pop for B2B and SaaS' },
 ];
 
-// ---------- The large portrait ----------
+// ---------- The story panel (where the portrait video was) ----------
 
-/**
- * The large video: a real VideoTile, so it gets the tile-to-player morph, playing its bounded muted preview while it is in view (desktop only, one video
- * on the page at a time, V2-SPEC 3.4), with its own pause control.
- */
-function Portrait({ video, onOpen }: { video: Video; onOpen: (video: Video) => void }) {
-  const { wanted, label, toggle } = usePlayback();
-  const [allowed, setAllowed] = useState(false);
-  useEffect(() => setAllowed(previewAllowed(video)), [video]);
+function StoryPanel() {
   return (
     <div className="fp-frame">
-      <VideoTile video={video} onOpen={onOpen} eager variant="bento" sticker preview="active" active={wanted} />
-      {allowed && <ReelPause wanted={wanted} label={label} onToggle={toggle} className="fp-pause" />}
+      <Tile tone="bolu" className="h-full">
+        <div className="fp-story">
+          <p className="eyebrow m-0">How a founder video runs</p>
+          <ol className="fp-story-list">
+            {STORY.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="fp-story-note">We plan it with you before the shoot. The answers on the street stay real.</p>
+        </div>
+      </Tile>
     </div>
   );
 }
@@ -184,7 +200,7 @@ function QuestionOfTheWeek({ name, body, videos, onOpen }: { name: string; body:
                 <ChevronRight className="size-5" aria-hidden />
               </button>
             </div>
-            <p className="small m-0 fp-qotw-note">Example questions, from topics we have filmed.</p>
+            <p className="small m-0 fp-qotw-note">Real questions from our brand shoots. These aren't founder videos.</p>
           </div>
         </div>
 
@@ -199,11 +215,9 @@ function QuestionOfTheWeek({ name, body, videos, onOpen }: { name: string; body:
 // ---------- Page ----------
 
 export default function Founders() {
-  const { picks, player, pending } = useFormat(content);
   const { data: library = [] } = useVideos();
-  // The deck's videos are the library's, not only this format's, so they open in a player of their own.
+  // The deck's videos are the library's real filmed questions, so they open in a player of their own.
   const deckPlayer = useVideoPlayer(library);
-  const [lead, second] = picks;
   const [withMic, inHand, qotw] = content.cards as [(typeof content.cards)[number], (typeof content.cards)[number], (typeof content.cards)[number]];
   const bolu = useRef<CharacterHandle>(null);
   const hero = useRef<HTMLDivElement>(null);
@@ -217,16 +231,7 @@ export default function Founders() {
         <div className="ground" aria-hidden />
         <div className="wrap fp-hero-in">
           <div ref={hero} className="fp-hero-media" data-bubble-bounds="">
-            {lead ? (
-              <Portrait video={lead} onOpen={player.open} />
-            ) : pending ? (
-              <div className="fp-frame skeleton" aria-hidden />
-            ) : (
-              <Link to="/video-library" className="fp-frame fp-frame-empty">
-                <span>See the work in the video library</span>
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            )}
+            <StoryPanel />
             <Character ref={bolu} who="bolu" size="clamp(104px, 27vw, 150px)" prop expression="happy" className="fp-bolu">
               <CastBubble {...cast.bubble('founders.hero')} side="start" />
             </Character>
@@ -267,7 +272,14 @@ export default function Founders() {
             </Reveal>
           </div>
           <Reveal className="fp-why-media">
-            <Reel video={second} pending={pending} onOpen={player.open} />
+            <Tile tone="plate" className="fp-camera">
+              <h3 className="h4 m-0">Not used to being on camera?</h3>
+              <ul>
+                {CAMERA.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </Tile>
           </Reveal>
         </div>
       </section>
@@ -282,7 +294,8 @@ export default function Founders() {
 
       <FormatIdeas content={content} />
 
-      {player.dialog}
+      <FormatFaq content={content} />
+
       {deckPlayer.dialog}
     </>
   );

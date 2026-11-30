@@ -2587,6 +2587,35 @@
     margin: 0;
   }
 
+  /* (Follow-up 2, 2026-11-30) A link inside facts text (components/FactText.tsx): the email, the WhatsApp number, "our pricing page". In the ink of
+     the words around it, underlined, and an address may break anywhere rather than overflow a phone's column. */
+  .fact-link {
+    color: var(--ink);
+    font-weight: var(--w-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fact-link:hover {
+      color: var(--act-ink-hover);
+    }
+  }
+
+  /* The WhatsApp number in facts text: one piece, never "+91" alone at a line's end. */
+  .fact-nowrap {
+    white-space: nowrap;
+  }
+
+  /* (f7) The email in a narrow column's facts text (linkFacts breakEmail: About's "Reply time"): an inline box no wider than its line, so the
+     address moves down whole and splits (after the "@", FactText's <wbr>) only in a column narrower than the address. */
+  .fact-mail {
+    display: inline-block;
+    max-width: 100%;
+  }
+
   /* (KA-30) The answer's own page: a quiet link under it, 44px tall to tap. */
   .faqi-link {
     display: inline-flex;

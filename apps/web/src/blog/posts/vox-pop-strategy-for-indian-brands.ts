@@ -105,7 +105,7 @@ const post: Post = {
 
     "A viewer may not treat a stranger's answer as fact, but they still measure themselves against it.",
 
-    "It matters in India too. In [PwC's 2024 survey of Indian shoppers](https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), 77% said they discover new brands on social media and 81% check reviews there, yet social media was their least-trusted channel[^pwc-india-2024]. Polished claims get discounted. A stranger who talks like your cousin doesn't.",
+    "It matters in India too. In [PwC's 2024 survey of Indian shoppers](https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), 77% said they discover new brands on social media and 81% check reviews there, yet social media was their least-trusted channel[^pwc-india-2024]. Polished claims get discounted. A stranger who talks like your cousin doesn't.",
 
     { type: 'h2', id: 'three-forces', text: 'What are the three forces inside a vox pop?', toc: 'The three forces' },
 
@@ -317,7 +317,7 @@ const post: Post = {
         "Metro premises aren't open for casual filming. Bengaluru's Namma Metro [needs prior permission and charges a fee for shoots](https://www.thenewsminute.com/karnataka/bengaluru-after-4-years-bmrcl-allows-film-shooting-in-metro-trains-and-premises)[^bmrcl]. Malls are private property, so ask management first.",
         "Get a signed release from everyone you feature, and tell them where the video will appear. India's data protection rules [come into force in phases through 2027](https://www.theweek.in/wire-updates/business/2025/11/14/del148-biz-dpdp-rules-ld-govt.html)[^dpdp-rules], so check your release with a lawyer.",
         "Film no one under 18 without a parent's written consent.",
-        "If anyone on camera is paid, works for you or was cast, [India's endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect you to disclose it[^endorsement]. Never present a staged answer as spontaneous.",
+        "If anyone on camera is paid, works for you or was cast, [India's endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect you to disclose it[^endorsement]. Never present a staged answer as spontaneous.",
         'The full picture is in [our guide to filming consent in India](/blog/street-interview-consent-india).',
       ],
     },
@@ -516,7 +516,7 @@ const post: Post = {
       type: 'callout',
       tone: 'tip',
       title: 'Caption for the sound-off scroll',
-      text: "Burn in captions, in English and, where it helps, the language people actually spoke. Some viewers will meet the clip with the sound off, and a caption in their own script widens who can follow it. The same cuts suit Facebook Reels and Snapchat Spotlight too.",
+      text: "Burn in captions, in English and, where it helps, the language people spoke. Some viewers will meet the clip with the sound off, and a caption in their own script widens who can follow it. The same cuts suit Facebook Reels and Snapchat Spotlight too.",
     },
 
     'Test before you spend.',
@@ -839,7 +839,7 @@ const post: Post = {
 
     "Read it to three colleagues. If one of them answers with a story instead of an opinion, it's ready for the street.",
 
-    "If you'd rather see the format on your own brand before building the loop, [request a trial video](/contact). Scope, the number of trial videos and any fee are confirmed in writing.",
+    "To see the format on your own brand first, [request a trial video](/contact). Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start.",
   ],
 
   faqs: [
@@ -900,16 +900,16 @@ const post: Post = {
     {
       id: 'pwc-india-2024',
       title: "PwC's Voice of the Consumer Survey 2024 (India): press release",
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: '77% discover brands on social media, 81% seek reviews there, least-trusted channel (CLAIMS S17).',
+      date: '2024-07-11',
+      note: '77% discover brands on social media, 81% seek reviews there, least-trusted channel (CLAIMS S17). Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'tv-vox-pop-diversity',
-      title: 'How ordinary is the ordinary (wo)man on the street? An analysis of vox pop characteristics in television news (Beckers, Walgrave and Van den Bulck)',
+      title: 'How Ordinary is the Ordinary (Wo)man on the Street? An analysis of vox pop characteristics in television news',
       url: 'https://doi.org/10.1080/17512786.2016.1223551',
-      publisher: 'Journalism Practice 11(8)',
+      publisher: 'Journalism Practice 11(8) (Kathleen Beckers)',
       date: '2017',
       note: '2,000 Flemish TV vox pops; minorities under-represented; journalists hardly ever flag it (CLAIMS E07).',
     },
@@ -939,9 +939,9 @@ const post: Post = {
     },
     {
       id: 'endorsement',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose material connections with "advertisement", "sponsored" or "paid promotion" (CLAIMS E26).',
     },

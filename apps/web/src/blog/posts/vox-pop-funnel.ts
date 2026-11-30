@@ -412,7 +412,7 @@ const post: Post = {
       ],
     },
 
-    `If we made the videos, usage rights transfer on full payment, ads included, on the terms of your pilot agreement.`,
+    `If we made the videos, usage rights transfer on full payment, ads included, on the terms of your signed agreement.`,
 
     `What to watch: replies and DMs that ask about price or where to buy, and visits from the clip to the product page. Those tell you the clip reached someone who is deciding. The sale itself still depends on the product, the price and the offer.`,
 
@@ -621,7 +621,7 @@ const post: Post = {
 
     `Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands. If you'd rather hand the afternoon over, we plan the questions, approach people, run the interviews and edit the batch. Packages start at 5 videos for ₹50,000 (GST extra where applicable). [Our vox pop pricing](/pricing) has the rest.`,
 
-    { type: 'cta', text: 'Want to see the format on your own product before you plan a stack? Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'Want to see the format on your own product before you plan a stack? Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     { type: 'h2', id: 'product-brands', text: 'How do you adapt the stack to a product brand?', toc: 'Adapting it to a product brand' },
 
@@ -710,7 +710,7 @@ const post: Post = {
       verdict: 'The test: would the person recognise their own answer if they watched the clip?',
     },
 
-    `If anyone in your vox pop is paid, works for you or was cast, [India's endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect you to say so clearly[^endorsement]. A staged answer passed off as a stranger's would mislead viewers and undo the thing the stack is built on.`,
+    `If anyone in your vox pop is paid, works for you or was cast, [India's endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect you to say so clearly[^endorsement]. A staged answer passed off as a stranger's would mislead viewers and undo the thing the stack is built on.`,
 
     `Our guide to [filming street interviews in India](/blog/street-interview-consent-india) goes through consent and releases in detail.`,
 
@@ -722,7 +722,7 @@ const post: Post = {
 
     `We control the question, the setup, who we approach, the follow-ups and the edit. We can't control exactly how a stranger will respond in the moment. That's why we don't guarantee views or sales, and [our FAQ on views and sales](/faq/do-you-guarantee-views) says so plainly.`,
 
-    `If you'd like to see the format on your own brand first, [request a trial video](/contact). Scope, the number of trial videos and any fee are confirmed in writing.`,
+    `If you'd like to see the format on your own brand first, [request a trial video](/contact). Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start.`,
   ],
 
   faqs: [
@@ -839,9 +839,9 @@ const post: Post = {
     },
     {
       id: 'endorsement',
-      title: 'Endorsement Know-hows! for celebrities, influencers and virtual influencers on social media platforms',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Material connections must be disclosed with terms such as "advertisement", "sponsored" or "paid promotion" (CLAIMS E26).',
     },

@@ -179,7 +179,7 @@ export function Process() {
   return (
     <section id="how-it-works" className={dark ? 'band-dark how-section' : 'how-section'} data-bubble-bounds="">
       <div className="wrap section">
-        <SectionHead center={false} eyebrow="How it works" title="From trial to batch" lead="Start with a trial on your own brand. If you want to continue, this is how it runs." />
+        <SectionHead center={false} eyebrow="How it works" title="From trial to batch" lead="Start with a free trial on your own brand. If you like what you see, this is how a package runs." />
 
         <EditTimeline
           className="how-timeline"
@@ -208,7 +208,7 @@ export function Process() {
               <b>{PLATFORMS_HEAD.strong}</b> {PLATFORMS_HEAD.rest}
             </h3>
           </Reveal>
-          <PlatformStrip className="how-platforms" />
+          <PlatformStrip className="how-platforms" rail />
         </div>
       </div>
     </section>

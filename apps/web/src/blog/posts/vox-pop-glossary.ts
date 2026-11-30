@@ -556,7 +556,7 @@ const post: Post = {
       text: `Code-switching subtitles keep a participant's mix of languages, such as Hindi and English, or Kannada and English, instead of forcing one. People often switch mid-sentence, and that switch can be the most natural part of the clip. Subtitle what was said rather than asking for an English-only retake.`,
     },
 
-    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- Distribution and analytics
     { type: 'h2', id: 'distribution-terms', text: 'What do TOFU, MoFu and the analytics terms mean?', toc: 'Distribution and analytics' },
@@ -683,7 +683,7 @@ const post: Post = {
       type: 'definition',
       id: 'usage-rights',
       term: 'Usage rights',
-      text: 'Usage rights set where and how a brand may use the final videos, such as its own channels and ads. Kreators.Army transfers usage rights for final videos on full payment, on the terms of the pilot agreement. Trial videos carry none. They are for evaluation only.',
+      text: 'Usage rights set where and how a brand may use the final videos, such as its own channels and ads. Kreators.Army transfers usage rights for final videos on full payment, on the terms of your signed agreement. Trial videos are for review only. They can\'t be posted or used in ads unless you buy a package.',
     },
 
     `One ethical line sits under all five. A staged vox pop passed off as spontaneous misleads the viewer, so if anyone on screen was cast, paid or works for the brand, say so.`,
@@ -703,13 +703,13 @@ const post: Post = {
       type: 'definition',
       id: 'trial',
       term: 'Trial',
-      text: `A trial is a short piece of work on your own brand that lets you see the format before you commit. At Kreators.Army, its scope, the number of trial videos and any fee are confirmed in writing. Trial videos are for evaluation only, so they can't be published, boosted or used in ads.`,
+      text: `A trial is a short piece of work on your own brand that lets you see the format before you commit. At Kreators.Army, most trials are 1 to 3 videos. They're free unless we agree otherwise in writing before they start. We also confirm the scope in writing. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.`,
     },
     {
       type: 'definition',
       id: 'pilot',
       term: 'Pilot',
-      text: 'A pilot is the first paid engagement after a trial. You give consolidated feedback, choose a package for one brand, sign a pilot agreement and pay in advance. A batch usually takes 14 to 21 days, and the exact delivery dates are confirmed in that agreement once pre-production alignment is complete.',
+      text: 'A pilot is the first paid engagement after a trial: a month to check we\'re a good fit. It isn\'t a retainer contract. You give consolidated feedback, choose a package for one brand, sign a pilot agreement and pay in advance. A batch usually takes 14 to 21 days, and the exact delivery dates are confirmed in that agreement once pre-production alignment is complete. If we carry on after the pilot, it\'s on a retainer: 3 months minimum, paid monthly at the prices on our pricing page. Taxes are extra.',
     },
     {
       type: 'definition',
@@ -737,7 +737,7 @@ const post: Post = {
       intro: 'The crew terms above, in the order you meet them.',
       steps: [
         { name: 'Send the brief', text: 'Tell us the objective, how your brand should show up and what every video must include.' },
-        { name: 'Review the trial', text: 'See the format on your own brand, on the scope agreed in writing. A trial usually takes 7 to 14 days.' },
+        { name: 'Review the trial', text: 'See the format on your own brand. Most trials are 1 to 3 videos, on a scope agreed in writing. A trial usually takes 7 to 14 days.' },
         { name: 'Send consolidated feedback', text: 'Share feedback through one point of contact, then choose a package.' },
         { name: 'Sign and prepay', text: 'Sign the pilot agreement and pay in advance. Production starts when payment arrives.' },
         { name: 'Lock the list', text: 'Before each shoot, fix the nine points of the [lock list](#lock-list) with us.' },
@@ -764,7 +764,7 @@ const post: Post = {
         ['Hook and cold open', 'Any opening that earns attention, against one way to deliver it'],
         ['Second question rule and two-answer rule', 'The move ("why, though?") and the pattern it relies on'],
         ['Consent and release form', 'The agreement itself, and the signed record of it'],
-        ['Trial and pilot', 'A look at the format on your brand, then the first paid package'],
+        ['Trial and pilot', 'A look at the format on your brand, then a first package: a month to check the fit, before any retainer'],
       ],
     },
 
@@ -883,7 +883,7 @@ const post: Post = {
 
     `We control the question, the setup, who we approach, the follow-up and the edit. We can't control exactly how a stranger will respond in the moment. These words help you plan for that. They don't remove it.`,
 
-    `To watch these terms at work on your own product, start with a trial. Its scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).`,
+    `To watch these terms at work on your own product, start with a trial. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).`,
   ],
 
   faqs: [
@@ -969,7 +969,7 @@ const post: Post = {
     {
       id: 'impro-glossary',
       title: 'Improv glossary',
-      url: 'https://www.hooplaimpro.com/?p=1866',
+      url: 'https://www.hooplaimpro.com/improv-glossary.html',
       publisher: 'Hoopla Impro',
       note: 'Offers, blocking and status as established improv terms, from Keith Johnstone, Impro (1979). CLAIMS.md R15.',
     },
@@ -1021,9 +1021,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-know-hows',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Use terms such as "advertisement", "sponsored" or "paid promotion" for endorsements with a material connection. CLAIMS.md E26.',
     },

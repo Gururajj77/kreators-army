@@ -178,7 +178,7 @@ const post: Post = {
 
     'A bigger batch costs less per video for a plain reason. We produce a batch in one planned cycle, not one video at a time. The brief, the planning and the shoot set-up are largely shared, so each extra video carries less of them.',
 
-    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ------------------------------------------------------------------
     { type: 'h2', id: 'what-moves-a-quote', text: 'What moves a vox pop quote up or down?', toc: 'What moves a quote' },
@@ -243,7 +243,7 @@ const post: Post = {
 
     'Length moves the price less than people expect. YouTube Shorts and Instagram Reels both allow videos of up to three minutes[^shorts-three-minutes][^reels-three-minutes], but we cut each video as tight as its story allows. Editing time goes into finding the moment, not filling the running time.',
 
-    'Usage is the line to read twice. Ask every supplier where you can use the videos, for how long and when the rights pass to you. A quote can cover organic posts and leave out ads. Ours include usage rights on full payment: your own brand channels, Instagram, YouTube Shorts and other platforms, ads included, on the terms of your pilot agreement.',
+    'Usage is the line to read twice. Ask every supplier where you can use the videos, for how long and when the rights pass to you. A quote can cover organic posts and leave out ads. Ours include usage rights on full payment: your own brand channels, Instagram, YouTube Shorts and other platforms, ads included, on the terms of your signed agreement.',
 
     // ------------------------------------------------------------------
     { type: 'h2', id: 'the-real-cost-of-diy', text: 'What does it really cost to do a vox pop yourself?', toc: 'The real cost of DIY' },
@@ -576,14 +576,14 @@ const post: Post = {
     // ------------------------------------------------------------------
     { type: 'h2', id: 'is-the-trial-paid', text: 'Is the trial paid?', toc: 'Is the trial paid?' },
 
-    "The trial's scope, the number of trial videos and any trial fee are confirmed in writing between us. Ask about a trial for your brand and we'll set it out.",
+    "No. Most trials are 1 to 3 videos. They're free unless we agree otherwise in writing before they start, and we confirm the scope in writing too. Ask about a trial for your brand and we'll set it out.",
 
-    'Our [FAQ answer on trial terms](/faq/is-the-trial-free) says the same. Two more things are worth knowing before you plan around it.',
+    'Our [FAQ answer on trial terms](/faq/is-the-trial-free) has the short version. Two more things are worth knowing before you plan around it.',
 
     {
       type: 'list',
       items: [
-        "**Trial videos are for evaluation only.** They can't be published, boosted, used in ads, repurposed or sublicensed unless a paid engagement is confirmed in writing.",
+        "**Trial videos are for review only.** They can't be posted or used in ads unless you buy a package.",
         '**Nothing in the trial commits either of us** to a package.',
       ],
     },
@@ -613,11 +613,11 @@ const post: Post = {
       type: 'callout',
       tone: 'note',
       title: 'If a payment is late or partial',
-      text: 'The pilot agreement sets out what happens. Refund and delivery terms are in it too.',
-      items: ['Work may be paused', 'Delivery of edited videos and/or raw footage may be withheld', 'Usage rights stay suspended'],
+      text: 'The pilot agreement sets out what happens, along with the delivery terms. There are no refunds.',
+      items: ['Work may be paused', 'Delivery of edited videos may be withheld', 'Usage rights stay suspended'],
     },
 
-    'Plan your cash flow around that. There is no monthly plan, so a 10 video package means ₹85,000 plus GST where applicable, paid before pre-production starts.',
+    "Plan your cash flow around that. Everything is prepaid, so a 10 video package means ₹85,000 plus GST where applicable, paid before pre-production starts. If we carry on after the pilot, it's on a retainer: 3 months minimum, paid monthly at the prices on our [pricing page](/pricing). Taxes are extra.",
 
     // ------------------------------------------------------------------
     { type: 'h2', id: 'before-you-ask-for-quotes', text: 'What should you do before asking for quotes?', toc: 'Before you ask for quotes' },
@@ -626,7 +626,7 @@ const post: Post = {
 
     `Don't skip the question. Try it on the next two people who walk into your office or shop. If one of them starts with "Once, I…" rather than "It's fine", you have a street question. Send it with every quote request, and each supplier can price a real shoot instead of a vague idea.`,
 
-    'Every batch we make starts from a brief, and a question like that is a good first line for one. If you would like to see the format on your own brand first, [request a trial video](/contact). Scope, the number of trial videos and any fee are confirmed in writing.',
+    'Every batch we make starts from a brief, and a question like that is a good first line for one. If you would like to see the format on your own brand first, [request a trial video](/contact). Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
   ],
 
   faqs: [
@@ -648,23 +648,23 @@ const post: Post = {
     },
     {
       q: 'Is it a monthly plan?',
-      a: "No. Kreators.Army doesn't sell a monthly plan. You pay per package: one batch of videos for one brand, paid in full in advance. If you want a steady flow of street interviews, you plan batches around your calendar, and each batch is its own package with its own pre-production.",
+      a: "After the pilot, yes. Kreators.Army starts with a pilot: one batch of videos for one brand, paid in full in advance. The pilot is a month to check we're a good fit. It isn't a retainer contract. If we carry on after the pilot, it's on a retainer: 3 months minimum, paid monthly at the prices on our pricing page. Taxes are extra.",
     },
     {
       q: 'Do you charge for the trial?',
-      a: "Kreators.Army confirms the trial's scope, the number of trial videos and any trial fee in writing, brand by brand. Ask about a trial for yours and we'll set it out. Trial videos are for evaluation only: they can't be published, boosted or used in ads. Budget for the trial as a test of the format on your own product.",
+      a: "No. Most Kreators.Army trials are 1 to 3 videos. They're free unless we agree otherwise in writing before they start, and we confirm the scope in writing too. Trial videos are for review only: they can't be posted or used in ads unless you buy a package. Treat the trial as a test of the format on your own product.",
     },
     {
       q: 'Do people get paid for street interviews?',
-      a: 'Sometimes. On a Kreators.Army shoot, a simple incentive, ideally something physical or redeemable on the spot, can help people stop and spend a minute with the host. It never decides what they say, and the exact incentive is agreed in pre-production. On a DIY shoot, put it in the cash line of the calculator, and give everyone the same thing whatever they answer.',
+      a: 'Sometimes. On a Kreators.Army shoot, a simple incentive, ideally something physical or redeemable on the spot, can help people stop and spend a minute with the host. It never decides what they say, and the exact incentive is agreed in pre-production. Thank-you gifts aren\'t included in the package price. On a DIY shoot, put it in the cash line of the calculator, and give everyone the same thing whatever they answer.',
     },
     {
       q: "What's included in every package?",
-      a: 'Every Kreators.Army package includes the same ten things. Before the shoot: concepts, questions and interactions planned for your objective, variety across the batch and pre-production alignment. On the street: the interviewer, participant selection, on-ground direction, and professional framing and audio. After it: short-form editing with captions, review checkpoints where useful, minor edit-level revisions, vertical videos for Reels and Shorts, and usage rights on full payment.',
+      a: 'Every Kreators.Army package includes the same ten things. Before the shoot: concepts, questions and interactions planned for your objective, variety across the batch and pre-production alignment. On the street: the interviewer, participant selection, on-ground direction, and professional framing and audio. After it: short-form editing with captions, review checkpoints where useful, minor edit-level revisions, vertical videos for Reels and Shorts, and usage rights on full payment. Not included: travel, thank-you gifts for participants, permits, props and raw footage.',
     },
     {
       q: 'Who owns the videos?',
-      a: "The pilot agreement sets the exact terms, so read that clause before you sign. Usage rights for the final videos transfer to you on full payment. After that, the videos can run on your own brand channels, across Instagram, YouTube Shorts and other platforms, including ads. You don't need to post them on our channel. Trial videos are different: they're for evaluation only.",
+      a: "Your signed agreement sets the exact terms, so read that clause before you sign. Usage rights for the final videos transfer to you on full payment. After that, the videos can run on your own brand channels, across Instagram, YouTube Shorts and other platforms, including ads. You don't need to post them on our channel. Trial videos are different: they're for review only and can't be posted or used in ads unless you buy a package.",
     },
     {
       q: 'Is doing it yourself cheaper?',
@@ -729,9 +729,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-guidelines',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose any material connection with labels such as "advertisement", "sponsored" or "paid promotion".',
     },

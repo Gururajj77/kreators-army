@@ -13,7 +13,7 @@ const post: Post = {
     "Write WhatsApp captions as a message to one person. A forward is the one share you can't schedule.",
     'One batch can feed short cuts, carousels, quote posts and a thread on X. Plan that mix before the first clip goes out.',
     'Put money only behind clips that already held attention without it, and reply to comments while people are still in the thread.',
-    "Post only videos whose usage rights have transferred. Trial videos are for evaluation and can't be published.",
+    "Post only videos whose usage rights have transferred. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.",
   ],
 
   body: [
@@ -493,7 +493,7 @@ const post: Post = {
 
     'The same four beats make a thread on X: one short line per beat, with the clip attached to the second post. Quote posts work the same way. Lift one line, add nothing, and let the answer carry it.',
 
-    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- Boosting
     { type: 'h2', id: 'should-you-boost', text: 'Should you boost a vox pop?', toc: 'Should you boost?' },
@@ -537,7 +537,7 @@ const post: Post = {
     {
       type: 'list',
       items: [
-        "**Rights first.** You need usage rights that cover ads. Ours cover them on the pilot agreement's terms, once the package is paid in full.",
+        "**Rights first.** You need usage rights that cover ads. Ours cover them on the terms of your signed agreement, once the package is paid in full.",
         '**Disclose any connection.** If anyone in the clip was paid, cast or works for you, India\'s endorsement guidelines expect you to say so clearly, with labels such as "advertisement" or "paid promotion"[^dca-endorsement].',
       ],
     },
@@ -597,7 +597,7 @@ const post: Post = {
       props: {
         title: 'Before you post a vox pop',
         items: [
-          { id: 'rights', text: 'Usage rights for this video have transferred, and it is not a trial cut', detail: "Trial videos are for evaluation only. They can't be published, boosted or used in ads." },
+          { id: 'rights', text: 'Usage rights for this video have transferred, and it is not a trial cut', detail: "Trial videos are for review only. They can't be posted or used in ads unless you buy a package." },
           { id: 'releases', text: 'Everyone featured agreed to be filmed and knows where the video will appear', detail: 'Keep signed releases with the project files, and have a lawyer check the release form.' },
           { id: 'disclosure', text: 'Anyone paid, cast or on your staff is clearly disclosed', detail: 'Use a plain label such as "advertisement" or "paid promotion".' },
           { id: 'opening', text: 'The opening answer was chosen for this feed, not copied from the last one' },
@@ -674,7 +674,7 @@ const post: Post = {
     // ---------------------------------------------------------------- Rights
     { type: 'h2', id: 'who-can-post', text: 'Who can post the videos?', toc: 'Who can post the videos' },
 
-    "You can, on your own brand channels, once usage rights have transferred on full payment. That covers Instagram, YouTube Shorts, other platforms and ads, on the terms of the pilot agreement. Trial videos are the one exception.",
+    "You can, on your own brand channels, once usage rights have transferred on full payment. That covers Instagram, YouTube Shorts, other platforms and ads, on the terms of your signed agreement. Trial videos are the one exception.",
 
     'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands. We plan the questions, run the shoot and edit the batch, then deliver the videos to you.',
 
@@ -684,7 +684,7 @@ const post: Post = {
       type: 'callout',
       tone: 'warning',
       title: "Trial videos can't be posted",
-      text: "A trial exists so you can judge the format on your own brand. Trial content can't be published, boosted, used in ads or repurposed unless a paid engagement is confirmed in writing. Judge the format with it, then plan the posting around the batch.",
+      text: "A trial exists so you can judge the format on your own brand. Trial videos can't be posted or used in ads unless you buy a package. Judge the format with it, then plan the posting around the batch.",
     },
 
     'Packages come as 5, 10 or 20 videos for one brand, paid in full in advance. [Our vox pop pricing](/pricing) has the fees, with GST extra where applicable.',
@@ -703,7 +703,7 @@ const post: Post = {
 
     "Run that on your next three clips and you'll have your own answer to where vox pops work for your brand. It will beat any table in a blog post, including ours.",
 
-    "If you'd rather have the questions planned, the shoot run and every cut made for you, that's the work we do. See the format on your own brand first: the scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).",
+    "If you'd rather have the questions planned, the shoot run and every cut made for you, that's the work we do. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).",
   ],
 
   faqs: [
@@ -721,7 +721,7 @@ const post: Post = {
     },
     {
       q: 'Can vox pops be used as ads?',
-      a: "Yes. A vox pop that held attention organically is a strong candidate for paid promotion, because the audience has already shown interest in it. You need usage rights that cover ads, and for Kreators.Army videos those transfer on full payment, on the pilot agreement's terms. If anyone in the clip was paid, cast or on staff, disclose it clearly, as India's endorsement guidelines expect.",
+      a: "Yes. A vox pop that held attention organically is a strong candidate for paid promotion, because the audience has already shown interest in it. You need usage rights that cover ads, and for Kreators.Army videos those transfer on full payment, on the terms of your signed agreement. If anyone in the clip was paid, cast or on staff, disclose it clearly, as India's endorsement guidelines expect.",
     },
     {
       q: 'Do vox pops work on LinkedIn?',
@@ -737,7 +737,7 @@ const post: Post = {
     },
     {
       q: 'Can I post the trial video?',
-      a: "No. Trial videos are for judging the format on your own brand, and they can't be published, boosted, used in ads or repurposed unless a paid engagement is confirmed in writing. Once you choose a package and pay in full, usage rights for the final videos transfer to you, and those are the videos to post. The [trial video FAQ](/faq/can-i-post-the-trial-video) has the full terms.",
+      a: "No. Trial videos are for review only: they show you the format on your own brand. They can't be posted or used in ads unless you buy a package. Once you choose a package and pay in full, usage rights for the final videos transfer to you, and those are the videos to post. The [trial video FAQ](/faq/can-i-post-the-trial-video) has the full terms.",
     },
   ],
 
@@ -821,9 +821,9 @@ const post: Post = {
     },
     {
       id: 'dca-endorsement',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose any material connection with terms such as "advertisement", "sponsored" or "paid promotion".',
     },

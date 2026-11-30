@@ -2,11 +2,17 @@
 // an AdminApiError, and a 401 `locked` or `expired` from any call raising the session sheet instead of throwing: the call waits for the passkey and is
 // sent again once, so a drawer or an import in progress keeps its state. Mutations are refused, never queued, while the browser is offline.
 import type {
+  AdminAlertsStatus,
+  AdminAlertsTest,
   AdminErrorBody,
   AdminErrorCode,
   AdminLead,
+  AdminLeadCreate,
   AdminLeadList,
+  AdminLeadPatch,
   AdminPoster,
+  AdminReport,
+  AdminReportMeta,
   AdminSession,
   AdminVideo,
   AdminVideoList,
@@ -18,6 +24,8 @@ import type {
   ImportPreview,
   LeadCompletion,
   LeadKind,
+  LeadSource,
+  LeadStage,
   LeadStatus,
   MegaInspect,
   VideoSaved,
@@ -166,7 +174,11 @@ export async function unlock(passkey: string): Promise<UnlockResult> {
 // ---------- Typed calls (admin brief 4.3, with A1's deltas) ----------
 
 export interface LeadFilters {
+  /** (lead pipeline) The stage to list; 'all' or none lists every stage. */
+  stage?: LeadStage | 'all';
+  /** The old inbox filter; the admin filters by stage now. */
   status?: LeadStatus | 'all';
+  source?: LeadSource;
   kind?: LeadKind;
   /** (form7) Sent enquiries, or the ones the form saved before the visitor stopped. */
   completion?: LeadCompletion;
@@ -224,10 +236,20 @@ export const adminApi = {
 
   leads: (f: LeadFilters) => adminFetch<AdminLeadList>(`/leads${leadQuery(f)}`),
   lead: (id: string) => adminFetch<{ lead: AdminLead }>(`/leads/${encodeURIComponent(id)}`).then((r) => r.lead),
-  updateLead: (id: string, patch: { status?: LeadStatus; note?: string }) =>
+  updateLead: (id: string, patch: AdminLeadPatch) =>
     adminFetch<{ lead: AdminLead }>(`/leads/${encodeURIComponent(id)}`, { method: 'PATCH', json: patch }).then((r) => r.lead),
+  /** (lead pipeline) "Add enquiry": a WhatsApp, phone, email or other lead added by hand. */
+  createLead: (body: AdminLeadCreate) => adminFetch<{ lead: AdminLead }>('/leads', { method: 'POST', json: body }).then((r) => r.lead),
   deleteLead: (id: string) => adminFetch<void>(`/leads/${encodeURIComponent(id)}`, { method: 'DELETE' }),
-  leadsCsvUrl: (f: { status?: LeadStatus | 'all'; kind?: LeadKind; completion?: LeadCompletion }) => `/api/admin/leads.csv${leadQuery(f)}`,
+  leadsCsvUrl: (f: { stage?: LeadStage | 'all'; status?: LeadStatus | 'all'; kind?: LeadKind; completion?: LeadCompletion }) => `/api/admin/leads.csv${leadQuery(f)}`,
+
+  /** Reports kept for reference (bundled into the Worker; never in the public site). */
+  reports: () => adminFetch<{ reports: AdminReportMeta[] }>('/reports').then((r) => r.reports),
+  report: (slug: string) => adminFetch<{ report: AdminReport }>(`/reports/${encodeURIComponent(slug)}`).then((r) => r.report),
+
+  /** (alerts) Whether each sent enquiry is emailed through OpnForm (booleans only), and the panel's "Send test". */
+  alerts: () => adminFetch<AdminAlertsStatus>('/alerts'),
+  testAlerts: () => adminFetch<AdminAlertsTest>('/alerts/test', { method: 'POST' }),
 };
 
 /** Query keys (admin brief 5.1). */
@@ -237,6 +259,9 @@ export const keys = {
   video: (id: string) => ['admin', 'video', id] as const,
   leads: (f: object) => ['admin', 'leads', f] as const,
   lead: (id: string) => ['admin', 'lead', id] as const,
+  reports: ['admin', 'reports'] as const,
+  report: (slug: string) => ['admin', 'report', slug] as const,
+  alerts: ['admin', 'alerts'] as const,
 };
 
 /** Retry once for a network blip; never for an answer the server meant. */

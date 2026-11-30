@@ -22,7 +22,7 @@ export function LibraryIntro() {
           Watch the <span className="g-word">work</span>
         </h1>
         {/* (KA-34) No "open it where it was posted" until the library's rows carry their posted links (KA-50). */}
-        <p className="lead">Real street interviews for real brands. Play any video right here.</p>
+        <p className="lead">Real street interviews for real brands, with real strangers, never AI or paid actors. Play any video right here.</p>
       </div>
     </div>
   );

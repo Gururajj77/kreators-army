@@ -386,7 +386,7 @@ const post: Post = {
 
     `[On our own shoots](/faq/do-participants-get-anything), a simple incentive sometimes helps people stop and spend enough time with us. It's agreed in pre-production, and it never decides what anyone says.`,
 
-    `Disclosure rules start from one idea. If viewers would judge an answer differently once they knew about a connection, they should know. India's [endorsement guidelines from the Department of Consumer Affairs](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect a material connection to be disclosed clearly, using terms such as "advertisement", "sponsored" or "paid promotion"[^endorsement-know-hows].`,
+    `Disclosure rules start from one idea. If viewers would judge an answer differently once they knew about a connection, they should know. India's [endorsement guidelines from the Department of Consumer Affairs](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect a material connection to be disclosed clearly, using terms such as "advertisement", "sponsored" or "paid promotion"[^endorsement-know-hows].`,
 
     `ASCI's influencer guidelines spell out what counts. A material connection can include money, products given at no cost, discounts, gifts, and "any family or employment relationship"[^asci-influencer].`,
 
@@ -787,7 +787,7 @@ const post: Post = {
 
     `We control the question, the setup, who we approach, the follow-up and the edit. We can't control exactly how a stranger will respond in the moment. Consent makes sure that whatever they say, they chose to say it on camera.`,
 
-    `If you'd rather hand the footpath to a crew, Kreators.Army plans, shoots and edits street interviews for D2C brands. See the format on your own brand first: scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).`,
+    `If you'd rather hand the footpath to a crew, Kreators.Army plans, shoots and edits street interviews for D2C brands. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).`,
   ],
 
   faqs: [
@@ -856,9 +856,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-know-hows',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose material connections with terms such as advertisement, sponsored or paid promotion. CLAIMS.md E26.',
     },
@@ -887,10 +887,10 @@ const post: Post = {
     },
     {
       id: 'mumbai-single-window',
-      title: 'Single window clearance for film shooting in Mumbai',
-      url: 'https://iprmentlaw.com/update/single-window-clearance-for-film-shooting-in-mumbai',
-      publisher: 'IPRMENTLAW',
-      note: 'Mumbai shoot permissions for government-controlled locations go through a single-window cell run by the MFSCDC. CLAIMS.md P07.',
+      title: 'Single Window System',
+      url: 'https://www.filmcell.maharashtra.gov.in/AboutUs/single-window-system',
+      publisher: 'Maharashtra Film, Stage and Cultural Development Corporation, Government of Maharashtra',
+      note: 'Film shoot permissions in Mumbai go through a single-window system, with the MFSCDC as the monitoring institution; it has covered the whole state since a March 2022 resolution. CLAIMS.md P07.',
     },
     {
       id: 'tnm-church-street',

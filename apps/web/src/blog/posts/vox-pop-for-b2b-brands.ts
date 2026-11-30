@@ -502,7 +502,7 @@ const post: Post = {
 
     'For a fuller method, including how to log and tag what you hear, read our guide to [vox pop market research](/blog/vox-pop-market-research).',
 
-    { type: 'cta', text: 'Want to see the format on your own brand before you plan a shoot? Scope, the number of trial videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'Want to see the format on your own brand before you plan a shoot? Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- LinkedIn
     { type: 'h2', id: 'linkedin', text: 'How should B2B vox pops be cut for LinkedIn?', toc: 'LinkedIn and the FLIP carousel' },
@@ -702,7 +702,7 @@ const post: Post = {
 
     'In B2B that’s the point: you want the answer you couldn’t have written yourself.',
 
-    "[Our guide to street interview techniques](/blog/street-interview-techniques) covers follow-ups in depth. If you'd rather have the questions planned, the shoot run and every cut made for you, that's the work we do. See the format on your own brand first: the scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).",
+    "[Our guide to street interview techniques](/blog/street-interview-techniques) covers follow-ups in depth. If you'd rather have the questions planned, the shoot run and every cut made for you, that's the work we do. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).",
   ],
 
   faqs: [
@@ -796,9 +796,9 @@ const post: Post = {
     },
     {
       id: 'vox-pop-representation',
-      title: 'Beckers and Walgrave, study of 2,000 vox pops in Flemish TV news',
-      url: 'https://informahealthcare.com/doi/abs/10.1080/17512786.2016.1223551',
-      publisher: 'Journalism Practice',
+      title: 'How Ordinary is the Ordinary (Wo)man on the Street? An analysis of vox pop characteristics in television news',
+      url: 'https://doi.org/10.1080/17512786.2016.1223551',
+      publisher: 'Journalism Practice 11(8) (Kathleen Beckers)',
       date: '2017',
       note: 'CLAIMS E07: TV vox pops rarely reflected minorities, and journalists seldom flag that they are not representative.',
     },
@@ -812,9 +812,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-dca',
-      title: 'Endorsement Know-hows! For celebrities, influencers and virtual influencers on social media platforms',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose any material connection clearly, with terms such as "advertisement", "sponsored" or "paid promotion".',
     },

@@ -9,7 +9,7 @@ const meta: PostMeta = {
   primaryQuery: 'street interview hooks',
   secondaryQueries: ['vox pop hooks', 'video hook ideas', 'reel hooks examples', 'first three seconds of a video', 'hook ideas for reels india'],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 30,
   author: {
     kind: 'person',

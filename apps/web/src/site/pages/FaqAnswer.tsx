@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router';
-import { FAQ_GROUP_LINK, faqGuide } from '../../components/FaqItem';
+import { ANSWER_LINK, FAQ_GROUP_LINK, faqGuide } from '../../components/FaqItem';
+import { linkFacts } from '../../components/FactText';
 import { Seo } from '../../components/ui';
 import { FAQS } from '../../lib/content';
 import { tieLast } from '../../lib/typo';
@@ -31,6 +32,7 @@ export default function FaqAnswer() {
   // (KA-30) Where to go on from the answer: the page that covers its group, and the one guide that goes deeper.
   const onward = FAQ_GROUP_LINK[faq.group];
   const guide = faqGuide(faq);
+  const extra = ANSWER_LINK[faq.slug];
 
   return (
     <article className="read">
@@ -41,8 +43,16 @@ export default function FaqAnswer() {
       </Link>
       <p className="read-eyebrow small">{faq.group}</p>
       <h1 className="h2-sm">{faq.q}</h1>
-      <p className="read-answer">{tieLast(faq.a)}</p>
+      <p className="read-answer">{linkFacts(tieLast(faq.a))}</p>
       <ul className="read-onward faq-onward">
+        {extra && (
+          <li>
+            <Link to={extra.to} className="read-onward-link">
+              {extra.label}
+              <ArrowRight className="size-4 flex-none" aria-hidden />
+            </Link>
+          </li>
+        )}
         <li>
           <Link to={onward.to} className="read-onward-link">
             {onward.label}

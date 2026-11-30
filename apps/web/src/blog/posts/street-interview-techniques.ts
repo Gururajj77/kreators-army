@@ -809,7 +809,7 @@ const post: Post = {
 
     'We control the question, the setup, who we approach, the follow-up and the edit. We can’t control exactly how a stranger will respond in the moment. [How we work](/how-we-work) sets out how we plan around that.',
 
-    `One thing to do this week: take the line your team is proudest of and say it to three strangers. Write down what they think it means. If you'd rather see a street interview on your own product first, [request a trial video](/contact). Scope, the number of trial videos and any fee are confirmed in writing.`,
+    `This week, take the line your team is proudest of and say it to three strangers. Write down what they think it means. To see a street interview on your own product, [request a trial video](/contact). Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start.`,
   ],
 
   faqs: [
@@ -835,7 +835,7 @@ const post: Post = {
     },
     {
       q: 'Should you tell people which brand you are filming for?',
-      a: 'Yes. Say it in your first sentence, before the camera rolls, and say where the video will appear. Consent means little if people don’t know what it’s for, and naming the brand isn’t the same as pitching it. If anyone on camera is paid, works for the brand or was cast, [India’s endorsement guidelines](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) expect that to be disclosed[^endorsement-guidelines].',
+      a: 'Yes. Say it in your first sentence, before the camera rolls, and say where the video will appear. Consent means little if people don’t know what it’s for, and naming the brand isn’t the same as pitching it. If anyone on camera is paid, works for the brand or was cast, [India’s endorsement guidelines](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) expect that to be disclosed[^endorsement-guidelines].',
     },
     {
       q: 'What should you do if someone gets uncomfortable during a street interview?',
@@ -863,7 +863,7 @@ const post: Post = {
     {
       id: 'impro-glossary',
       title: 'Improv glossary',
-      url: 'https://www.hooplaimpro.com/?p=1866',
+      url: 'https://www.hooplaimpro.com/improv-glossary.html',
       publisher: 'Hoopla Impro',
       note: 'Offers and blocking as improv terms, from Keith Johnstone, Impro (1979). CLAIMS.md R15.',
     },
@@ -906,9 +906,9 @@ const post: Post = {
     },
     {
       id: 'endorsement-guidelines',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'Disclose any material connection with labels such as advertisement, sponsored or paid promotion. CLAIMS.md E26.',
     },

@@ -1,12 +1,42 @@
 /**
- * Enquiries (admin brief 4.3 L1 to L5, 4.9). /leads.csv is registered before /leads/:id.
- *   L1 GET    /leads?status=&kind=&completion=&q=&cursor=&limit=   -> AdminLeadList (completion: complete | partial, form7)
+ * Enquiries (admin brief 4.3 L1 to L5, 4.9; the lead pipeline of migration 0010). /leads.csv is registered before /leads/:id.
+ *   L1 GET    /leads?stage=&status=&kind=&completion=&source=&q=&cursor=&limit=   -> AdminLeadList (completion: complete | partial, form7)
  *   L2 GET    /leads/:id                               -> { lead }
- *   L3 PATCH  /leads/:id   { status?, note? }          -> { lead }
- *   L4 DELETE /leads/:id                               -> 204 (permanent; only from Archived)
- *   L5 GET    /leads.csv?status=&kind=&completion=&from=&to=       -> text/csv with a BOM and the formula guard
+ *   L3 PATCH  /leads/:id   AdminLeadPatch { stage?, wonInr?, note?, status? }   -> { lead }
+ *   L4 DELETE /leads/:id                               -> 204 (permanent; only from Lost, Spam, Test or Archived)
+ *   L5 GET    /leads.csv?(the L1 filters)&from=&to=   -> text/csv with a BOM and the formula guard
+ *   L6 POST   /leads       AdminLeadCreate             -> 201 { lead }   ("Add enquiry": WhatsApp, phone, email or other)
+ *
+ * stage is what the founder moves; status (0005) is written in step with it (leadStatusFor), so an older Worker still reads a sensible inbox.
+ * `status` in a PATCH is an older admin's move (new, contacted, archived) and still works. contacted_at is set once, the first time an
+ * enquiry enters a contact stage (LEAD_CONTACT_STAGES); spam and test never set it.
  */
-import { BRIEF_STEP_TITLES, briefLabel, cleanText, LEAD_COMPLETIONS, LEAD_KINDS, LEAD_STATUSES, type AdminLead, type AdminLeadList, type LeadCompletion, type LeadStatus, type TrialBrief } from '@kreators/shared';
+import {
+  ALL_LEAD_STAGES,
+  BRIEF_STEP_TITLES,
+  briefLabel,
+  cleanText,
+  isLeadStage,
+  isPhone,
+  isPipelineStage,
+  LEAD_COMPLETIONS,
+  LEAD_CONTACT_STAGES,
+  LEAD_DELETABLE_STAGES,
+  LEAD_EMAIL,
+  LEAD_KINDS,
+  LEAD_SOURCES,
+  LEAD_STATUSES,
+  leadStatusFor,
+  MAX_WON_INR,
+  type AdminLead,
+  type AdminLeadList,
+  type LeadCompletion,
+  type LeadKind,
+  type LeadSource,
+  type LeadStage,
+  type LeadStatus,
+  type TrialBrief,
+} from '@kreators/shared';
 import { Hono } from 'hono';
 import type { AppEnv } from '../../env';
 import { HttpError, readJson } from '../../http';
@@ -31,9 +61,13 @@ interface LeadRow {
   step_reached: number | null;
   steps: string | null;
   updated_at: string | null;
+  stage: LeadStage;
+  contacted_at: string | null;
+  won_inr: number | null;
+  source: LeadSource;
 }
 
-const COLUMNS = 'id, name, email, phone, service, message, created_at, kind, brand, brief, status, status_at, note, completion, step_reached, steps, updated_at';
+const COLUMNS = 'id, name, email, phone, service, message, created_at, kind, brand, brief, status, status_at, note, completion, step_reached, steps, updated_at, stage, contacted_at, won_inr, source';
 
 function stepsOf(raw: string | null): Record<string, string> {
   if (!raw) return {};
@@ -73,18 +107,42 @@ function toLead(r: LeadRow): AdminLead {
     stepReached: r.step_reached ?? null,
     steps: stepsOf(r.steps),
     updatedAt: r.updated_at ?? null,
+    stage: r.stage ?? r.status,
+    contactedAt: r.contacted_at ?? null,
+    wonInr: r.won_inr ?? null,
+    source: r.source ?? 'form',
   };
 }
+
+const zeroBy = <K extends string>(list: readonly K[]) => Object.fromEntries(list.map((k) => [k, 0])) as Record<K, number>;
+const badField = (message: string, field: string): never => {
+  throw new HttpError(400, 'bad-request', message, { field });
+};
+const STAGE_LIST = ALL_LEAD_STAGES.join(', ');
+const LEAD_STAGES_TEXT = ALL_LEAD_STAGES.filter((s) => s !== 'archived').join(', ');
 
 /** The shared WHERE for the list and the CSV. Values are bound; `q` is matched with instr, never LIKE. */
 function filters(query: (k: string) => string | undefined): { where: string[]; binds: unknown[] } {
   const where: string[] = [];
   const binds: unknown[] = [];
+  const stage = query('stage') ?? 'all';
+  if (stage !== 'all') {
+    if (!isLeadStage(stage)) badField(`stage must be ${STAGE_LIST} or all.`, 'stage');
+    where.push('stage = ?');
+    binds.push(stage);
+  }
+  // The old inbox filter, still taken (pnpm leads --status).
   const status = query('status') ?? 'all';
   if (status !== 'all') {
     if (!LEAD_STATUSES.includes(status as LeadStatus)) throw new HttpError(400, 'bad-request', 'status must be new, contacted, archived or all.', { field: 'status' });
     where.push('status = ?');
     binds.push(status);
+  }
+  const source = query('source');
+  if (source && source !== 'all') {
+    if (!LEAD_SOURCES.includes(source as LeadSource)) badField('source must be form, whatsapp, phone, email, other or all.', 'source');
+    where.push('source = ?');
+    binds.push(source);
   }
   const kind = query('kind');
   if (kind) {
@@ -132,23 +190,32 @@ leads.get('/leads', async (c) => {
     binds.push(m[1], m[1], m[2]);
   }
   const sql = `SELECT ${COLUMNS} FROM leads ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY created_at DESC, id DESC LIMIT ?`;
-  const [list, counts] = await db.batch<LeadRow | { status: LeadStatus; n: number }>([
+  const [list, counts, won] = await db.batch<unknown>([
     db.prepare(sql).bind(...binds, limit + 1),
-    db.prepare('SELECT status, completion, COUNT(*) AS n FROM leads GROUP BY status, completion'),
+    db.prepare('SELECT stage, status, completion, COUNT(*) AS n FROM leads GROUP BY stage, status, completion'),
+    db.prepare("SELECT COALESCE(SUM(won_inr), 0) AS total FROM leads WHERE stage = 'won'"),
   ]);
   const rows = list!.results as LeadRow[];
   const more = rows.length > limit;
   const page = rows.slice(0, limit);
   const last = page.at(-1);
-  const byStatus = Object.fromEntries(LEAD_STATUSES.map((s) => [s, 0])) as Record<LeadStatus, number>;
-  const partial = Object.fromEntries(LEAD_STATUSES.map((s) => [s, 0])) as Record<LeadStatus, number>;
-  for (const r of counts!.results as { status: LeadStatus; completion: LeadCompletion; n: number }[]) (r.completion === 'partial' ? partial : byStatus)[r.status] += r.n;
-  return c.json<AdminLeadList>({ leads: page.map(toLead), nextCursor: more && last ? `${last.created_at}|${last.id}` : null, counts: byStatus, partial });
+  const byStatus = zeroBy(LEAD_STATUSES);
+  const partial = zeroBy(LEAD_STATUSES);
+  const stages = zeroBy(ALL_LEAD_STAGES);
+  const partialStages = zeroBy(ALL_LEAD_STAGES);
+  for (const r of counts!.results as { stage: LeadStage; status: LeadStatus; completion: LeadCompletion; n: number }[]) {
+    const isPartial = r.completion === 'partial';
+    if (r.status in byStatus) (isPartial ? partial : byStatus)[r.status] += r.n;
+    if (r.stage in stages) (isPartial ? partialStages : stages)[r.stage] += r.n;
+  }
+  const wonTotalInr = Number((won!.results[0] as { total?: number } | undefined)?.total ?? 0);
+  return c.json<AdminLeadList>({ leads: page.map(toLead), nextCursor: more && last ? `${last.created_at}|${last.id}` : null, counts: byStatus, partial, stages, partialStages, wonTotalInr });
 });
 
 // ---------------------------------------------------------------- L5 CSV (before /leads/:id)
 
-const CSV_COLUMNS = ['created_at', 'status', 'kind', 'name', 'email', 'phone', 'brand', 'website', 'agency', 'package', 'videos', 'brands', 'objective', 'integration', 'must_haves', 'viewer_response', 'reference_links', 'brand_guide_url', 'message', 'note', 'completion', 'stopped_at_step'];
+// (0010) 'stage' replaces the old 'status' column in place; source, contacted_at and won_inr come last, after the columns tools already read.
+const CSV_COLUMNS = ['created_at', 'stage', 'kind', 'name', 'email', 'phone', 'brand', 'website', 'agency', 'package', 'videos', 'brands', 'objective', 'integration', 'must_haves', 'viewer_response', 'reference_links', 'brand_guide_url', 'message', 'note', 'completion', 'stopped_at_step', 'source', 'contacted_at', 'won_inr'];
 
 /** Every cell quoted with " doubled; a cell that starts with =, +, -, @, a tab or a carriage return gets a leading '. */
 export function csvCell(value: unknown): string {
@@ -172,7 +239,7 @@ leads.get('/leads.csv', async (c) => {
     const b = l.brief;
     const cells = [
       l.createdAt,
-      l.status,
+      l.stage,
       l.kind,
       l.name,
       l.email,
@@ -193,6 +260,9 @@ leads.get('/leads.csv', async (c) => {
       l.note,
       l.completion,
       l.completion !== 'partial' ? '' : l.kind === 'question' ? 'before sending' : l.stepReached ? `${l.stepReached}: ${BRIEF_STEP_TITLES[l.stepReached as 1] ?? ''}` : '',
+      l.source,
+      l.contactedAt ?? '',
+      l.wonInr ?? '',
     ];
     lines.push(cells.map(csvCell).join(','));
   }
@@ -213,19 +283,56 @@ async function load(db: D1Database, id: string): Promise<LeadRow> {
 
 leads.get('/leads/:id', async (c) => c.json({ lead: toLead(await load(c.env.DB, c.req.param('id'))) }));
 
+/** A whole-rupee deal value, or null to clear it. */
+function wonValue(value: unknown): number | null {
+  if (value === null) return null;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0 || value > MAX_WON_INR) badField('The deal value is whole rupees, from 0 to 10,00,00,000.', 'wonInr');
+  return value as number;
+}
+
+/** Free text under a limit (cleaned); undefined and null read as ''. */
+function field(body: Record<string, unknown>, name: string, max: number, label: string, multiline = false): string {
+  const v = body[name];
+  if (v === undefined || v === null) return '';
+  if (typeof v !== 'string') badField(`${name} must be text.`, name);
+  const t = cleanText(v as string, { multiline });
+  if (t.length > max) badField(`${label} is at most ${max} characters.`, name);
+  return t;
+}
+
+/** SQLite's datetime('now') format, so every timestamp in the row reads alike. */
+const stamp = (d = new Date()) => d.toISOString().slice(0, 19).replace('T', ' ');
+
 leads.patch('/leads/:id', async (c) => {
   const db = c.env.DB;
   const id = c.req.param('id');
-  const body = await readJson<{ status?: unknown; note?: unknown }>(c.req.raw);
+  const body = await readJson<{ stage?: unknown; status?: unknown; wonInr?: unknown; note?: unknown }>(c.req.raw);
   const row = await load(db, id);
+  const current: LeadStage = row.stage ?? row.status;
+  let stage: LeadStage | undefined;
+  if (body.stage !== undefined) {
+    if (!isLeadStage(body.stage)) badField(`stage must be one of ${STAGE_LIST}.`, 'stage');
+    // Archived is only for enquiries from before the pipeline: it can be kept, never chosen.
+    if (body.stage === 'archived' && current !== 'archived') badField('Archived is only for enquiries from before the pipeline. Choose Lost, Spam or Test.', 'stage');
+    stage = body.stage as LeadStage;
+  } else if (body.status !== undefined) {
+    // An older admin's move: the same status keeps the finer stage (Qualified stays Qualified under "contacted").
+    if (!LEAD_STATUSES.includes(body.status as LeadStatus)) throw new HttpError(400, 'bad-request', 'status must be new, contacted or archived.', { field: 'status' });
+    stage = body.status === leadStatusFor(current) ? current : (body.status as LeadStatus);
+  }
+  const next = stage ?? current;
   const sets: string[] = [];
   const binds: unknown[] = [];
-  if (body.status !== undefined) {
-    if (!LEAD_STATUSES.includes(body.status as LeadStatus)) throw new HttpError(400, 'bad-request', 'status must be new, contacted or archived.', { field: 'status' });
-    if (body.status !== row.status) {
-      sets.push("status = ?, status_at = datetime('now')");
-      binds.push(body.status);
-    }
+  if (stage !== undefined && stage !== current) {
+    sets.push("stage = ?, status = ?, status_at = datetime('now')");
+    binds.push(stage, leadStatusFor(stage));
+    if (LEAD_CONTACT_STAGES.includes(stage)) sets.push("contacted_at = COALESCE(contacted_at, datetime('now'))");
+  }
+  if (body.wonInr !== undefined) {
+    const won = wonValue(body.wonInr);
+    if (won !== null && next !== 'won') badField('Move the enquiry to Won before adding a deal value.', 'wonInr');
+    sets.push('won_inr = ?');
+    binds.push(won);
   }
   if (body.note !== undefined) {
     if (typeof body.note !== 'string') throw new HttpError(400, 'bad-request', 'note must be text.', { field: 'note' });
@@ -242,7 +349,58 @@ leads.delete('/leads/:id', async (c) => {
   const db = c.env.DB;
   const id = c.req.param('id');
   const row = await load(db, id);
-  if (row.status !== 'archived') throw new HttpError(409, 'conflict', 'Archive the enquiry first; only archived enquiries can be deleted for good.');
+  if (!LEAD_DELETABLE_STAGES.includes(row.stage ?? row.status)) throw new HttpError(409, 'conflict', 'Move the enquiry to Lost, Spam or Test first; only those can be deleted for good.');
   await db.prepare('DELETE FROM leads WHERE id = ?').bind(id).run();
   return c.body(null, 204);
+});
+
+// ---------------------------------------------------------------- L6 Add enquiry
+
+const HAND_SOURCES: readonly LeadSource[] = LEAD_SOURCES.filter((s) => s !== 'form');
+/** The earliest "received" date the admin takes: before the studio's site existed is a typo. */
+const EARLIEST = Date.UTC(2020, 0, 1);
+
+leads.post('/leads', async (c) => {
+  const db = c.env.DB;
+  const body = await readJson<Record<string, unknown>>(c.req.raw);
+  if (!HAND_SOURCES.includes(body.source as LeadSource)) badField('source must be whatsapp, phone, email or other.', 'source');
+  const kind = (body.kind ?? 'question') as LeadKind;
+  if (!LEAD_KINDS.includes(kind)) badField('kind must be trial or question.', 'kind');
+  const name = field(body, 'name', 120, 'The name');
+  const email = field(body, 'email', 200, 'The email');
+  const phone = field(body, 'phone', 40, 'The phone number');
+  const brand = field(body, 'brand', 120, 'The brand');
+  const service = field(body, 'service', 60, 'The package');
+  const message = field(body, 'message', 4000, 'What they asked', true);
+  const note = field(body, 'note', 2000, 'The note', true);
+  if (email && !LEAD_EMAIL.test(email)) badField('That email address does not look right.', 'email');
+  if (phone && !isPhone(phone)) badField('That phone number does not look right (7 to 15 digits).', 'phone');
+  if (!name && !brand && !email && !phone) badField('Add a name, a brand, an email or a phone number.', 'name');
+  const stage = (body.stage ?? 'new') as LeadStage;
+  if (!isPipelineStage(stage)) badField(`stage must be one of ${LEAD_STAGES_TEXT}.`, 'stage');
+  let won: number | null = null;
+  if (body.wonInr !== undefined) {
+    won = wonValue(body.wonInr);
+    if (won !== null && stage !== 'won') badField('Move the enquiry to Won before adding a deal value.', 'wonInr');
+  }
+  const now = new Date();
+  let received = now;
+  if (body.receivedAt !== undefined && body.receivedAt !== null && body.receivedAt !== '') {
+    const t = typeof body.receivedAt === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.test(body.receivedAt) ? Date.parse(body.receivedAt) : NaN;
+    if (!Number.isFinite(t)) badField('receivedAt must be a date and time with its zone (ISO 8601).', 'receivedAt');
+    if (t > now.getTime() + 5 * 60_000) badField('The date it came in cannot be in the future.', 'receivedAt');
+    if (t < EARLIEST) badField('The date it came in is too far back.', 'receivedAt');
+    received = new Date(t);
+  }
+  const id = crypto.randomUUID();
+  const at = stamp(now);
+  const moved = stage !== 'new';
+  await db
+    .prepare(
+      `INSERT INTO leads (id, name, email, phone, service, message, ip_hash, kind, brand, brief, status, status_at, note, completion, created_at, updated_at, completed_at, stage, contacted_at, won_inr, source)
+       VALUES (?, ?, ?, ?, ?, ?, 'admin', ?, ?, NULL, ?, ?, ?, 'complete', ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(id, name, email, phone, service, message, kind, brand, leadStatusFor(stage), moved ? at : null, note, stamp(received), at, stamp(received), stage, LEAD_CONTACT_STAGES.includes(stage) ? at : null, won, body.source)
+    .run();
+  return c.json({ lead: toLead(await load(db, id)) }, 201);
 });

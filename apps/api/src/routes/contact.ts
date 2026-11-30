@@ -1,12 +1,22 @@
-import { DRAFT_ID, LEAD_EMAIL, cleanText, isPhone, validateBrief, type ApiErrorBody, type LeadDraftInput, type LeadInput } from '@kreators/shared';
+import { DRAFT_ID, LEAD_EMAIL, cleanText, isPhone, validateBrief, type ApiErrorBody, type LeadDraftInput, type LeadInput, type TrialBrief } from '@kreators/shared';
 import { Hono, type Context } from 'hono';
+import { alertOrigin, alertsOn, relayLead } from '../alerts';
 import type { AppEnv } from '../env';
 import { HttpError, readJson } from '../http';
+import { statusOfStageSql } from '../leadPipeline';
 
 export const contact = new Hono<AppEnv>();
 
-/** New rows (a sent enquiry or a form session's first saved draft) per address per hour. */
+/**
+ * Sent briefs per address per hour (founder answer 25). Only sends count: a saved draft (autosave) never uses up a send, so someone whose
+ * drafts were saved can always send. Counted from the complete rows whose ip_hash is the sender's, sent in the last hour.
+ */
 export const HOURLY_LIMIT = 5;
+/**
+ * New drafts (one per form session) per address per hour: a flood guard of its own, so the draft endpoint cannot be used to fill the table.
+ * It never blocks a send; the form simply stops saving drafts for that session (ContactForm: a 429 stops the saves, sending still works).
+ */
+export const DRAFT_HOURLY_LIMIT = 20;
 /**
  * Saves one draft may take. (save16) The form saves on every button press, each choice and each field left, but only when
  * something changed: one careful pass through the brief is about 25 to 35 saves, a second pass from the review's Edit links
@@ -47,6 +57,8 @@ interface CleanLead {
   service: string;
   message: string;
   brief: string | null;
+  /** (alerts) The same brief as an object, for the email alert. */
+  briefData: TrialBrief | null;
 }
 
 /**
@@ -72,21 +84,34 @@ function cleanLead(c: Context<AppEnv>, body: Body, draft: boolean): CleanLead | 
   if (brand.length > 120) return fail(c, 'The brand name is too long (at most 120 characters).', 'brand');
 
   let brief: string | null = null;
+  let briefData: TrialBrief | null = null;
   if (kind === 'trial' && body.brief !== undefined && body.brief !== null) {
     const r = validateBrief(body.brief);
     if (!r.ok) return fail(c, r.error, `brief.${r.field}`);
     brief = JSON.stringify(r.brief);
+    briefData = r.brief;
   }
-  return { kind, name, email, phone, brand: kind === 'trial' ? brand : brand.slice(0, 120), service: text(body.service, 60), message: text(body.message, 4000, true), brief };
+  return { kind, name, email, phone, brand: kind === 'trial' ? brand : brand.slice(0, 120), service: text(body.service, 60), message: text(body.message, 4000, true), brief, briefData };
 }
 
 async function ipHashOf(c: Context<AppEnv>) {
   return hashIp(c.req.header('CF-Connecting-IP') ?? 'unknown', c.env.ADMIN_KEY ?? 'local');
 }
 
-async function overLimit(c: Context<AppEnv>, ipHash: string): Promise<boolean> {
-  const recent = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')").bind(ipHash).first<{ n: number }>();
+/** Sent briefs from this address in the last hour (a sent draft's created_at is the moment it was sent). Drafts are never counted. */
+async function sendsOverLimit(c: Context<AppEnv>, ipHash: string): Promise<boolean> {
+  const recent = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ? AND completion = 'complete' AND created_at > datetime('now', '-1 hour')")
+    .bind(ipHash)
+    .first<{ n: number }>();
   return (recent?.n ?? 0) >= HOURLY_LIMIT;
+}
+
+/** New draft rows from this address in the last hour (drafts already sent are counted as sends instead). */
+async function draftsOverLimit(c: Context<AppEnv>, ipHash: string): Promise<boolean> {
+  const recent = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM leads WHERE ip_hash = ? AND completion = 'partial' AND created_at > datetime('now', '-1 hour')")
+    .bind(ipHash)
+    .first<{ n: number }>();
+  return (recent?.n ?? 0) >= DRAFT_HOURLY_LIMIT;
 }
 
 const step = (value: unknown, kind: CleanLead['kind']): number | null => {
@@ -118,9 +143,35 @@ const findDraft = (c: Context<AppEnv>, draftId: string) =>
   c.env.DB.prepare('SELECT id, completion, steps, step_reached, saves FROM leads WHERE draft_id = ?').bind(draftId).first<DraftRow>();
 
 /**
+ * (alerts) After a lead is completed (a draft turned complete, or a new complete row): the copy for the founder's email, through the OpnForm
+ * form (src/alerts.ts), in waitUntil, so the visitor's answer, its status and its timing never wait on it or change with it. relayLead never
+ * throws; without an execution context (a script, a test without one) the relay simply runs unwatched. Nothing when alerts are off. The
+ * whole of it is guarded: the lead is already stored, so nothing here (an odd var, a missing context) may turn the visitor's 201 into a 500.
+ */
+function relayCompleted(c: Context<AppEnv>, lead: CleanLead, id: string, when: string) {
+  try {
+    if (!alertsOn(c.env)) return;
+    const job = relayLead(
+      c.env,
+      { kind: lead.kind, name: lead.name, email: lead.email, phone: lead.phone, brand: lead.brand, service: lead.service, message: lead.message, brief: lead.briefData },
+      { id, completedAt: when, origin: alertOrigin(c.env) },
+      c.get('requestId'),
+    );
+    try {
+      c.executionCtx.waitUntil(job);
+    } catch {
+      // No execution context: the relay goes on by itself.
+    }
+  } catch {
+    // Never the visitor's concern.
+  }
+}
+
+/**
  * POST /api/contact (V2-SPEC 2.9). A trial request (kind 'trial') carries the brand and the guided brief; a question (or a
- * v1 form with no kind) does not. The honeypot and the 5-an-hour limit per address stay as in v1. (form7) With the form
- * session's draftId, the saved partial lead becomes this complete one: no second row, and not counted again by the limit.
+ * v1 form with no kind) does not. The honeypot stays as in v1. (form7) With the form session's draftId, the saved partial lead
+ * becomes this complete one: no second row. (answer 25) Every send counts toward HOURLY_LIMIT sends per address, a draft's send
+ * included; drafts themselves never do. Pressing Send again on a brief already sent is the same success and is not counted.
  */
 contact.post('/', async (c) => {
   const body = await readLead(c);
@@ -135,42 +186,47 @@ contact.post('/', async (c) => {
   // An id that is not one of ours (an old form, or a mangled one) is ignored: the enquiry is still taken.
   const draftId = typeof body.draftId === 'string' && DRAFT_ID.test(body.draftId) ? body.draftId : null;
   const last = lead.kind === 'trial' ? 6 : 1;
-  if (draftId) {
-    const row = await findDraft(c, draftId);
-    // Sent already (a double press, or a retry after a lost answer): the same success, never a second row.
-    if (row?.completion === 'complete') return c.json({ ok: true }, 201);
-    if (row) {
-      // Sending is when it is received: the inbox orders by created_at. A partial the founder archived comes back to New.
-      await db
-        .prepare(
-          `UPDATE leads SET name = ?, email = ?, phone = ?, service = ?, message = ?, kind = ?, brand = ?, brief = ?, completion = 'complete',
-             step_reached = ?, steps = ?, saves = saves + 1, created_at = ?, updated_at = ?, completed_at = ?,
-             status = CASE WHEN status = 'archived' THEN 'new' ELSE status END
-           WHERE id = ? AND completion = 'partial'`,
-        )
-        .bind(lead.name, lead.email, lead.phone, lead.service, lead.message, lead.kind, lead.brand, lead.brief, Math.max(row.step_reached ?? 0, last), withStep(row.steps, last, when), when, when, when, row.id)
-        .run();
-      return c.json({ ok: true }, 201);
-    }
-  }
+  const row = draftId ? await findDraft(c, draftId) : null;
+  // Sent already (a double press, or a retry after a lost answer): the same success, never a second row, never counted again.
+  if (row?.completion === 'complete') return c.json({ ok: true }, 201);
 
   const ipHash = await ipHashOf(c);
-  if (await overLimit(c, ipHash)) return tooMany(c);
+  if (await sendsOverLimit(c, ipHash)) return tooMany(c);
+  if (row) {
+    // Sending is when it is received: the inbox orders by created_at, and the limit counts it from now, for the sender's address.
+    // A partial the founder closed as Lost (or archived before the pipeline) comes back to New; Spam and Test stay where they are.
+    const done = await db
+      .prepare(
+        `UPDATE leads SET name = ?, email = ?, phone = ?, service = ?, message = ?, kind = ?, brand = ?, brief = ?, completion = 'complete',
+           step_reached = ?, steps = ?, saves = saves + 1, created_at = ?, updated_at = ?, completed_at = ?, ip_hash = ?,
+           stage = CASE WHEN stage IN ('lost', 'archived') THEN 'new' ELSE stage END,
+           status = ${statusOfStageSql("CASE WHEN stage IN ('lost', 'archived') THEN 'new' ELSE stage END")}
+         WHERE id = ? AND completion = 'partial'`,
+      )
+      .bind(lead.name, lead.email, lead.phone, lead.service, lead.message, lead.kind, lead.brand, lead.brief, Math.max(row.step_reached ?? 0, last), withStep(row.steps, last, when), when, when, when, ipHash, row.id)
+      .run();
+    // A second press racing this one may have completed the row first: only the press that changed it sends the alert.
+    if ((done.meta?.changes ?? 1) > 0) relayCompleted(c, lead, row.id, when);
+    return c.json({ ok: true }, 201);
+  }
+  const id = crypto.randomUUID();
   await db
     .prepare(
       `INSERT INTO leads (id, name, email, phone, service, message, ip_hash, kind, brand, brief, status, draft_id, completion, step_reached, steps, updated_at, completed_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, 'complete', ?, ?, ?, ?)`,
     )
-    .bind(crypto.randomUUID(), lead.name, lead.email, lead.phone, lead.service, lead.message, ipHash, lead.kind, lead.brand, lead.brief, draftId, draftId ? last : null, draftId ? withStep(null, last, when) : null, when, when)
+    .bind(id, lead.name, lead.email, lead.phone, lead.service, lead.message, ipHash, lead.kind, lead.brand, lead.brief, draftId, draftId ? last : null, draftId ? withStep(null, last, when) : null, when, when)
     .run();
+  relayCompleted(c, lead, id, when);
   return c.json({ ok: true }, 201);
 });
 
 /**
  * POST /api/contact/draft (form7, save16). The answers so far, sent on each button press, choice or field left, and when the page is left
  * (navigator.sendBeacon, so the body may arrive as text/plain). Upserts one partial lead per draftId: the furthest step
- * reached, when each step was saved, and the answers. Same checks, size limit, honeypot and hourly limit as a sent
- * enquiry (the limit counts the draft's row once, when it is first stored). A draft that was already sent is left alone.
+ * reached, when each step was saved, and the answers. Same checks, size limit and honeypot as a sent enquiry. (answer 25) Drafts
+ * never count toward the send limit; new draft rows have their own DRAFT_HOURLY_LIMIT per address, and one draft at most
+ * MAX_DRAFT_SAVES saves. A draft that was already sent is left alone.
  */
 contact.post('/draft', async (c) => {
   const body = await readLead(c);
@@ -202,7 +258,7 @@ contact.post('/draft', async (c) => {
   }
 
   const ipHash = await ipHashOf(c);
-  if (await overLimit(c, ipHash)) return tooMany(c);
+  if (await draftsOverLimit(c, ipHash)) return tooMany(c);
   try {
     await db
       .prepare(

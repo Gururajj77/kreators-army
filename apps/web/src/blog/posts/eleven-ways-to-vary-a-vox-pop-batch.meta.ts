@@ -8,7 +8,7 @@ const meta: PostMeta = {
   primaryQuery: 'vox pop video ideas',
   secondaryQueries: ['vox pop formats', 'street interview ideas', 'vox pop content ideas for d2c', 'street interview video ideas for brands', 'street interview game ideas'],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-11',
+  dateModified: '2026-11-30',
   readingMinutes: 29,
   author: {
     kind: 'person',

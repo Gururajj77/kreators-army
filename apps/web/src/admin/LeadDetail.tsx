@@ -3,15 +3,40 @@
 // Reply by email, WhatsApp when the phone has 10 or more digits, status moves, a note that saves on blur and after 1 s idle, and permanent delete
 // from Archived only. Every value is rendered as text; links only for http(s), always with rel="noopener noreferrer".
 // (form7) A partial lead (saved as the visitor went, never sent) says where they stopped and shows its answers step by step, each with when it was saved.
-import { BRIEF_STEP_TITLES, briefLabel, isHttpUrl, type AdminLead, type AdminLeadList, type LeadStatus } from '@kreators/shared';
+// (lead pipeline, growth round 2) The stage is a select (New · Contacted · Qualified · Trial · Won · Lost · Spam · Test) that saves on change, with
+// "Mark as contacted" kept as the one-press move from New; Won shows a deal value (whole rupees, saves on Enter or leaving the field); the header
+// says when it was first contacted and, for a hand-added enquiry, how it came in. Delete for good only from Lost, Spam, Test or Archived.
+import {
+  BRIEF_STEP_TITLES,
+  briefLabel,
+  isHttpUrl,
+  LEAD_DELETABLE_STAGES,
+  LEAD_SOURCE_LABELS,
+  LEAD_STAGE_LABELS,
+  LEAD_STAGES,
+  MAX_WON_INR,
+  type AdminLead,
+  type AdminLeadList,
+  type LeadStage,
+} from '@kreators/shared';
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query';
-import { Archive, ArrowLeft, Inbox, Mail, Phone, Trash2, UserCheck } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, Trash2, UserCheck } from 'lucide-react';
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CopyButton } from '../components/ui';
+import { rupees } from './AddEnquiryDialog';
 import { AdminApiError, adminApi, keys } from './api';
-import { ConfirmDialog, StatusChip, exactTime, relativeTime } from './bits';
+import { ConfirmDialog, StatusChip, exactTime, relativeTime, type ChipTone } from './bits';
 import { toast } from './Toasts';
+
+/** The chip colour of a stage: New green as before, the working stages blue, Won ink, Spam amber, the rest grey. */
+export function stageTone(stage: LeadStage): ChipTone {
+  if (stage === 'new') return 'green';
+  if (stage === 'contacted' || stage === 'qualified' || stage === 'trial') return 'blue';
+  if (stage === 'won') return 'ink';
+  if (stage === 'spam') return 'amber';
+  return 'grey';
+}
 
 const NOT_SHARED = 'Not shared yet.';
 
@@ -62,7 +87,12 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
   const [lead, setLead] = useState(initial);
   const [note, setNote] = useState(initial.note);
   const [noteState, setNoteState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const [moving, setMoving] = useState<LeadStatus | null>(null);
+  const [moving, setMoving] = useState<LeadStage | null>(null);
+  const [won, setWon] = useState(initial.wonInr === null ? '' : initial.wonInr.toLocaleString('en-IN'));
+  const [wonState, setWonState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [wonError, setWonError] = useState('');
+  const stageId = useId();
+  const wonId = useId();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const saved = useRef(initial.note);
@@ -95,17 +125,41 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
     }
   };
 
-  const move = async (status: LeadStatus) => {
-    setMoving(status);
+  const move = async (stage: LeadStage) => {
+    if (stage === lead.stage) return;
+    setMoving(stage);
     try {
-      const l = await adminApi.updateLead(lead.id, { status });
+      const l = await adminApi.updateLead(lead.id, { stage });
       sync(l);
       await qc.invalidateQueries({ queryKey: ['admin', 'leads'] });
-      toast(status === 'contacted' ? 'Marked as contacted' : status === 'archived' ? 'Archived' : 'Moved to New');
+      toast(stage === 'contacted' ? 'Marked as contacted' : `Moved to ${LEAD_STAGE_LABELS[stage]}`);
     } catch (e) {
       if (e instanceof AdminApiError && e.code !== 'server') toast(e.message, { tone: 'error' });
     } finally {
       setMoving(null);
+    }
+  };
+
+  /** The deal value, saved on Enter or when the field is left; empty clears it. */
+  const saveWon = async () => {
+    const value = rupees(won);
+    if (value !== null && (Number.isNaN(value) || value > MAX_WON_INR)) {
+      setWonState('error');
+      setWonError('Whole rupees, up to 10,00,00,000.');
+      return;
+    }
+    if (value === lead.wonInr) return;
+    setWonState('saving');
+    setWonError('');
+    try {
+      const l = await adminApi.updateLead(lead.id, { wonInr: value });
+      sync(l);
+      setWon(l.wonInr === null ? '' : l.wonInr.toLocaleString('en-IN'));
+      setWonState('saved');
+      void qc.invalidateQueries({ queryKey: ['admin', 'leads'] });
+    } catch (e) {
+      setWonState('error');
+      setWonError(e instanceof AdminApiError && e.code !== 'server' ? e.message : "Couldn't save the value. Try again.");
     }
   };
 
@@ -208,7 +262,8 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
           </h2>
           <p className="adm-lead-meta">
             <StatusChip tone={trial ? 'blue' : 'grey'}>{trial ? 'Trial brief' : 'Question'}</StatusChip>
-            <StatusChip tone={lead.status === 'new' ? 'green' : 'grey'}>{lead.status === 'new' ? 'New' : lead.status === 'contacted' ? 'Contacted' : 'Archived'}</StatusChip>
+            <StatusChip tone={stageTone(lead.stage)}>{LEAD_STAGE_LABELS[lead.stage]}</StatusChip>
+            {lead.source !== 'form' && <StatusChip tone="grey">Added by hand · {LEAD_SOURCE_LABELS[lead.source]}</StatusChip>}
             {partial ? (
               <>
                 <StatusChip tone="amber">{stopLabel(lead)}</StatusChip>
@@ -216,6 +271,11 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
               </>
             ) : (
               <span title={exactTime(lead.createdAt)}>Received {relativeTime(lead.createdAt)}</span>
+            )}
+            {lead.contactedAt && (
+              <span title={exactTime(lead.contactedAt)} data-contacted-at>
+                · First contacted {relativeTime(lead.contactedAt)}
+              </span>
             )}
           </p>
         </div>
@@ -268,27 +328,75 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
           </a>
         )}
         <span className="adm-grow" />
-        {lead.status === 'new' && (
+        {lead.stage === 'new' && (
           <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move('contacted')} disabled={!!moving}>
             <UserCheck className="size-4" aria-hidden /> Mark as contacted
           </button>
         )}
-        {lead.status !== 'archived' && (
-          <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move('archived')} disabled={!!moving}>
-            <Archive className="size-4" aria-hidden /> Archive
-          </button>
-        )}
-        {lead.status !== 'new' && (
-          <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move('new')} disabled={!!moving}>
-            <Inbox className="size-4" aria-hidden /> Move to New
-          </button>
-        )}
-        {lead.status === 'archived' && (
+        <span className="adm-stage-ctl">
+          <label className="adm-stage-label" htmlFor={stageId}>
+            Stage
+          </label>
+          <select
+            id={stageId}
+            className="field adm-select adm-stage-select"
+            value={lead.stage}
+            onChange={(e) => void move(e.target.value as LeadStage)}
+            disabled={!!moving}
+            aria-busy={moving ? true : undefined}
+            data-stage-select
+          >
+            {LEAD_STAGES.map((s) => (
+              <option key={s} value={s}>
+                {LEAD_STAGE_LABELS[s]}
+              </option>
+            ))}
+            {lead.stage === 'archived' && (
+              <option value="archived" disabled>
+                {LEAD_STAGE_LABELS.archived} (from before stages)
+              </option>
+            )}
+          </select>
+        </span>
+        {LEAD_DELETABLE_STAGES.includes(lead.stage) && (
           <button type="button" className="btn btn-sm btn-ghost" data-intent="danger" onClick={() => setConfirmDelete(true)}>
             <Trash2 className="size-4" aria-hidden /> Delete permanently
           </button>
         )}
       </div>
+
+      {lead.stage === 'won' && (
+        <div className="adm-won" data-won>
+          <label className="adm-label" htmlFor={wonId}>
+            Deal value, ₹ <span className="adm-optional">(ex-GST, whole rupees)</span>
+          </label>
+          <input
+            id={wonId}
+            className="field adm-won-field"
+            inputMode="numeric"
+            placeholder="85,000"
+            maxLength={14}
+            value={won}
+            onChange={(e) => {
+              setWon(e.target.value);
+              setWonState('idle');
+              setWonError('');
+            }}
+            onBlur={() => void saveWon()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                void saveWon();
+              }
+            }}
+            aria-invalid={wonState === 'error' || undefined}
+            aria-describedby={`${wonId}-state`}
+          />
+          <p id={`${wonId}-state`} className={wonState === 'error' ? 'adm-error' : 'adm-help'} aria-live="polite" data-won-state={wonState}>
+            {wonState === 'saving' ? 'Saving…' : wonState === 'saved' ? 'Saved' : wonState === 'error' ? wonError : 'Saves when you press Enter or leave the field.'}
+          </p>
+        </div>
+      )}
 
       {trial && partial ? (
         <div className="adm-steps">

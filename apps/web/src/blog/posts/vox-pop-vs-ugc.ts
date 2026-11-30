@@ -267,7 +267,7 @@ const post: Post = {
 
     `The mirror cuts both ways. A viewer who can't see themselves in anyone on screen scrolls on. Who gets approached matters as much as what gets asked, which is why participant selection is one of the things we plan before a shoot.`,
 
-    `TV news has the same blind spot. A [study of 2,000 Belgian TV vox pops](https://informahealthcare.com/doi/abs/10.1080/17512786.2016.1223551) found ethnic minorities and people with disabilities under-represented. Journalists hardly ever told viewers that the people shown might not represent everyone[^beckers-walgrave].`,
+    `TV news has the same blind spot. A [study of 2,000 Belgian TV vox pops](https://doi.org/10.1080/17512786.2016.1223551) found ethnic minorities and people with disabilities under-represented. Journalists hardly ever told viewers that the people shown might not represent everyone[^beckers-walgrave].`,
 
     `A brand has every reason to cast the street more widely than that.`,
 
@@ -321,7 +321,7 @@ const post: Post = {
     { type: 'stat', value: '77%', label: 'of Indian shoppers surveyed in 2024 discovered new brands on social media', source: 'pwc-india' },
     { type: 'stat', value: '81%', label: 'used social media to check reviews before buying, yet it was the least-trusted channel in the survey', source: 'pwc-india' },
 
-    `Together they say two things. People trust [recommendations from people they know](https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/) above any other source[^nielsen-trust]. And Indian shoppers, in [PwC's 2024 survey](https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), use the feed to find and check brands while distrusting it[^pwc-india].`,
+    `Together they say two things. People trust [recommendations from people they know](https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/) above any other source[^nielsen-trust]. And Indian shoppers, in [PwC's 2024 survey](https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html), use the feed to find and check brands while distrusting it[^pwc-india].`,
 
     `A testimonial is a recommendation, but from a stranger the brand chose, so it isn't "someone they know". A vox pop is a stranger too. What it can offer is recognition: a person who sounds like the people they know.`,
 
@@ -559,7 +559,7 @@ const post: Post = {
 
     `Whenever someone on screen has a material connection to your brand: payment, a gifted product, a job with you or a casting. India's endorsement guidelines ask for that connection to be stated clearly.`,
 
-    `The Department of Consumer Affairs' [endorsement guide](https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf) from January 2023 asks for labels such as "advertisement", "sponsored" or "paid promotion"[^doca-endorsement]. [ASCI's influencer guidelines](https://www.ascionline.in/social/wp-content/uploads/2025/04/ASCI-Influencer-Guidelines.pdf) also require paid or gifted content to carry a clear disclosure[^asci-influencer].`,
+    `The Department of Consumer Affairs' [endorsement guide](https://pib.gov.in/PressReleasePage.aspx?PRID=1892527) from January 2023 asks for labels such as "advertisement", "sponsored" or "paid promotion"[^doca-endorsement]. [ASCI's influencer guidelines](https://www.ascionline.in/social/wp-content/uploads/2025/04/ASCI-Influencer-Guidelines.pdf) also require paid or gifted content to carry a clear disclosure[^asci-influencer].`,
 
     `Both were written with influencers in mind. In our view the principle travels to every format here: if a viewer would see the video differently knowing about the connection, tell them.`,
 
@@ -736,7 +736,7 @@ const post: Post = {
 
     `Whatever wins, write down why next to the brief, because the next objective may need the other format.`,
 
-    { type: 'cta', text: 'Want to see how your own product does on the street before you decide? The trial\'s scope, the number of videos and any fee are confirmed in writing.' },
+    { type: 'cta', text: 'Want to see how your own product does on the street before you decide? Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- 13. Using them together
     { type: 'h2', id: 'using-them-together', text: 'How do vox pop, UGC and testimonials work together?', toc: 'Using them together' },
@@ -875,10 +875,10 @@ const post: Post = {
     {
       id: 'pwc-india',
       title: 'Voice of the Consumer Survey 2024, India: press release',
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: 'CLAIMS S17/E13: 77% discover brands and 81% seek reviews on social media, yet it is the least-trusted channel.',
+      date: '2024-07-11',
+      note: 'CLAIMS S17/E13: 77% discover brands and 81% seek reviews on social media, yet it is the least-trusted channel. Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'youtube-gen-z',
@@ -905,9 +905,9 @@ const post: Post = {
     },
     {
       id: 'beckers-walgrave',
-      title: 'How ordinary is the ordinary (wo)man on the street? An analysis of vox pop characteristics in television news',
-      url: 'https://informahealthcare.com/doi/abs/10.1080/17512786.2016.1223551',
-      publisher: 'Journalism Practice 11, Beckers et al.',
+      title: 'How Ordinary is the Ordinary (Wo)man on the Street? An analysis of vox pop characteristics in television news',
+      url: 'https://doi.org/10.1080/17512786.2016.1223551',
+      publisher: 'Journalism Practice 11(8) (Kathleen Beckers)',
       date: '2017',
       note: 'CLAIMS E07: journalists hardly ever flag that vox pops may not be representative; minorities under-represented.',
     },
@@ -945,9 +945,9 @@ const post: Post = {
     },
     {
       id: 'doca-endorsement',
-      title: 'Endorsement Know-hows! for celebrities, influencers and virtual influencers on social media platforms',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose material connections with "advertisement", "sponsored" or "paid promotion".',
     },

@@ -1,11 +1,13 @@
 import { averagePerVideo, formatInr, quoteFee, type Quote } from '@kreators/shared';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, Minus, Plus, X } from 'lucide-react';
 import { useId, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { FasterReply } from '../../components/FactText';
 import { AddOnRow, BatchStrip, PackageCards, PackageIncludes, PricingRules } from '../../components/Packages';
 import { ChipRail } from '../../components/tabs';
 import { PageHero, PrimaryCta, Reveal, RollNumber, SectionHead, Seo } from '../../components/ui';
-import { ADD_ON, LATE_PAYMENT, PACKAGES, PAYMENT_STEPS, PRICING_FAQ_SLUGS, faqBySlug, quote } from '../../lib/content';
+import { ADD_ON, FACTS, LATE_PAYMENT, NOT_INCLUDED, PACKAGES, PAYMENT_STEPS, PRICING_FAQ_SLUGS, faqBySlug, quote } from '../../lib/content';
+import '../../styles/pages-f.css';
 
 // content §3.4 and §4; layout visual §2.4. (KA-32) The three packages come first; the calculator follows them, for any other number.
 // Calm: no characters, no bubbles, no street (a price needs credibility, not company). The calculator follows
@@ -258,6 +260,85 @@ function Calculator() {
   );
 }
 
+/** (founder answer 10) "Questions about pricing?", when we reply (answer 6) and (follow-up 2, 2026-11-30) the faster way: email or WhatsApp. The
+ *  faster-reply line carries the WhatsApp link, so answer 10's "Message us on WhatsApp" is folded into it. */
+function PricingQuietLine() {
+  return (
+    <p className="quiet-line">
+      Questions about pricing? {FACTS.reply} <FasterReply />
+    </p>
+  );
+}
+
+/** (founder answers 7 and 8) What no package includes, beside what every package does. */
+function NotIncluded() {
+  return (
+    <div id="not-included" className="not-inc">
+      <h3 className="h3">Not included</h3>
+      <ul className="not-inc-list">
+        {NOT_INCLUDED.map((line) => (
+          <li key={line}>
+            <span className="not-inc-mark" aria-hidden>
+              <X className="size-3.5" strokeWidth={2.6} />
+            </span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="not-inc-foot">
+        If your shoot needs any of these, we agree it with you before the shoot. {FACTS.where}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * (founder answer 22) Market prices for context: ranges from sellers' own published prices, checked on 2026-11-30, with the kind of source named and
+ * no firm named (the content rules). Sources, quotes and dates: .work/v2/blog/CLAIMS.md section 9. If a range can no longer be sourced, delete its row.
+ */
+const MARKET: { who: string; range: string; source: string }[] = [
+  { who: 'Other vox pop studios', range: 'About ₹10,600 to ₹18,000 a video', source: "A studio's own price page and an agency's directory profile" },
+  { who: 'Agencies making UGC videos', range: 'About ₹7,000 to ₹15,000 a video', source: "Two agencies' own price pages" },
+  { who: 'UGC creators', range: 'About ₹800 to ₹25,000 a video, often 30 to 50% more to run it as an ad', source: 'A 2026 guide to UGC prices in India' },
+];
+
+function PriceContext() {
+  const high = PACKAGES[0];
+  const low = PACKAGES[2];
+  return (
+    <section className="section pr-context">
+      <div className="wrap">
+        <SectionHead
+          title="What the market charges"
+          lead="Prices published in India, for context. Ranges, not quotes, checked in November 2026. What each price includes, and whether it includes GST, differs from seller to seller."
+        />
+        <Reveal>
+          <dl className="mkt">
+            {MARKET.map((m) => (
+              <div key={m.who} className="mkt-row">
+                <dt>{m.who}</dt>
+                <dd>
+                  <span className="mkt-range">{m.range}</span>
+                  <span className="mkt-source">Source: {m.source}</span>
+                </dd>
+              </div>
+            ))}
+            <div className="mkt-row mkt-us">
+              <dt>Kreators.Army</dt>
+              <dd>
+                <span className="mkt-range">
+                  {formatInr(high.perVideo)} down to {formatInr(low.perVideo)} a video, usage rights included on full payment, including ads
+                </span>
+                <span className="mkt-source">Our packages, above. Beyond 20 videos, {formatInr(ADD_ON.perVideo)} a video.</span>
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 function Payment() {
   return (
     <section id="payment" className="section pr-pay">
@@ -285,7 +366,11 @@ function Payment() {
             </div>
           </Reveal>
           <div className="pr-pay-lines">
-            <p>Refund and delivery guarantee terms are in the pilot agreement.</p>
+            {/* (founder answers 2 and 4) No refunds; the pilot agreement keeps its delivery guarantee terms; the pilot is not a retainer. (Follow-ups 1
+                and 2) Work after the pilot is always on a retainer: 3 months minimum, paid monthly at these prices, taxes extra. */}
+            <p>{FACTS.refunds}</p>
+            <p>{FACTS.pilot}</p>
+            <p>{FACTS.retainerOnPricing}</p>
             <p>{keepPre('A batch usually takes 14 to 21 days. We confirm the exact delivery dates in the pilot agreement, once planning for the shoot is done.')}</p>
           </div>
         </div>
@@ -299,16 +384,16 @@ export default function Pricing() {
     <div className="pr">
       <Seo
         title="Vox pop video pricing: packages from ₹50,000"
-        description="Vox pop video packages from Kreators.Army: 5 videos for ₹50,000, 10 for ₹85,000, 20 for ₹1,50,000. One brand per package, fully prepaid, GST extra."
+        description="Vox pop video packages: 5 videos for ₹50,000, 10 for ₹85,000, 20 for ₹1,50,000. One brand each, prepaid, GST extra, usage rights included. Free trial first."
       />
       <PageHero
         eyebrow="Pricing"
         title={
           <>
-            Priced per <span className="g-word">package</span>, not per month
+            Priced per <span className="g-word">package</span>, paid up front
           </>
         }
-        lead="Choose 5, 10 or 20 videos for one brand. The bigger the batch, the lower the rate per video. The trial comes first, so you see the format on your brand before you commit."
+        lead="Choose 5, 10 or 20 videos for one brand. The bigger the batch, the lower the rate per video. The trial comes first, and it's free."
       />
 
       <section className="section pr-packages">
@@ -318,6 +403,12 @@ export default function Pricing() {
             <PackageCards />
             <AddOnRow />
             <p className="pr-fine">All amounts are in Indian rupees (INR). GST is extra where it applies.</p>
+            {/* (founder answer 10) The two positioning lines, and the quiet second way in. The primary action is unchanged. */}
+            <ul className="pr-promises">
+              <li>{FACTS.realPeople}</li>
+              <li>{FACTS.rights}</li>
+            </ul>
+            <PricingQuietLine />
           </Reveal>
         </div>
       </section>
@@ -344,8 +435,11 @@ export default function Pricing() {
           <Reveal className="pr-includes-in">
             <PackageIncludes />
           </Reveal>
+          <NotIncluded />
         </div>
       </section>
+
+      <PriceContext />
 
       <section className="section pr-rules">
         <div className="wrap">

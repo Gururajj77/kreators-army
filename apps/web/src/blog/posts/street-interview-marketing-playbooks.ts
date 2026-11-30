@@ -841,7 +841,7 @@ const post: Post = {
 
     'Before you write a brief, watch a few [real street interviews in our video library](/video-library) and note which ones made you think of a particular person.',
 
-    "If you'd rather hand over the footpath, Kreators.Army plans, shoots and edits street interviews for D2C brands. See the format on your own brand first: scope, the number of trial videos and any fee are confirmed in writing. [Request a trial video](/contact).",
+    "If you'd rather hand over the footpath, Kreators.Army plans, shoots and edits street interviews for D2C brands. See the format on your own brand first. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).",
   ],
 
   faqs: [
@@ -871,7 +871,7 @@ const post: Post = {
     },
     {
       q: 'Can street interviews be used in paid ads?',
-      a: "Yes, if each participant's signed release covers advertising and the usage rights are yours. Kreators.Army's videos can be used on your own channels and in ads on the terms of the pilot agreement, and usage rights transfer on full payment. Trial videos are different: they are for evaluation only and can't be published or used in ads.",
+      a: "Yes, if each participant's signed release covers advertising and the usage rights are yours. Kreators.Army's videos can be used on your own channels and in ads on the terms of your signed agreement, and usage rights transfer on full payment. Trial videos are different: they're for review only and can't be posted or used in ads unless you buy a package.",
     },
     {
       q: 'What do street interview ads need legally?',
@@ -938,10 +938,10 @@ const post: Post = {
     {
       id: 'pwc-2024',
       title: 'Voice of the Consumer Survey 2024 (India), press release',
-      url: 'https://pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
+      url: 'https://web.archive.org/web/20260610052355/https://www.pwc.in/press-releases/2024/82-of-indian-consumers-consider-protection-of-personal-data-as-most-crucial-factor-in-building-trust-pwcs-voice-of-the-consumer-survey-2024.html',
       publisher: 'PwC India',
-      date: '2024-07',
-      note: 'CLAIMS S17 / E13: 77% discover brands on social media, 81% seek reviews there, and it is the least-trusted channel.',
+      date: '2024-07-11',
+      note: 'CLAIMS S17 / E13: 77% discover brands on social media, 81% seek reviews there, and it is the least-trusted channel. Archived copy: the original press release page no longer loads.',
     },
     {
       id: 'asci-code',
@@ -976,9 +976,9 @@ const post: Post = {
     },
     {
       id: 'dca-endorsement-2023',
-      title: 'Endorsement Know-hows!',
-      url: 'https://consumeraffairs.nic.in/sites/default/files/PIB1892527.pdf',
-      publisher: 'Department of Consumer Affairs, Government of India',
+      title: 'Centre releases endorsement guidelines for Celebs and Social Media Influencers',
+      url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1892527',
+      publisher: 'Press Information Bureau, Government of India',
       date: '2023-01-20',
       note: 'CLAIMS E26: disclose material connections with labels such as "advertisement", "sponsored" or "paid promotion".',
     },
