@@ -13,11 +13,13 @@
   ],
   "vars": { "PUBLIC_URL": "https://kreators.army" },
   // The built web app is served as static assets by the same Worker.
-  // Any /api/* request runs the Worker; everything else is a file or the SPA shell.
+  // Any /api/* request runs the Worker; everything else is a file. Every public page is prerendered (/pricing is pricing.html, /pricing/ redirects
+  // to /pricing), so an address that holds nothing gets 404.html with a 404: a noindex "Page not found" that still boots the app, so a route the
+  // build missed still renders (apps/web/scripts/blogPrerender.ts, growth backlog KA-27). The admin shell is admin.html (src/index.ts).
   "assets": {
     "directory": "../web/dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     // The patterns after /api/* send paths that should hold nothing (hidden files, backups, dumps, config) to the Worker, which answers 404
     // instead of the app shell (see blockedPath in src/headers.ts, the real rule; keep the two in step). /.well-known/ is left alone.
     "run_worker_first": [

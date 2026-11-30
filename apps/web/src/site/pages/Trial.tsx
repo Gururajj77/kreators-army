@@ -12,6 +12,7 @@ import { Cta, HeroCopy, PrimaryCta, Reveal, SectionHead, Seo } from '../../compo
 import { EditTimeline } from '../../components/visuals';
 import { HERO, PILOT_FOOTNOTE, PILOT_STEPS } from '../../lib/content';
 import { useVideos } from '../../lib/queries';
+import { heroVideo } from '../../lib/videoFind';
 
 // content §3.3; layout visual §2.3, V2-SPEC 5.4. The street under the hero with Bolu on its footpath; three plates; the brief's six cards with their
 // options as display-only chips (labels from shared brief.ts, the same list the form and the inbox read); what trial videos may be used for, beside a
@@ -50,7 +51,7 @@ function Hero() {
               See it on your <span className="g-word">own</span> brand first
             </>
           }
-          lead="The trial is a short test run. It lets you see our vox pop style on your own brand before you commit to a paid pilot."
+          lead="A short test run on your own brand, so you can judge the format before you buy a package."
         >
           <PrimaryCta size="lg" />
           <Cta to="#brief" kind="ghost" size="lg">
@@ -74,7 +75,7 @@ function Hero() {
 const WHAT: { Glyph: LucideIcon; title: string; body: string }[] = [
   { Glyph: Frame, title: 'A short test run', body: 'A look at the format on your own brand, before any package. It usually takes 7 to 14 days.' },
   { Glyph: FileSignature, title: 'Agreed in writing', body: 'The scope, the number of trial videos and any trial fee are confirmed in writing between us.' },
-  { Glyph: DoorOpen, title: 'No obligation either way', body: 'Nothing in the trial commits you, or us, to a pilot.' },
+  { Glyph: DoorOpen, title: 'No obligation either way', body: 'Nothing in the trial commits you, or us, to a package.' },
 ];
 
 function WhatItIs() {
@@ -212,6 +213,13 @@ function Brief() {
         <div className="tr-brief-cta">
           <PrimaryCta size="lg" />
         </div>
+        {/* (KA-31) The long guide to the same brief, for anyone who wants it before they start. */}
+        <p className="mt-4 flex justify-center text-center">
+          <Link to="/blog/what-goes-in-a-vox-pop-brief" className="tr-link">
+            What goes in a vox pop brief, with a template
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
       </div>
     </section>
   );
@@ -248,13 +256,13 @@ const RULES = [
 ];
 
 /**
- * (hover7) The phone plays on hover like every video on the site: the poster's own reel (HERO.firstId), its stored clip only (pub8: a MEGA reel never
+ * (hover7) The phone plays on hover like every video on the site: the poster's own reel (heroVideo, by HERO.brand), its stored clip only (pub8: a MEGA reel never
  * streams here; a bundled one may preview its own file). No clip: the poster stays. The frame stays the decorative sample (no brand, no links, no
  * player), so no real library row is presented as trial work.
  */
 function useSample(): Video {
   const { data } = useVideos();
-  const hero = data?.find((v) => v.id === HERO.firstId);
+  const hero = heroVideo(data, HERO.brand);
   return useMemo(() => (hero ? { ...SAMPLE, source: hero.source, streamUrl: hero.streamUrl, previewOk: hero.previewOk, previewUrl: hero.previewUrl } : SAMPLE), [hero]);
 }
 
@@ -302,7 +310,7 @@ function After() {
   return (
     <section id="after" className="section band-dark tr-after">
       <div className="wrap">
-        <SectionHead title="If you want to continue" lead="This is how the paid pilot runs." />
+        <SectionHead title="If you want to continue" lead="This is how a package runs." />
         <div ref={box} className="tr-after-tl">
           <EditTimeline
             mode="reveal"
@@ -336,7 +344,7 @@ export default function Trial() {
   return (
     <div className="tr">
       <Seo
-        title="The trial"
+        title="Vox pop trial video for your brand"
         description="See Kreators.Army's vox pop style on your own brand before you commit. What the trial is, the brief, how trial videos may be used, and what happens after."
       />
       <Hero />

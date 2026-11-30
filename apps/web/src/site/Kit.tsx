@@ -27,6 +27,7 @@ import {
 } from '../lib/content';
 import { useVideos } from '../lib/queries';
 import { resolveThread, THREAD_CAST } from '../lib/thread';
+import { heroVideo } from '../lib/videoFind';
 
 // The component kit (V2-SPEC 7.1): every shared component of A2 and A3 in its states, on one page, for kit.cjs to shoot at 1440 and 390, light and
 // dark, moving and still. It exists only in a kit build (VITE_KIT=1): a normal build has neither the route nor this chunk. Each section is a
@@ -338,7 +339,7 @@ export function Kit() {
             </span>
           </Street>
           <div className="wrap kit-hero-copy">
-            <p className="eyebrow">Street interview videos for D2C brands</p>
+            <p className="eyebrow">Vox pop street interviews for D2C brands</p>
             <p className="display-md" style={{ marginTop: 16 }}>
               Turning real reactions into brand content
             </p>
@@ -521,7 +522,7 @@ export function Kit() {
       <Section name="decks" title="FrameDeck, DeckCard, StoryRing, Coverflow (A2)" alt>
         <div className="kit-grid-wide">
           <Cell label="FrameDeck (hero)" style={{ minHeight: 560 }}>
-            <FrameDeck videos={isSuccess ? deckOrder(videos, HERO.firstId) : undefined} poster={HERO.poster} onOpen={open} />
+            <FrameDeck videos={isSuccess ? deckOrder(videos, heroVideo(videos, HERO.brand)?.id) : undefined} poster={HERO.poster} onOpen={open} />
           </Cell>
           <Cell label="DeckCard card and polaroid">
             <div className="kit-row">

@@ -589,6 +589,8 @@ const post: Post = {
 
     `Where it breaks: reposting the same clip. Change the question and the shape each time, and keep only the element that repeats.`,
 
+    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+
     // ---------------------------------------------------------------- All seven in one video
     { type: 'h2', id: 'one-video', text: 'What do the seven effects look like in one video?', toc: 'All seven in one video' },
 

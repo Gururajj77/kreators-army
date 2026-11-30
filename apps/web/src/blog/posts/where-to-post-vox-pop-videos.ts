@@ -493,6 +493,8 @@ const post: Post = {
 
     'The same four beats make a thread on X: one short line per beat, with the clip attached to the second post. Quote posts work the same way. Lift one line, add nothing, and let the answer carry it.',
 
+    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+
     // ---------------------------------------------------------------- Boosting
     { type: 'h2', id: 'should-you-boost', text: 'Should you boost a vox pop?', toc: 'Should you boost?' },
 

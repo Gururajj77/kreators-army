@@ -444,6 +444,8 @@ const post: Post = {
 
     'Whatever the lens, cast widely on purpose. A study of 2,000 vox pops in Flemish TV news found they rarely reflected minorities, and journalists hardly ever told viewers the people interviewed might not represent everyone[^beckers-walgrave]. A later study of the same sample found most vox pop news items showed only one side[^opinion-balance]. Ask more kinds of people, and keep answers that disagree.',
 
+    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+
     // ---------------------------------------------------------------------------------------------------------------------------------------
     { type: 'h2', id: 'follow-up-questions', text: 'Which follow-up questions reach the second answer?', toc: 'Follow-ups that reach the second answer' },
 

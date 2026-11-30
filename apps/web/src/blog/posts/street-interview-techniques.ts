@@ -605,6 +605,9 @@ const post: Post = {
       },
     },
 
+    // No lead-in line: the post is at the validator's 7,000-word ceiling, so the CTA adds the button and the library link only.
+    { type: 'cta' },
+
     { type: 'h2', id: 'how-they-fit', text: 'How do the ten techniques fit together?', toc: 'How the ten fit together' },
 
     `They follow the order of an interview: test the message, open, go deeper, find the emotional core, capture the line, then shape the video. You won't use all ten in one conversation. Three or four is plenty.`,

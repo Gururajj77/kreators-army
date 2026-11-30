@@ -43,10 +43,11 @@ function ScrollToHash() {
 }
 
 /**
- * The build's prerendered page (src/blog/prerender.tsx), kept before React replaces #root: while that page's chunks load, it stands in for the skeleton,
- * so the article never blinks out. Only for the address it was rendered for.
+ * The build's prerendered page (src/site/prerender.tsx, src/blog/prerender.tsx), kept before React replaces #root: while that page's chunks load, it
+ * stands in for the skeleton, so the words never blink out. Only for the address it was rendered for. (The prerender itself runs this module in Node.)
  */
 const PRERENDERED = (() => {
+  if (typeof document === 'undefined') return null;
   const main = document.querySelector('#root > main[data-prerendered]');
   const inner = main?.firstElementChild;
   return main && inner ? { path: main.getAttribute('data-prerendered'), html: inner.innerHTML } : null;

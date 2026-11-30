@@ -6,8 +6,9 @@ import type { Mode } from '../../components/brief/state';
 import { CopyButton, HeroCopy, Seo } from '../../components/ui';
 import { SITE, SOCIALS, whatsappHref, whatsappPhone } from '../../lib/content';
 
-// content §3.5 and §5; layout visual §2.5, V2-SPEC 5.6. The page is the form. Left column on desktop (above the form on phones): the header and the
-// direct contacts, one tap each. Beside or under the form: what happens next (trial mode) or the one line (question mode), and the socials.
+// content §3.5 and §5; layout visual §2.5, V2-SPEC 5.6. The page is the form. Left column on desktop: the header, the direct contacts (one tap
+// each), then what happens next (trial mode) or the one line (question mode), and the socials. One column (KA-14): the header, the form, then the
+// direct contacts and what happens next, so the first field is in a phone's first screen.
 // /contact-us is an alias that must keep working; search engines index the one address.
 
 /** content §3.5, "What happens next", trial mode. */
@@ -136,11 +137,15 @@ export default function Contact() {
             }
             lead="Send the trial brief, or as much of it as you have now. We'll confirm the trial's scope, number of videos and any fee in writing."
           />
-          <Reach />
         </div>
 
         <div className="contact-form">
           <ContactForm onMode={setMode} />
+        </div>
+
+        {/* (KA-14) After the form in the page order, so a phone's first screen reaches the first field; beside it, under the header, on desktop. */}
+        <div className="contact-reach">
+          <Reach />
         </div>
 
         <div className="contact-next">

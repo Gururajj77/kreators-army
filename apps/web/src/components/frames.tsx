@@ -426,6 +426,8 @@ export interface VideoFrameProps {
   lean?: boolean;
   /** Load the poster at once (first screen). */
   eager?: boolean;
+  /** (KA-16) The poster's fetch priority: 'high' for the one picture the first screen waits on, 'low' for those beside it. Default: the browser's. */
+  priority?: 'high' | 'low';
   /** Show the "Also on" marks (card only). Default true. */
   postedOn?: boolean;
   /** Non-interactive even with onOpen: the admin's "How the tile looks". */
@@ -488,6 +490,7 @@ export function VideoFrame({
   tilt,
   lean = false,
   eager,
+  priority,
   postedOn = true,
   date = false,
   still = false,
@@ -521,7 +524,7 @@ export function VideoFrame({
     '--tilt': tilt !== undefined ? `${tilt}deg` : undefined,
   } as CSSProperties;
 
-  const img = poster ? <img src={poster} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} /> : <TileEmpty video={video} />;
+  const img = poster ? <img src={poster} alt="" loading={eager ? 'eager' : 'lazy'} fetchPriority={priority} decoding="async" draggable={false} /> : <TileEmpty video={video} />;
   const views = video.views > 0 ? formatViews(video.views) : null;
   const month = date && variant === 'card' ? uploadMonth(video.uploadDate) : null;
   const open = () => {
@@ -1007,6 +1010,9 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
   // (r18) The deck's order is random per load, so its front is rarely the poster's video. The poster card stays on top until the front's picture
   // has decoded (no blank card behind it), then leaves the way any card leaves the deck (still: at once). The same picture: it simply gives way.
   const frontPicture = front ? (front.posterUrl ?? poster) : null;
+  // (KA-16) While the first-paint card is still up, the front card under it stays transparent (it would only peek out under the cover while the
+  // deck settles in); it shows the moment the cover starts to leave. Transparent, not hidden: a tap and the keyboard still reach it.
+  const covered = cover === 'on';
   useEffect(() => {
     if (cover !== 'on' || !frontPicture) return;
     if (frontPicture === poster) {
@@ -1061,6 +1067,7 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
         data-slot={isFront ? 0 : undefined}
         data-pos={Math.max(-WALL_REACH, Math.min(WALL_REACH, pos))}
         data-jump={jump ? (turned.turns % 2 ? 'b' : 'a') : undefined}
+        data-covered={isFront && covered ? '' : undefined}
         style={{ zIndex: 8 - Math.min(Math.abs(pos), WALL_REACH) }}
         onClick={isFront || !seen ? undefined : () => turn(pos)}
         aria-hidden={isFront ? undefined : true}
@@ -1074,6 +1081,7 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
           preview={armed && isFront ? 'active' : 'none'}
           active={isFront && live}
           eager={seen}
+          priority={isFront ? 'high' : 'low'}
           label={`Watch the ${v.brand} street interview with sound`}
         >
           {isFront && frontExtras}
@@ -1099,31 +1107,6 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHeld(false)}
         {...wallSwipe}
       >
-        {(cover !== 'off' || cards.length === 0) && (
-          // The first paint (the preloaded poster), kept as its own card on top until the random front's picture is ready (r18); the same element
-          // throughout, so the LCP image is never swapped. Once cards are under it, it is decoration: hidden and inert (clicks reach the front).
-          <m.div
-            key="cover"
-            className="vdeck-card"
-            data-slot="0"
-            data-cover=""
-            style={{ zIndex: 9 }}
-            initial={false}
-            animate={cover === 'leaving' ? (wall ? WALL_COVER_EXIT : flat ? FLAT_EXIT : EXIT) : SLOTS[0]}
-            transition={spring.glide}
-            onAnimationComplete={() => cover === 'leaving' && setCover('off')}
-            aria-hidden={cards.length > 0 || undefined}
-            inert={cards.length > 0 || undefined}
-          >
-            <div className="vframe vframe-phone" data-frame="phone">
-              <span className="vframe-screen">
-                <img src={poster} alt="" fetchPriority="high" decoding="async" />
-                <span className="vframe-scrim" aria-hidden />
-                <span className="vframe-island" aria-hidden />
-              </span>
-            </div>
-          </m.div>
-        )}
         {cards.map((v, slot) => {
             if (wall) return wallCard(v, slot);
             const out = v.id === leaving;
@@ -1139,6 +1122,7 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
                 key={v.id}
                 className="vdeck-card"
                 data-slot={Math.min(at, 3)}
+                data-covered={isFront && covered ? '' : undefined}
                 style={{ zIndex: out ? 9 : 8 - slot }}
                 initial={false}
                 animate={target}
@@ -1162,6 +1146,7 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
                   preview={!armed ? 'none' : isFront ? 'active' : 'hover'}
                   active={isFront && live}
                   eager={slot < 2}
+                  priority={isFront ? 'high' : 'low'}
                   label={`Watch the ${v.brand} street interview with sound`}
                 >
                   {isFront && frontExtras}
@@ -1172,6 +1157,34 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
           })}
         {cards.length > 1 && <ReelPause wanted={wanted} label={label} onToggle={toggle} className="vdeck-pause" />}
       </div>
+      {(cover !== 'off' || cards.length === 0) && (
+        // The first paint (the preloaded poster), kept as its own card on top until the random front's picture is ready (r18); the same element
+        // throughout, so the LCP image is never swapped. Once cards are under it, it is decoration: hidden and inert (clicks reach the front).
+        // (KA-16) It stands over the deck from outside it (frames.css .vdeck-cover: the deck's own box), so the hero's first-visit settle, which
+        // moves and scales .vdeck, does not shrink the first paint: the front card that later shows in the same box is then no larger, and this
+        // stays the page's LCP.
+        <m.div
+          key="cover"
+          className="vdeck-card vdeck-cover"
+          data-slot="0"
+          data-cover=""
+          style={{ zIndex: 9 }}
+          initial={false}
+          animate={cover === 'leaving' ? (wall ? WALL_COVER_EXIT : flat ? FLAT_EXIT : EXIT) : SLOTS[0]}
+          transition={spring.glide}
+          onAnimationComplete={() => cover === 'leaving' && setCover('off')}
+          aria-hidden={cards.length > 0 || undefined}
+          inert={cards.length > 0 || undefined}
+        >
+          <div className="vframe vframe-phone" data-frame="phone">
+            <span className="vframe-screen">
+              <img src={poster} alt="" fetchPriority="high" decoding="async" />
+              <span className="vframe-scrim" aria-hidden />
+              <span className="vframe-island" aria-hidden />
+            </span>
+          </div>
+        </m.div>
+      )}
       {viewsCard && front && (
         <div className="vdeck-views">
           <BrandPill brand={front.brand} />

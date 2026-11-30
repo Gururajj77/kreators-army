@@ -5,8 +5,10 @@
 import { formatInr, type Quote } from '@kreators/shared';
 import { Boxes, KeyRound, PenLine, Receipt, Store, Wallet, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link } from 'react-router';
 import { ADD_ON, PACKAGE_INCLUDES, PACKAGES, PRICING_RULES, quote, type Package } from '../lib/content';
 import { useMotionOk } from '../lib/motionOk';
+import { TextArrow } from './TextArrow';
 import { PrimaryCta, whenSeen } from './ui';
 
 // ---------- The batch strip ----------
@@ -107,22 +109,32 @@ const intentFor = (p: Package) => ({ package: String(p.videos) as '5' | '10' | '
 
 /**
  * The three package cards: name, line, the fee large, "₹{perVideo} per video", a static batch strip and the primary action (the only red). No badge, no
- * "/month". `compact` is Home's summary (smaller type, a lighter strip). The page puts "GST extra where applicable" in view beside them.
+ * "/month". `compact` is Home's summary (smaller type, a lighter strip). The page puts "GST extra where applicable" in view beside them. Under
+ * the cards, one line says the trial comes first and links /trial (KA-32; on Home and /pricing).
  */
 export function PackageCards({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <div className={`pkgs ${className ?? ''}`} data-compact={compact ? '' : undefined}>
-      {PACKAGES.map((p, i) => (
-        <article key={p.videos} className="pkg plate" style={{ '--i': i } as CSSProperties}>
-          <h3 className="pkg-name">{p.name}</h3>
-          <p className="pkg-line">{p.line}</p>
-          <p className="pkg-fee">{formatInr(p.fee)}</p>
-          <p className="pkg-per">{formatInr(p.perVideo)} per video</p>
-          <BatchStrip quote={quote(p.videos)} className="pkg-strip" />
-          <PrimaryCta intent={intentFor(p)} className="pkg-cta" />
-        </article>
-      ))}
-    </div>
+    <>
+      <div className={`pkgs ${className ?? ''}`} data-compact={compact ? '' : undefined}>
+        {PACKAGES.map((p, i) => (
+          <article key={p.videos} className="pkg plate" style={{ '--i': i } as CSSProperties}>
+            <h3 className="pkg-name">{p.name}</h3>
+            <p className="pkg-line">{p.line}</p>
+            <p className="pkg-fee">{formatInr(p.fee)}</p>
+            <p className="pkg-per">{formatInr(p.perVideo)} per video</p>
+            <BatchStrip quote={quote(p.videos)} className="pkg-strip" />
+            <PrimaryCta intent={intentFor(p)} className="pkg-cta" />
+          </article>
+        ))}
+      </div>
+      {/* (KA-32) Why every package's button asks for a trial. A sibling of the grid, never a cell of it: the cards' tones count .pkg children. */}
+      <p className="pkgs-trial">
+        Your first package starts with a trial on your own brand.{' '}
+        <Link to="/trial" className="pkgs-trial-link">
+          How the trial works<TextArrow />
+        </Link>
+      </p>
+    </>
   );
 }
 

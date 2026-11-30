@@ -81,7 +81,7 @@ const PREVIEW = /^\/media\/pv\/([A-Za-z0-9_-]{1,64})\/([0-9a-f]{16})\.(mp4|webm)
  * Everything the Worker sees, in the order of V2-SPEC 2.3:
  *  1. /api, /api/*            the Hono app (admin router at /api/admin)
  *  2. a path that holds nothing   404, never the app shell
- *  3. /admin, /admin/*        the app shell, never indexed or stored
+ *  3. /admin, /admin/*        the app shell (admin.html), never indexed or stored
  *  4. /media/v/<id>.mp4       410 Gone: the Worker no longer streams MEGA (see gone())
  *  5. /media/mega-<h>.mp4     410 Gone, the same (the v1.5 address)
  *  6. /media/p/<id>/<sha>.<ext>   stored posters
@@ -96,7 +96,9 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     return withPageHeaders(new Response('not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } }));
   }
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    const shell = withPageHeaders(await env.ASSETS.fetch(req));
+    // admin.html: the untouched app shell with noindex. Every public page is prerendered now, and the SPA fallback (index.html) is the home page's
+    // static markup, which the admin must never show (apps/web/scripts/blogPrerender.ts). The assets serve /admin from admin.html.
+    const shell = withPageHeaders(await env.ASSETS.fetch(new Request(new URL('/admin', req.url), req)));
     shell.headers.set('X-Robots-Tag', NOINDEX);
     shell.headers.set('Cache-Control', 'no-store');
     return shell;

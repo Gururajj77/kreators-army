@@ -2,9 +2,10 @@
 // wide screens, a collapsible list on phones), the body, the FAQ, the sources, the primary action, the author, related posts and the next post.
 // The same component draws the build's static HTML and the live page, so the swap between them does not move anything.
 
+import { formatInr } from '@kreators/shared';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { ReactNode, Ref } from 'react';
-import { CLOSING, SITE } from '../../lib/content';
+import { CLOSING, PACKAGES, SITE } from '../../lib/content';
 import { postWords, readingMinutes } from '../measure';
 import type { Post, PostMeta, PostSummary, VideoBlock } from '../types';
 import { BLOG_CATEGORIES } from '../types';
@@ -15,6 +16,9 @@ import { GradientTail, PostCover } from './covers';
 import { Inline, longDate } from './Inline';
 
 export const ENTITY_LINE = 'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands.';
+
+/** The smallest package, for the closing line's "Packages start at" (lib/content.ts PACKAGES). */
+const FIRST_PACKAGE = PACKAGES[0];
 
 export const categorySlug = (c: string) =>
   c
@@ -266,8 +270,22 @@ export function PostView({ post, mode, liveSlugs, related, summaries, tileMedia,
                   Want to see a vox pop made with your product?
                 </h2>
                 <p>{CLOSING.body}</p>
+                {/* (KA-15) The price and the trial, one step from every post. */}
+                <p className="post-end-price">
+                  Packages start at {formatInr(FIRST_PACKAGE.fee)} for {FIRST_PACKAGE.videos} videos, GST extra.
+                </p>
                 <div className="post-end-actions">
                   <PrimaryAction />
+                  <span className="post-end-links">
+                    <a href="/pricing" className="post-end-link">
+                      See pricing
+                      <ArrowRight className="size-4" aria-hidden />
+                    </a>
+                    <a href="/trial" className="post-end-link">
+                      How the trial works
+                      <ArrowRight className="size-4" aria-hidden />
+                    </a>
+                  </span>
                 </div>
               </div>
               <a href="/video-library" className="plate plate-link post-end-lib">

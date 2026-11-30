@@ -21,17 +21,18 @@ export const formatSlug = (content: FormatPageContent) => content.path.replace('
 /** How many a format page draws from the library when none of its own videos is live (lib/content formatVideos). */
 const FORMAT_DRAW = 4;
 
-/** The format's own videos, and one player that steps through them. (r18) In this page load's random order, posters first: the format's own list
- *  shuffled, or, when none of them is live, four drawn at random from the whole library (not always the same top four). (r19) That random draw
- *  takes only brands with 2 or more videos (lib/videoFind randomPool; a brand's only video fills in just when fewer than four are left). The
- *  format's own list is the founder's choice, not a draw, and stays as listed. */
+/** The format's own videos, and one player that steps through them. (r18) In this page load's random order, posters first: the format's own
+ *  videos (content FORMATS[x].videoMatch, found by brand and title, so a re-import keeps them) shuffled, or, when none of them is live, four drawn
+ *  at random from the whole library (not always the same top four). (r19) That random draw takes only brands with 2 or more videos
+ *  (lib/videoFind randomPool; a brand's only video fills in just when fewer than four are left). The format's own videos are the founder's
+ *  choice, not a draw, so they are never topped up with other brands. */
 export function useFormat(content: FormatPageContent) {
   const { data: videos = [], isPending } = useVideos();
   const picks = useMemo(() => {
     const salt = `format:${content.path}`;
-    const ownLive = content.videoIds.some((id) => videos.some((v) => v.id === id));
-    const from = ownLive ? videos : randomPool(videos, FORMAT_DRAW, salt);
-    return shuffleForLoad(formatVideos(content, shuffleForLoad(from, salt, { tier: posterFirst })), salt, { tier: posterFirst });
+    const own = formatVideos(content, videos);
+    const from = own.length > 0 ? own : shuffleForLoad(randomPool(videos, FORMAT_DRAW, salt), salt, { tier: posterFirst }).slice(0, FORMAT_DRAW);
+    return shuffleForLoad(from, salt, { tier: posterFirst });
   }, [content, videos]);
   const player = useVideoPlayer(picks);
   return { picks, player, pending: isPending };

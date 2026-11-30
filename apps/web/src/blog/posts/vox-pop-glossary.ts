@@ -556,6 +556,8 @@ const post: Post = {
       text: `Code-switching subtitles keep a participant's mix of languages, such as Hindi and English, or Kannada and English, instead of forcing one. People often switch mid-sentence, and that switch can be the most natural part of the clip. Subtitle what was said rather than asking for an English-only retake.`,
     },
 
+    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
+
     // ---------------------------------------------------------------- Distribution and analytics
     { type: 'h2', id: 'distribution-terms', text: 'What do TOFU, MoFu and the analytics terms mean?', toc: 'Distribution and analytics' },
 

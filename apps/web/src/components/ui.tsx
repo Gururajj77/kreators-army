@@ -4,14 +4,13 @@ import { createElement, useEffect, useLayoutEffect, useRef, useState, useSyncExt
 import { Link, useLocation } from 'react-router';
 import { PRIMARY_ACTION, RESULTS_NOTE, contactHref, type ContactIntent, type Stat } from '../lib/content';
 import { finePointer, motionOk, useMotionOk, useRunning } from '../lib/motionOk';
+import { canonicalUrl, titleOf, type SeoHead } from '../lib/prerenderPage';
 import { spring } from '../lib/spring';
 import { LabelRoll } from './tabs';
 import { WORDMARK } from './wordmark';
 
 // Segment moved to the tab kit (tabs.tsx); re-exported so v1 imports keep working.
 export { Segment, type SegmentOption } from './tabs';
-
-const SITE_TITLE = 'Kreators.Army';
 
 /** Adds a tag to <head> for as long as the page that asked for it is showing, so the next route never inherits it. */
 function useHeadTag(tag: 'meta' | 'link', attrs: Record<string, string> | null) {
@@ -26,8 +25,9 @@ function useHeadTag(tag: 'meta' | 'link', attrs: Record<string, string> | null) 
 }
 
 /**
- * The build prerenders the blog (src/blog/prerender.tsx), and every tag it adds to <head> carries data-pre="<its path>". They describe the page the visitor
- * landed on, so they stay while that page shows and go as soon as another page's Seo runs. The canonical and robots tags always go: Seo writes its own.
+ * The build prerenders every public page (src/site/prerender.tsx, src/blog/prerender.tsx), and every tag it adds to <head> carries data-pre="<its path>".
+ * They describe the page the visitor landed on, so they stay while that page shows and go as soon as another page's Seo runs. The canonical and robots
+ * tags always go: Seo writes its own, the same.
  */
 function dropPrerenderedHead() {
   for (const el of document.head.querySelectorAll('[data-pre]')) {
@@ -36,17 +36,28 @@ function dropPrerenderedHead() {
 }
 
 /**
- * Sets the page's title and description. `noindex` keeps a page out of search (the 404, which the Worker serves with a 200), and `canonical` names the one
- * address a page with an alias should be indexed under. `fullTitle` is used as the whole <title>, with nothing appended (a blog post's metaTitle).
+ * What the build's prerender reads after rendering a page in Node (src/site/prerender.tsx): every Seo rendered without a window, in order, with the
+ * canonical already made absolute. Each page stays the one source of its own title and description. Never written in a browser.
  */
-export function Seo({ title, fullTitle, description, noindex, canonical }: { title?: string; fullTitle?: string; description: string; noindex?: boolean; canonical?: string }) {
+export const SSR_HEAD: SeoHead[] = [];
+
+/**
+ * Sets the page's title, description and canonical. Every indexable page gets a canonical: `canonical` names the one address a page with an alias should
+ * be indexed under, and without it the page's own address counts (lower case, no query, no trailing slash, on SITE_ORIGIN), so www, ?package= and
+ * ?utm_ variants all point at one URL. `noindex` keeps a page out of search (the 404, the admin) and gives it no canonical. `fullTitle` is used as the
+ * whole <title>, with nothing appended (a blog post's metaTitle).
+ */
+export function Seo({ title, fullTitle, description, noindex, canonical }: SeoHead) {
+  const { pathname } = useLocation();
+  const href = noindex ? null : canonicalUrl(canonical, pathname);
+  if (typeof window === 'undefined') SSR_HEAD.push({ title, fullTitle, description, noindex, canonical: href ?? undefined });
   useEffect(() => {
     dropPrerenderedHead();
-    document.title = fullTitle ?? (title ? `${title} | ${SITE_TITLE}` : 'Vox Pop Street Interviews for D2C Brands | Kreators.Army');
+    document.title = titleOf({ title, fullTitle });
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, fullTitle, description]);
   useHeadTag('meta', noindex ? { name: 'robots', content: 'noindex,nofollow' } : null);
-  useHeadTag('link', canonical ? { rel: 'canonical', href: new URL(canonical, window.location.origin).href } : null);
+  useHeadTag('link', href ? { rel: 'canonical', href } : null);
   return null;
 }
 

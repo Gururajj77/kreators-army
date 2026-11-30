@@ -26,7 +26,7 @@ export function Interaction({ videos, onOpen }: { videos: Video[] | undefined; o
           className="ix-head"
           center={false}
           eyebrow="The interaction"
-          title="We engineer the interaction, not the outcome"
+          title="Every video starts with a question"
           lead="A question that looks good on paper doesn't make a good video by itself. The setup, the person, the follow-up and the edit all count."
         />
         <InteractionChain ref={chain} mode={thread ? 'controlled' : 'auto'} className="ix-chain" label="The interaction, in order" />

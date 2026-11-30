@@ -1,12 +1,14 @@
 import { averagePerVideo, formatInr, quoteFee, type Quote } from '@kreators/shared';
-import { Minus, Plus } from 'lucide-react';
+import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { useId, useState, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { AddOnRow, BatchStrip, PackageCards, PackageIncludes, PricingRules } from '../../components/Packages';
 import { ChipRail } from '../../components/tabs';
 import { PageHero, PrimaryCta, Reveal, RollNumber, SectionHead, Seo } from '../../components/ui';
 import { ADD_ON, LATE_PAYMENT, PACKAGES, PAYMENT_STEPS, PRICING_FAQ_SLUGS, faqBySlug, quote } from '../../lib/content';
 
-// content §3.4 and §4; layout visual §2.4. Calm: no characters, no bubbles, no street (a price needs credibility, not company). The calculator follows
+// content §3.4 and §4; layout visual §2.4. (KA-32) The three packages come first; the calculator follows them, for any other number.
+// Calm: no characters, no bubbles, no street (a price needs credibility, not company). The calculator follows
 // content §4's rule exactly through shared quoteBatch: a price only for 5, 10 or 20 videos or 20 plus whole blocks of 5; every other number is quoted in
 // writing, never estimated. Rupees in Indian digit grouping (formatInr). The result card's result is the page's only live region.
 
@@ -17,6 +19,9 @@ const FIELD_MAX = 1000;
 const BRANDS_MAX = 10;
 const PICKS = ['5', '10', '20', '25', '30'] as const;
 const FIRST = PACKAGES[0];
+/** (KA-31) The cost guide, linked under the pricing questions. Its title as blog/posts/vox-pop-video-cost-india.meta.ts has it (the metas stay out of
+ *  this chunk). */
+const COST_GUIDE = { slug: 'vox-pop-video-cost-india', title: 'How much does a vox pop video cost in India?' };
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
@@ -293,7 +298,7 @@ export default function Pricing() {
   return (
     <div className="pr">
       <Seo
-        title="Pricing"
+        title="Vox pop video pricing: packages from ₹50,000"
         description="Vox pop video packages from Kreators.Army: 5 videos for ₹50,000, 10 for ₹85,000, 20 for ₹1,50,000. One brand per package, fully prepaid, GST extra."
       />
       <PageHero
@@ -306,15 +311,6 @@ export default function Pricing() {
         lead="Choose 5, 10 or 20 videos for one brand. The bigger the batch, the lower the rate per video. The trial comes first, so you see the format on your brand before you commit."
       />
 
-      <section className="section band-alt pr-calc">
-        <div className="wrap">
-          <SectionHead title="Work out a batch" />
-          <Reveal className="pr-calc-in">
-            <Calculator />
-          </Reveal>
-        </div>
-      </section>
-
       <section className="section pr-packages">
         <div className="wrap">
           <SectionHead title="Three packages" />
@@ -322,6 +318,22 @@ export default function Pricing() {
             <PackageCards />
             <AddOnRow />
             <p className="pr-fine">All amounts are in Indian rupees (INR). GST is extra where it applies.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section band-alt pr-calc">
+        <div className="wrap">
+          {/* Two phrases that break between them first: on a phone "Work / out a batch" read badly. */}
+          <SectionHead
+            title={
+              <>
+                <span className="inline-block">Need a different number?</span> <span className="inline-block">Work out a batch</span>
+              </>
+            }
+          />
+          <Reveal className="pr-calc-in">
+            <Calculator />
           </Reveal>
         </div>
       </section>
@@ -361,6 +373,13 @@ export default function Pricing() {
               })}
             />
           </Reveal>
+          {/* (KA-31) The long answer, as a guide. */}
+          <p className="tr-links pr-guide">
+            <Link to={`/blog/${COST_GUIDE.slug}`} className="tr-link">
+              Guide: {COST_GUIDE.title}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </p>
         </div>
       </section>
     </div>

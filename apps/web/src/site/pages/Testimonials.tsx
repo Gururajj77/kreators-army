@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { DeckCard } from '../../components/frames';
-import { HeroCopy, Reveal, ResultsNote, Seo, Tile, TileBody, type TileTone } from '../../components/ui';
+import { HeroCopy, PrimaryCta, Reveal, ResultsNote, Seo, Tile, TileBody, type TileTone } from '../../components/ui';
 import { FOUNDER_QUOTE, TESTIMONIALS } from '../../lib/content';
 import { useVideos } from '../../lib/queries';
 import { randomPool, shuffleForLoad } from '../../lib/videoFind';
@@ -35,7 +35,7 @@ export default function Testimonials() {
   }, [data]);
   return (
     <>
-      <Seo title="Testimonials" description="What founders and marketing teams say about working with Kreators.Army on vox pop street interviews: the format, the shoot and the videos, in their own words." />
+      <Seo title="Testimonials" description="Founders and marketing teams on making vox pop videos with Kreators.Army." />
       <section className="tm-page">
         <div className="ground" aria-hidden />
         <div className="wrap tm-wall">
@@ -45,10 +45,10 @@ export default function Testimonials() {
               titleClass="display-md"
               title={
                 <>
-                  Feedback from <span className="g-word">happy</span> clients
+                  What <span className="g-word">clients</span> told us
                 </>
               }
-              lead="What founders and marketing teams said once their vox pop videos went live."
+              lead="From founders and marketing teams, after their vox pop videos went live."
             />
           </div>
 
@@ -90,6 +90,10 @@ export default function Testimonials() {
         </div>
         <div className="wrap">
           <ResultsNote className="tm-note" />
+          {/* (KA-34) The page's own ask, after the wall: the footer's is a long scroll away. */}
+          <div className="mt-10 flex">
+            <PrimaryCta size="lg" />
+          </div>
         </div>
       </section>
     </>

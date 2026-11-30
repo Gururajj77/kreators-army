@@ -1,5 +1,7 @@
 import type { Video } from '@kreators/shared';
+import { ArrowRight } from 'lucide-react';
 import { useRef } from 'react';
+import { Link } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble } from '../../components/chat';
 import { HeroCopy, Reveal, Seo } from '../../components/ui';
@@ -9,6 +11,14 @@ import { FormatActions, FormatIdeas, FormatTitle, Reel, useFormat, useLineOnView
 // A real shelf: three bays, with reels of different heights standing on one plank, and a label hanging off the edge of each bay.
 
 const content = FORMATS.retail;
+
+/** (KA-31) Where to go from here: the price, the trial, and the playbooks guide. The guide's title is shortened from its meta's ("Street interview
+ *  marketing: 10 playbooks for D2C brands", which stays out of this chunk), so the link keeps to one line on a phone. */
+const NEXT = [
+  { to: '/pricing', label: 'See packages and pricing' },
+  { to: '/trial', label: 'How the trial works' },
+  { to: '/blog/street-interview-marketing-playbooks', label: 'Guide: 10 street interview playbooks' },
+];
 
 /** Which videos stand in which bay. Whatever is not live is filled from the rest of the format's list, so a bay is never bare. */
 const BAYS = [['seed-circlestore-3'], ['seed-circlestore-1', 'seed-circlestore-2'], ['seed-waxys']];
@@ -91,6 +101,14 @@ export default function Retail() {
           </Reveal>
           <Reveal>
             <p className="lead">{content.whyBody}</p>
+            <p className="tr-links fmt-next">
+              {NEXT.map((l) => (
+                <Link key={l.to} to={l.to} className="tr-link">
+                  {l.label}
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              ))}
+            </p>
           </Reveal>
         </div>
       </section>

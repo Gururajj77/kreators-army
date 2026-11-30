@@ -11,7 +11,8 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'head' 'form' 'next';
+    /* (KA-14) One column: the direct contacts follow the form, so a phone's first screen reaches the first field. */
+    grid-template-areas: 'head' 'form' 'reach' 'next';
     gap: 40px;
   }
 
@@ -27,6 +28,11 @@
     min-width: 0;
   }
 
+  .contact-reach {
+    grid-area: reach;
+    min-width: 0;
+  }
+
   .contact-next {
     grid-area: next;
     display: flex;
@@ -37,15 +43,21 @@
   @media (min-width: 1069px) {
     .contact-in {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      grid-template-areas: 'head form' 'next form';
-      grid-template-rows: auto 1fr;
+      grid-template-areas: 'head form' 'reach form' 'next form';
+      grid-template-rows: auto auto 1fr;
       column-gap: 72px;
       row-gap: 44px;
     }
 
     .contact-head,
+    .contact-reach,
     .contact-next {
       max-width: 460px;
+    }
+
+    /* The contacts sit 28px under the lead, as they did inside the head (the row gap is 44px). */
+    .contact-reach {
+      margin-top: -16px;
     }
   }
 
@@ -57,8 +69,14 @@
     }
 
     .contact-head,
+    .contact-reach,
     .contact-next {
       max-width: 640px;
+    }
+
+    /* (KA-14) The contacts and what happens next read as one block under the form: 48px apart, not the 88px the bubble needs above the form. */
+    .contact-next {
+      margin-top: -40px;
     }
   }
 
@@ -1119,6 +1137,19 @@
       flex-basis: 100%;
       order: -1;
     }
+
+    /* (KA-29) Steps 1 to 5 the same way: Back, Skip and Next need more than a phone's row, so Next takes its own full-width row first instead of
+       wrapping alone under the other two. The DOM and focus order are unchanged. */
+    .bf-nav:not(.bf-nav-send) .bf-next {
+      order: -1;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+
+    /* (KA-65, A11Y-01) The trial / question switch: 44px options on phones (the platter grows to 52px). */
+    .cf-mode .segment-opt {
+      min-height: 44px;
+    }
   }
 
   :root[data-still] :is(.bf-dot, .bf-badge, .bf-card, .bf-check-box, .bf-check-box > svg, .bf-add, .bf-edit) {
@@ -1430,6 +1461,11 @@
 
   .qa-plate .faqi {
     scroll-margin-top: calc(var(--nav-offset) + 72px);
+  }
+
+  /* (KA-30) Under each group's plate: where the group leads on, lined up with the questions' text. */
+  .qa-group-link {
+    margin: 8px 0 0 26px;
   }
 
   .faq-foot {
@@ -1761,6 +1797,67 @@
 
   .read-onward {
     margin: 1.6em 0 0;
+  }
+
+  /* (KA-30) An answer's onward links: the page that covers its group, and one guide. */
+  .faq-onward {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .faq-onward .read-onward-link {
+    padding-block: 6px;
+  }
+
+  /* (KA-15) A post's closing ask (blog.css .post-end-ask, the near-black plate): the starting price under the line, then "See pricing" and "How
+     the trial works" beside the primary action. Light ink on the dark plate in both themes (its --ink), never the red. */
+  .post-end-ask > .post-end-price {
+    margin-top: -6px;
+    color: var(--ink);
+    font-weight: var(--w-semibold);
+  }
+
+  /* The two links share a row where they fit and stack tight where they don't (the narrow plate beside the library tile). */
+  .post-end-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+  }
+
+  .post-end-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: var(--w-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-hover) ease;
+  }
+
+  .post-end-link > svg {
+    flex: none;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .post-end-link:hover {
+      text-decoration-color: currentColor;
+    }
+
+    :root:not([data-still]) .post-end-link:hover > svg {
+      transform: translateX(3px);
+    }
   }
 
   .read-prose-post {

@@ -1,9 +1,11 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { Link } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { Street } from '../../components/street';
 import { Cta, HeroCopy, PrimaryCta, Reveal, SectionHead, Seo, whenSeen } from '../../components/ui';
-import { FEATURES, FOUNDER_QUOTE, STILLS, type Still } from '../../lib/content';
+import { TextArrow } from '../../components/TextArrow';
+import { FOUNDER_QUOTE, STILLS, type Still } from '../../lib/content';
 import { PlatformStrip } from '../home/Platforms';
 
 // Editorial: left-aligned, photo-led (V2-SPEC 5.8, visual §2.8). The hero's right side is the street in a 28-radius plate with Bolu holding the mic out.
@@ -13,9 +15,31 @@ import { PlatformStrip } from '../home/Platforms';
 // the title's last line) keeps that title above the band at every width (pages-a.css).
 const OPENING: Still[] = [STILLS.streetTrio, STILLS.streetCorner, STILLS.hostGroup];
 
-// Frames that are in neither the band above nor the spread below, so no photo shows twice within a screen or two. BrandingBum is the one repeat, placed
-// where it sits over the spread's words (desktop) or a row away from its photo (phone). Each tile carries its own label.
-const STRIP: Still[] = [STILLS.fyndflow, STILLS.eightClub, STILLS.anshMehra, STILLS.giftBox, STILLS.rode, STILLS.waxys];
+/**
+ * (KA-37) Why it works, in three explained reasons instead of six bare labels, each with the guide that goes deeper. Every sentence is one the site
+ * already states (content.ts: FAQS what-is-voxpop-content and are-the-answers-scripted, WE_CANNOT, POSTS what-is-vox-pop-content, PACKAGE_INCLUDES).
+ * The photos are frames in neither the band above nor the spread below, so no photo shows twice within a screen or two.
+ */
+const REASONS: { still: Still; title: string; body: string; guide: { label: string; to: string } }[] = [
+  {
+    still: STILLS.fyndflow,
+    title: 'Real answers hold attention',
+    body: "Nobody knows what a stranger will say next. That's what makes the format work.",
+    guide: { label: 'Why vox pops work', to: '/blog/psychology-of-vox-pop' },
+  },
+  {
+    still: STILLS.eightClub,
+    title: 'Made for the feed',
+    body: "Real people talking, cut vertical for Reels and Shorts. It looks like something from a friend's feed, not like an ad.",
+    guide: { label: 'Where to post vox pop videos', to: '/blog/where-to-post-vox-pop-videos' },
+  },
+  {
+    still: STILLS.anshMehra,
+    title: 'Planned, never scripted',
+    body: "We plan the objective, the questions, the setup and who we approach. We don't script what people say.",
+    guide: { label: 'What is vox pop content?', to: '/blog/what-is-vox-pop-content' },
+  },
+];
 
 /** Bolu on the street, mic out, says the band's line once the plate is in view. */
 function StreetPlate() {
@@ -115,19 +139,30 @@ export default function WhyVoxpop() {
         </div>
       </section>
 
-      <section className="vp-strip" aria-label="What real people bring">
-        <ul className="vp-strip-list">
-          {FEATURES.map((f, i) => {
-            const p = STRIP[i % STRIP.length] ?? STILLS.fyndflow;
-            return (
-              <Reveal as="li" key={f} i={i} className="vp-strip-item">
-                <img src={p.src} alt="" loading="lazy" style={{ objectPosition: p.position }} />
-                <span className="scrim" aria-hidden />
-                <p className="h4 vp-strip-line">{f}</p>
+      <section className="section vp-reasons-section" aria-label="Why it works">
+        <div className="wrap">
+          <ul className="vp-reasons">
+            {REASONS.map((r, i) => (
+              <Reveal as="li" key={r.title} i={i} className="vp-reason">
+                <span className="vp-reason-photo">
+                  <img src={r.still.src} alt="" loading="lazy" style={{ objectPosition: r.still.position }} />
+                </span>
+                <h3 className="h4">{r.title}</h3>
+                <p className="vp-reason-body">{r.body}</p>
+                <Link to={r.guide.to} className="vp-reason-link">
+                  {r.guide.label}
+                  <TextArrow />
+                </Link>
               </Reveal>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+          <p className="vp-reasons-foot">
+            <Link to="/blog/vox-pop-vs-ugc" className="vp-reason-link">
+              Vox pop vs UGC vs testimonials: which should you use?
+              <TextArrow />
+            </Link>
+          </p>
+        </div>
       </section>
 
       <section className="band-dark vp-spread">

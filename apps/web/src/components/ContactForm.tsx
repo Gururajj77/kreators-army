@@ -6,7 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ChangeE
 import { Link, useSearchParams } from 'react-router';
 import { Character, cascade, castLookAt, type CastId, type CharacterHandle, type Expression } from '../cast';
 import { ApiError, api } from '../lib/api';
-import { CAST_LINES, PRIMARY_ACTION, SITE, callPhone, type CastLineKey } from '../lib/content';
+import { CAST_LINES, PRIMARY_ACTION, SITE, callPhone, whatsappHref, whatsappPhone, type CastLineKey } from '../lib/content';
 import { motionOk, useMotionOk } from '../lib/motionOk';
 import { spring } from '../lib/spring';
 import { ChoiceCards, Field, FieldError, GuideDisclosure, Label, OtherField, StepDots, type Control } from './brief/fields';
@@ -638,6 +638,8 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
   const limited = send.error instanceof ApiError && send.error.status === 429;
   const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(trial ? 'Trial video request' : 'Question for Kreators.Army')}&body=${encodeURIComponent(summary(mode, draft, intent))}`;
   const call = callPhone();
+  const wa = whatsappHref();
+  const waPhone = whatsappPhone();
 
   // ---------- Pieces ----------
 
@@ -1011,11 +1013,13 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
 
           <div className="bf-panels">{panel}</div>
 
-          {/* The honeypot. Off-screen, never display:none, and nothing listens to it. */}
+          {/* The honeypot. Off-screen, never display:none, and nothing listens to it. (KA-17) Its name and label give browser autofill nothing to
+              match (a "company" field could be filled from a real visitor's saved address, and their brief silently dropped); the API still
+              reads it from the JSON key `company`. */}
           <div className="sr-trap" aria-hidden>
             <label>
-              Company
-              <input ref={trapRef} id="cf-hp" name="company" tabIndex={-1} autoComplete="off" defaultValue="" />
+              Leave this empty
+              <input ref={trapRef} id="cf-hp" name="kx_hp" tabIndex={-1} autoComplete="off" defaultValue="" />
             </label>
           </div>
 
@@ -1110,10 +1114,24 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
                 <a href={`mailto:${SITE.email}`} className="cf-link">
                   {SITE.email}
                 </a>
-                {call ? (
+                {/* (KA-40) WhatsApp as its own link, as on /faq: the number alone only opens a call. */}
+                {wa && waPhone ? (
                   <>
                     {' '}
-                    or {call.whatsapp ? 'WhatsApp / call' : 'call'}{' '}
+                    or{' '}
+                    <a href={wa} target="_blank" rel="noreferrer" className="cf-link">
+                      WhatsApp
+                    </a>{' '}
+                    / call{' '}
+                    <a href={`tel:${waPhone.tel}`} className="cf-link">
+                      {waPhone.display}
+                    </a>
+                    .
+                  </>
+                ) : call ? (
+                  <>
+                    {' '}
+                    or call{' '}
                     <a href={`tel:${call.tel}`} className="cf-link">
                       {call.display}
                     </a>

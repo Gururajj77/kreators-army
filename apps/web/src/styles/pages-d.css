@@ -198,6 +198,17 @@
     line-height: var(--t-subhead-lh);
   }
 
+  /* (KA-31) A chapter's guide, at its foot: closer to the block above than the chapter's own gap (40 px; 32 on phones). */
+  .tr-links.hww-guide {
+    margin: -16px 0 0;
+  }
+
+  @media (max-width: 734px) {
+    .tr-links.hww-guide {
+      margin-top: -12px;
+    }
+  }
+
   /* Chapter 1: the chain on its plate, Tiko on the plate's top edge, and the four example cards with their demos. */
   .hww-chain {
     position: relative;
@@ -1422,6 +1433,60 @@
     color: var(--ink);
     white-space: normal;
     text-align: left;
+  }
+
+  /* (KA-31) Under the pricing questions: the cost guide, centred like the chips above it. */
+  .tr-links.pr-guide {
+    justify-content: center;
+  }
+
+  /* (KA-32) Under the package cards, on Home and /pricing (components/Packages.tsx): why every package's button asks for a trial. It lives here,
+     not in components.css (another package's file), and its link mirrors the text actions of buttons.css: the orange label, an underline that
+     grows from the left on hover, and a 44 px target that leaves the sentence's line box alone. On /pricing the column's gap spaces it. */
+  .pkgs-trial {
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .pr-packages-in .pkgs-trial {
+    margin-top: 0;
+  }
+
+  .pkgs-trial-link {
+    position: relative;
+    color: var(--act-ink);
+    font-weight: var(--w-semibold);
+    white-space: nowrap;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    transition:
+      color var(--dur-hover) ease,
+      background-size 320ms var(--ease-out);
+  }
+
+  .pkgs-trial-link::before {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pkgs-trial-link:hover {
+      color: var(--act-ink-hover);
+      background-size: 100% 1.5px;
+    }
+  }
+
+  :root[data-still] .pkgs-trial-link {
+    transition: none;
   }
 
   /* ---------- The calculator: inputs left, the result and the batch strip right ---------- */

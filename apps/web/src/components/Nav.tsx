@@ -413,9 +413,9 @@ export function Nav() {
 
 /** From this width the side margin (the content column is min(87.5%, 1260px), centred) holds the button clear of the content: 64px at 1024. */
 const ROOMY = '(min-width: 1024px)';
-/** The button's corner: 16px in from the right and the bottom (plus the safe area, components.css .to-top), 40px across. */
+/** The button's corner: 16px in from the right and the bottom (plus the safe area, components.css .to-top), 44px across (KA-65, A11Y-04). */
 const EDGE = 16;
-const SIZE = 40;
+const SIZE = 44;
 /** Narrow screens: how long the page stands still before the button steps aside. */
 const IDLE_MS = 2500;
 /** Wide screens: how often it looks again under itself while the page stands still (the footer ring turns its cards under it). */
@@ -600,9 +600,9 @@ function BackToTop({ menuOpen }: { menuOpen: boolean }) {
       onMouseDown={visible ? undefined : (e) => e.preventDefault()}
       onClick={visible ? toTop : undefined}
     >
-      <svg className="to-top-ring" viewBox="0 0 40 40" aria-hidden focusable="false">
-        <circle className="to-top-track" cx="20" cy="20" r="19.25" pathLength={1} />
-        <circle ref={arc} className="to-top-arc" cx="20" cy="20" r="19.25" pathLength={1} />
+      <svg className="to-top-ring" viewBox="0 0 44 44" aria-hidden focusable="false">
+        <circle className="to-top-track" cx="22" cy="22" r="21.25" pathLength={1} />
+        <circle ref={arc} className="to-top-arc" cx="22" cy="22" r="21.25" pathLength={1} />
       </svg>
       <ArrowUp className="to-top-arrow" size={16} strokeWidth={2.25} aria-hidden />
     </button>

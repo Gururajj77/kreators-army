@@ -1,5 +1,5 @@
-import type { Video } from '@kreators/shared';
-import { Check, ChevronsLeftRight, X } from 'lucide-react';
+import { formatInr, type Video } from '@kreators/shared';
+import { BadgeCheck, CalendarClock, Check, ChevronsLeftRight, Eye, IndianRupee, Shuffle, Users, X, type LucideIcon } from 'lucide-react';
 import { useMotionValueEvent, useSpring } from 'motion/react';
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router';
@@ -9,10 +9,11 @@ import { usePreview } from '../../components/frames';
 import { PackageIncludes } from '../../components/Packages';
 import { HeroCopy, PrimaryCta, Reveal, RollNumber, SectionHead, Segment, Seo, Tile, whenSeen } from '../../components/ui';
 import { EditTimeline, type TimelineStep } from '../../components/visuals';
-import { HERO, IMPACT, JOURNEY, RESULTS_NOTE, SITE, STILLS, TEAM } from '../../lib/content';
+import { HERO, IMPACT, JOURNEY, PACKAGES, RESULTS_NOTE, SITE, STILLS, TEAM } from '../../lib/content';
 import { motionOk, useMotionOk, useRunning } from '../../lib/motionOk';
 import { useVideos } from '../../lib/queries';
 import { spring } from '../../lib/spring';
+import { heroVideo as findHeroVideo } from '../../lib/videoFind';
 import { TextArrow } from '../../components/TextArrow';
 
 // ---------- Scripted vs Vox pop: one stage, two worlds, a divider you can drag. ----------
@@ -27,7 +28,7 @@ const REACTIONS = [
   { still: STILLS.streetCorner, live: false },
 ];
 
-/** The middle photo's video: the library row HERO.firstId, as its bounded preview (V2-SPEC 3.4), one video on the page at a time. */
+/** The middle photo's video: the hero poster's own reel (heroVideo, by HERO.brand), as its bounded preview (V2-SPEC 3.4), one video on the page at a time. */
 function LivePhoto({ video, playing, position, src }: { video: Video | undefined; playing: boolean; position?: string; src: string }) {
   const box = useRef<HTMLDivElement>(null);
   const pv = usePreview(video, { mode: 'active', active: playing, root: box });
@@ -51,7 +52,12 @@ function subscribePhone(onChange: () => void) {
   return () => mq.removeEventListener('change', onChange);
 }
 
-const useIsPhone = () => useSyncExternalStore(subscribePhone, () => matchMedia(PHONE_QUERY).matches);
+const useIsPhone = () =>
+  useSyncExternalStore(
+    subscribePhone,
+    () => matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
 
 /** How far from the stage's edge the divider stops, so the handle is always there to grab and a sliver of the other side stays in view. */
 const edgeOf = (width: number) => (width < 735 ? 24 : 40) / width;
@@ -86,10 +92,10 @@ function Compare() {
   const running = useRunning(stageRef);
   const cast = useCastLine();
   const { data: library } = useVideos();
-  const heroVideo = library?.find((v) => v.id === HERO.firstId);
+  const heroVideo = findHeroVideo(library, HERO.brand);
 
   // On a phone the two worlds cannot sit side by side, so it opens on Scripted and wipes across once: the argument, made by moving. Still, it opens on the answer.
-  const [start] = useState(() => (matchMedia(PHONE_QUERY).matches ? (motionOk() ? 0.08 : 0.92) : 0.5));
+  const [start] = useState(() => (typeof matchMedia === 'function' && matchMedia(PHONE_QUERY).matches ? (motionOk() ? 0.08 : 0.92) : 0.5));
   const pos = useSpring(start, spring.smooth);
   const [segment, setSegment] = useState<Stop>(start > 0.75 ? 'voxpop' : start < 0.25 ? 'scripted' : 'both');
   // The reel only plays once someone has asked to see this side. It is a real download, so nothing fetches it on arrival.
@@ -355,6 +361,60 @@ function StepCast() {
   );
 }
 
+// ---------- Why brands pick Kreators.Army: six reasons, each a fact the site states elsewhere (content.ts), never a new claim. ----------
+
+/** "5 videos for ₹50,000, 10 for ₹85,000 or 20 for ₹1,50,000", from PACKAGES, so a price change follows. */
+const PRICE_PARTS = PACKAGES.map((p, i) => `${i === 0 ? `${p.videos} videos` : p.videos} for ${formatInr(p.fee)}`);
+const PRICE_LINE = `${PRICE_PARTS.slice(0, -1).join(', ')} or ${PRICE_PARTS[PRICE_PARTS.length - 1]}`;
+
+const REASONS: { Glyph: LucideIcon; title: string; body: string; link?: { label: string; to: string } }[] = [
+  { Glyph: IndianRupee, title: 'Prices on the website', body: `${PRICE_LINE}. GST extra.`, link: { label: 'See pricing', to: '/pricing' } },
+  { Glyph: Eye, title: 'See it on your brand first', body: 'A short trial on your own brand, usually in 7 to 14 days, before you buy a package.', link: { label: 'How the trial works', to: '/trial' } },
+  { Glyph: Users, title: 'One team does it all', body: 'We plan the questions, pick and approach the people, run the interviews, film with pro framing and sound, and edit for the feed.' },
+  { Glyph: CalendarClock, title: 'One planned batch', body: 'We make your videos in one planned cycle, usually 14 to 21 days, with check-ins where useful.' },
+  { Glyph: Shuffle, title: 'Variety by design', body: 'Eleven ways to set up a moment, and we take care not to repeat a question in a batch.', link: { label: 'How we work', to: '/how-we-work' } },
+  { Glyph: BadgeCheck, title: 'Yours to post', body: 'Usage rights pass to you on full payment. Use the videos on your own brand channels, including ads, on the terms of your pilot agreement.' },
+];
+
+function Reasons() {
+  return (
+    <section className="section wk-why" aria-labelledby="wk-why-h">
+      <div className="wrap">
+        <Reveal variant="rise" className="wk-why-head">
+          <h2 id="wk-why-h" className="h2">
+            Why brands pick {SITE.name}
+          </h2>
+          <p className="lead">Prices on the website, a trial on your brand first, and one team from the question to the final cut.</p>
+        </Reveal>
+        <ol className="wk-why-grid">
+          {REASONS.map(({ Glyph, title, body, link }, i) => (
+            <Reveal key={title} as="li" className="plate wk-why-tile" i={i % 3}>
+              <span className="wk-why-glyph" aria-hidden>
+                <Glyph className="size-6" strokeWidth={1.6} />
+              </span>
+              <h3 className="h4">{title}</h3>
+              <p className="wk-why-body">{body}</p>
+              {link && (
+                <Link to={link.to} className="wk-why-link">
+                  {link.label}
+                  <TextArrow />
+                </Link>
+              )}
+            </Reveal>
+          ))}
+        </ol>
+        {/* (KA-31) The long comparison, for buyers weighing formats. Its own title as the link. */}
+        <p className="wk-why-foot">
+          <Link to="/blog/vox-pop-vs-ugc" className="wk-why-link">
+            Vox pop vs UGC vs testimonials: which should you use?
+            <TextArrow />
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 // ---------- The page ----------
 
 export default function WhyKreators() {
@@ -378,6 +438,8 @@ export default function WhyKreators() {
           <Compare />
         </div>
       </section>
+
+      <Reasons />
 
       <section className="section wk-case">
         <div className="wrap wk-case-in">

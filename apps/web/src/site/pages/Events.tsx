@@ -1,5 +1,7 @@
+import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble } from '../../components/chat';
 import { HeroCopy, SectionHead, Seo, Tile, TileBody } from '../../components/ui';
@@ -10,6 +12,14 @@ import { FormatActions, FormatIdeas, FormatTitle, VideoDeck, useFormat, useLineO
 // video is a deck of posters (M8); Tiko hosts with the tally light on.
 
 const content = FORMATS.events;
+
+/** (KA-31) Where to go from here: the price, the trial, and the guide for brands that sell to businesses. The guide's title is shortened from its
+ *  meta's ("Vox pop for B2B and SaaS: street interviews that fit"), which stays out of this chunk. */
+const NEXT = [
+  { to: '/pricing', label: 'See packages and pricing' },
+  { to: '/trial', label: 'How the trial works' },
+  { to: '/blog/vox-pop-for-b2b-brands', label: 'Guide: Vox pop for B2B and SaaS' },
+];
 
 const CUES = [
   { id: 'before-the-doors', name: 'Before the doors', job: 'Plan the questions' },
@@ -101,7 +111,7 @@ export default function Events() {
             <Beat
               id="on-the-floor"
               name="On the floor"
-              lead="We interview people on the floor."
+              lead="We talk to people where they already are: at the stall, in the queue, after the talk."
               notes={
                 <>
                   <p className="eyebrow ev-notes-title">{content.cardsTitle}</p>
@@ -122,6 +132,14 @@ export default function Events() {
               <VideoDeck video={rode} others={picks} pending={pending} onOpen={player.open} />
             </Beat>
           </ol>
+          <p className="tr-links fmt-next ev-next">
+            {NEXT.map((l) => (
+              <Link key={l.to} to={l.to} className="tr-link">
+                {l.label}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            ))}
+          </p>
         </div>
       </section>
 

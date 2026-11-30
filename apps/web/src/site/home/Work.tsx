@@ -19,11 +19,14 @@ import { motionOk } from '../../lib/motionOk';
 function LeadReel({ video, onOpen }: { video: Video; onOpen: (v: Video) => void }) {
   const { wanted, label, toggle } = usePlayback();
   const [allowed, setAllowed] = useState(false);
+  // (KA-16) On a phone the bento starts well below the first screen, so its poster waits for the browser's lazy loading instead of competing
+  // with the hero's; on a wide screen it stays eager.
+  const phone = usePhone();
   // Read after mount: the device's pointer and Save-Data are the browser's, not the first render's.
   useEffect(() => setAllowed(previewAllowed(video)), [video]);
   return (
     <div className="work-reel work-reel-lead">
-      <VideoTile video={video} onOpen={onOpen} eager variant="bento" sticker preview="active" active={wanted} />
+      <VideoTile video={video} onOpen={onOpen} eager={!phone} variant="bento" sticker preview="active" active={wanted} />
       {allowed && <ReelPause wanted={wanted} label={label} onToggle={toggle} className="work-pause" />}
     </div>
   );

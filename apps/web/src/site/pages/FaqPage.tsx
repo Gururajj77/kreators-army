@@ -1,8 +1,9 @@
+import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
-import { FaqItem } from '../../components/FaqItem';
+import { FAQ_GROUP_LINK, FaqItem } from '../../components/FaqItem';
 import { useSectionAt } from '../../components/brief/onView';
 import { ChipRail, IndexRail } from '../../components/tabs';
 import { Cta, HeroCopy, Reveal, Seo } from '../../components/ui';
@@ -55,7 +56,7 @@ export default function FaqPage() {
 
   return (
     <div className="faq">
-      <Seo title="FAQ" description="Straight answers about vox pop with Kreators.Army: the format, the trial, packages and pricing, production, usage rights and what we can promise." />
+      <Seo title="Vox pop FAQ: trial, pricing, rights" description="Straight answers about vox pop with Kreators.Army: the format, the trial, packages and pricing, production, usage rights and what we can promise." />
       <div className="ground" aria-hidden />
       <div className="wrap faq-in">
         <div className="faqp-side">
@@ -117,6 +118,11 @@ export default function FaqPage() {
                   <FaqItem key={f.slug} id={f.slug} faq={f} name="faq" open={!deepLinked && groupIndex === 0 && i === 0} onOpen={onOpen} />
                 ))}
               </div>
+              {/* (KA-30) Where the group leads on. */}
+              <Link to={FAQ_GROUP_LINK[g.label].to} className="read-onward-link qa-group-link">
+                {FAQ_GROUP_LINK[g.label].label}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
             </Reveal>
           ))}
 

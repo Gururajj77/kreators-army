@@ -173,6 +173,15 @@
     font-size: var(--t-caption-size);
   }
 
+  /* (KA-09) The results note under the figures (content RESULTS_NOTE.short): quiet, but always with them. */
+  .hero-proof-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+    letter-spacing: var(--t-footnote-track);
+  }
+
   /* The stage: the right column, as tall as the hero, so its bottom is the street's bottom. Everything in it stands on a footpath edge. */
   .hero-stage {
     position: relative;
@@ -414,6 +423,10 @@
 
     .proof-rings > :nth-child(n + 5) {
       display: none;
+    }
+
+    .hero-proof-note {
+      margin-top: 8px;
     }
 
     /* (hero15) Phones: the reels centred, with the views row under them and nothing else. The cast and the views sticker (the row below already
@@ -816,8 +829,8 @@
       gap: var(--rail-gap);
     }
 
-    /* (homefix17) A phone reel is 136 to 185 px wide: the brand pill alone in the bottom row, at caption2 (11 px), and no "Also on" marks (the
-       player lists the Watch links). */
+    /* (homefix17) A phone reel is 136 to 185 px wide: the brand pill alone in the bottom row, at caption (12 px; growth KA-65 A11Y-02, was
+       caption2 11 px), and no "Also on" marks (the player lists the Watch links). */
     :is(.work-bento, .rail) .tile-brand .posted-on {
       display: none;
     }
@@ -825,9 +838,9 @@
     :is(.work-bento, .rail) .tile-brand .pill {
       gap: 4px;
       padding: 3px 8px 3px 3px;
-      font-size: var(--t-caption2-size);
-      line-height: var(--t-caption2-lh);
-      letter-spacing: var(--t-caption2-track);
+      font-size: var(--t-caption-size);
+      line-height: var(--t-caption-lh);
+      letter-spacing: var(--t-caption-track);
       font-variant-numeric: tabular-nums;
     }
 
@@ -904,6 +917,20 @@
     padding-top: 12px;
     color: var(--ink);
     font-weight: var(--w-semibold);
+  }
+
+  /* (growth review) Orange like the site's other text links, so it reads as a link on touch screens too. */
+  .why-copy-foot-link {
+    color: var(--act-ink);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .why-copy-foot-link:hover {
+      color: var(--act-ink-hover);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
   }
 
   /* The way to the real people, in the site's text-link shape (as on the FAQ): ink, an arrow, a 44 px target. */
@@ -1142,7 +1169,17 @@
   }
 
   /* ---------- Why us: the statement, the Army sentence, then the bento (v1, above). ---------- */
+  /* (KA-38) The H2 is the section's short name, set as its eyebrow; the two-tone statement under it is a paragraph, set as it always was. */
   .why-head h2 {
+    color: var(--muted);
+    font-size: var(--t-eyebrow-size);
+    font-weight: var(--t-eyebrow-weight);
+    line-height: var(--t-eyebrow-lh);
+    letter-spacing: var(--t-eyebrow-track);
+    text-transform: uppercase;
+  }
+
+  .why-head .lead {
     max-width: 1080px;
     color: var(--muted);
     font-size: var(--t-display-3-size);
@@ -1152,7 +1189,7 @@
     text-wrap: balance;
   }
 
-  .why-head h2 b {
+  .why-head .lead b {
     color: var(--ink);
     font-weight: var(--t-display-3-weight);
   }
@@ -1569,15 +1606,19 @@
         inset: -6px -18px -22px;
         z-index: -1;
         border-radius: 14px 14px 0 0;
-        background: linear-gradient(var(--lg-solid) calc(100% - 14px), transparent);
+        /* (KA-66) Opaque while stuck: --lg-solid is 97% and let the passing step text show through. Relative colour with an explicit / 1 drops the
+           alpha; every browser with scroll-state queries has it. */
+        background: linear-gradient(rgb(from var(--lg-solid) r g b / 1) calc(100% - 14px), transparent);
         opacity: 0;
         transition: opacity 180ms var(--ease-out);
         pointer-events: none;
       }
 
+      /* (KA-66) It appears at once when it sticks (the 180 ms fade-in was when text showed through it) and fades only on the way out. */
       @container scroll-state(stuck: top) {
         .how-section .etl[data-tone='plate'] .etl-mini-lane::before {
           opacity: 1;
+          transition-duration: 0s;
         }
       }
 

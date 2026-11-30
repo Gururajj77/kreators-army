@@ -5,7 +5,7 @@ import { Character, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { TileEmpty, ViewsSticker } from '../../components/frames';
 import { BrandPill, useVideoPlayer } from '../../components/video';
-import { Bento, Cta, HeroCopy, Reveal, ResultsNote, RollNumber, SectionHead, Seo, Tile, TileBody, whenSeen } from '../../components/ui';
+import { Bento, HeroCopy, PrimaryCta, Reveal, ResultsNote, RollNumber, SectionHead, Seo, Tile, TileBody, whenSeen } from '../../components/ui';
 import { IMPACT, TEAM, type Stat } from '../../lib/content';
 import { useVideos } from '../../lib/queries';
 
@@ -88,43 +88,15 @@ function Thumb({ video, i }: { video: Video; i: number }) {
   );
 }
 
-function Ranking() {
-  const { data: videos, isLoading, isError, refetch } = useVideos();
-  // A ranking by views: a video whose views are unknown (0) has no place in it.
-  const ranked = [...(videos ?? [])].filter((v) => v.views > 0).sort((a, b) => b.views - a.views);
+/** A ranking by views: a video whose views are unknown (0) has no place in it. Most first. */
+const rankByViews = (videos: Video[] | undefined) => [...(videos ?? [])].filter((v) => v.views > 0).sort((a, b) => b.views - a.views);
+
+/** (KA-11) The lead and the description mention the ranking only once it holds this many videos. */
+const RANKING_NAMED_FROM = 3;
+
+/** The ranking, once the library has answered with views. Numbers renders it only then: no empty board under the figures (KA-11). */
+function Ranking({ ranked }: { ranked: Video[] }) {
   const player = useVideoPlayer(ranked);
-
-  if (isLoading)
-    return (
-      <div className="frame nb-board" aria-busy="true">
-        <span className="sr-only">Loading videos</span>
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="skeleton nb-skeleton" />
-        ))}
-      </div>
-    );
-
-  if (isError)
-    return (
-      <div className="frame nb-board nb-state" role="status">
-        <p className="h4">The ranking did not load</p>
-        <p className="text-muted">Something went wrong on our side. The numbers above are still right.</p>
-        <Cta kind="ghost" onClick={() => void refetch()}>
-          Try again
-        </Cta>
-      </div>
-    );
-
-  if (!ranked.length)
-    return (
-      <div className="frame nb-board nb-state">
-        <p className="h4">No videos in the ranking yet</p>
-        <p className="text-muted">New street interviews appear here as soon as they go live.</p>
-        <Cta to="/video-library" kind="ghost">
-          Video library
-        </Cta>
-      </div>
-    );
 
   // View counts run from 50K to 11M. One linear scale would leave every bar but the leader as a sliver, so when the leader is an outlier the others share a scale and the leader's bar runs off it, marked as such.
   const [first, second] = ranked;
@@ -173,6 +145,11 @@ function Ranking() {
 }
 
 export default function Numbers() {
+  // (KA-11) The "Video by video" section shows only when at least one video has a view count. Until the library answers, or when it fails,
+  // the page is the figures alone: never an empty or broken board under a 100M+ claim (the founder: hide what is missing).
+  const { data: videos } = useVideos();
+  const ranked = rankByViews(videos);
+  const named = ranked.length >= RANKING_NAMED_FROM;
   const views = IMPACT[0];
   const followers = IMPACT[1];
   const engagement = IMPACT[2];
@@ -182,7 +159,10 @@ export default function Numbers() {
 
   return (
     <>
-      <Seo title="The numbers" description="The reach behind Kreators.Army vox pop street interviews: views, followers and engagement from past work, and our top videos ranked by views." />
+      <Seo
+        title="The numbers"
+        description={`The reach behind Kreators.Army vox pop street interviews: views, followers and engagement from past work${named ? ', and our top videos ranked by views' : ''}.`}
+      />
 
       <section className="nb-top">
         <div className="ground" aria-hidden />
@@ -196,7 +176,7 @@ export default function Numbers() {
               </>
             }
           />
-          <p className="lead nb-top-lead">The reach behind our past work, and a selection of videos ranked by the views each one earned.</p>
+          <p className="lead nb-top-lead">The reach behind our past work{named ? ', and our top videos, ranked by views' : ''}.</p>
         </div>
       </section>
 
@@ -251,14 +231,20 @@ export default function Numbers() {
           )}
         </Bento>
         <ResultsNote className="nb-note-results" />
-      </section>
-
-      <section className="section">
-        <div className="wrap nb-rank-in">
-          <SectionHead center={false} title="Video by video" lead={`A selection of our videos, ranked by views. A sample of the work, not the whole ${views ? `${views.end}${views.suffix}` : '100M+'}.`} />
-          <Ranking />
+        {/* (KA-34) The page's own ask, after the figures. */}
+        <div className="mt-10 flex">
+          <PrimaryCta size="lg" />
         </div>
       </section>
+
+      {ranked.length > 0 && (
+        <section className="section">
+          <div className="wrap nb-rank-in">
+            <SectionHead center={false} title="Video by video" lead={`A selection of our videos, ranked by views. A sample of the work, not the whole ${views ? `${views.end}${views.suffix}` : '100M+'}.`} />
+            <Ranking ranked={ranked} />
+          </div>
+        </section>
+      )}
     </>
   );
 }

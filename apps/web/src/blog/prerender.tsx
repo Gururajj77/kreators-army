@@ -6,17 +6,20 @@
 //   blog/rss.xml, sitemap.xml, llms.txt
 //
 // The Worker's static assets serve /blog/<slug> from blog/<slug>.html and /blog from blog.html with a 200 (html_handling "auto-trailing-slash"),
-// and /blog/ redirects to /blog. When the app's script runs, createRoot replaces #root; until the page's own chunk arrives the layout shows this same
-// markup (site/Layout.tsx), so the words never blink out.
+// and /blog/ redirects to /blog. Each page is the article inside the real Layout (backdrop, nav, footer: ../site/prerender.tsx renderInLayout), as the
+// other pages are. When the app's script runs, createRoot replaces #root; until the page's own chunk arrives the layout shows this same markup
+// (site/Layout.tsx), so the words never blink out.
 //
-// A post that would make a broken page fails the build here, with every problem listed (./check.ts).
+// A post that would make a broken page fails the build here, with every problem listed (./check.ts, and the site's page checks).
 
-import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReactElement } from 'react';
+import { BLOG_PAGE_TITLE, page, socialImage, titleOf } from '../lib/prerenderPage';
+import { checkPage, layoutRoutes, renderInLayout } from '../site/prerender';
 import { checkPost } from './check';
 import { ALL_ENTRIES, ENTRIES, LIVE_SLUGS, REGISTRY_ERRORS, REGISTRY_WARNINGS, nextEntry, relatedEntries } from './registry';
-import { BLOG_DESCRIPTION, BLOG_TITLE, IndexView, StaticTools } from './render/IndexView';
+import { BLOG_DESCRIPTION, IndexView, StaticTools } from './render/IndexView';
 import { PostView } from './render/PostView';
-import { SITE_ORIGIN, blogJsonLd, headTags, llmsTxt, postJsonLd, rssXml, sitemapXml } from './seo';
+import { blogJsonLd, headTags, llmsTxt, postJsonLd, rssXml, sitemapXml } from './seo';
 import type { Post } from './types';
 
 export interface PrerenderInput {
@@ -40,57 +43,15 @@ export interface PrerenderOutput {
   warnings: string[];
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** A function replacer throughout: page text may hold "$&" or "$1", which a string replacement would expand. */
-function replaceOnce(html: string, re: RegExp, by: (...m: string[]) => string, what: string): string {
-  if (!re.test(html)) throw new Error(`blog prerender: the built index.html has no ${what}; the template changed, so update src/blog/prerender.tsx`);
-  return html.replace(re, by);
-}
-
-/** The built index.html with this page's title, description, head tags, early fetches and article. */
-function page(
-  template: string,
-  p: {
-    path: string;
-    title: string;
-    description: string;
-    head: string;
-    css: string[];
-    preload: string[];
-    body: string;
-  },
-): string {
-  let html = template;
-  html = replaceOnce(html, /<title>[\s\S]*?<\/title>/, () => `<title>${esc(p.title)}</title>`, '<title>');
-  html = replaceOnce(
-    html,
-    /(<meta name="description" content=")[^"]*(")/,
-    (_, a = '', b = '') => `${a}${esc(p.description)}${b}`,
-    'meta description',
-  );
-  // The site-wide Open Graph tags give way to the page's own (marked data-pre, in p.head).
-  html = html.replace(/\s*<meta property="og:[^"]+" content="[^"]*"\s*\/?>/g, '');
-  const links = [
-    ...p.css.map((href) => `<link rel="stylesheet" crossorigin href="${esc(href)}">`),
-    ...p.preload.map((href) => `<link rel="modulepreload" crossorigin href="${esc(href)}">`),
-  ];
-  html = replaceOnce(html, /<\/head>/, () => `  ${[p.head, ...links].join('\n    ')}\n  </head>`, '</head>');
-  html = replaceOnce(
-    html,
-    /<div id="root"><\/div>/,
-    () => `<div id="root"><main id="main" tabindex="-1" data-prerendered="${esc(p.path)}"><div>${p.body}</div></main></div>`,
-    '<div id="root"></div>',
-  );
-  return html;
-}
-
 const uniq = (list: string[]) => [...new Set(list)];
 
+/** The page's article inside the Layout, as #root's markup. */
+async function inLayout(path: string, element: ReactElement): Promise<string> {
+  return (await renderInLayout(path, layoutRoutes(path, element))).root;
+}
+
 export async function prerenderBlog(input: PrerenderInput): Promise<PrerenderOutput> {
-  const ogImage = /<meta property="og:image" content="([^"]+)"/.exec(input.template)?.[1];
-  if (!ogImage) throw new Error('blog prerender: the built index.html has no og:image to use as the social image');
-  const image = /^https?:/.test(ogImage) ? ogImage : `${SITE_ORIGIN}${ogImage}`;
+  const image = socialImage(input.template);
 
   // Every post loads and passes the build's check, or nothing is written.
   const errors = [...REGISTRY_ERRORS];
@@ -115,7 +76,8 @@ export async function prerenderBlog(input: PrerenderInput): Promise<PrerenderOut
     const { meta } = post;
     const path = `/blog/${e.slug}`;
     const next = nextEntry(e.slug);
-    const body = renderToStaticMarkup(
+    const root = await inLayout(
+      path,
       <PostView
         post={post}
         mode="static"
@@ -131,7 +93,7 @@ export async function prerenderBlog(input: PrerenderInput): Promise<PrerenderOut
       description: meta.description,
       type: 'article',
       image,
-      jsonLd: postJsonLd(post, image),
+      jsonLd: postJsonLd(post, image.url),
       noindex: Boolean(meta.draft),
       article: {
         published: meta.datePublished || undefined,
@@ -140,40 +102,41 @@ export async function prerenderBlog(input: PrerenderInput): Promise<PrerenderOut
         tags: meta.tags,
       },
     });
-    files.push({
-      path: `blog/${e.slug}.html`,
-      content: page(input.template, {
-        path,
-        title: meta.metaTitle,
-        description: meta.description,
-        head,
-        css: input.css.post,
-        preload: uniq([...input.preload.post, ...(input.preload.bodies[e.slug] ?? [])]),
-        body,
-      }),
+    const html = page(input.template, {
+      path,
+      title: meta.metaTitle,
+      description: meta.description,
+      head,
+      css: input.css.post,
+      preload: uniq([...input.preload.post, ...(input.preload.bodies[e.slug] ?? [])]),
+      root,
+      htmlAttrs: { 'data-field': '' },
     });
+    errors.push(...checkPage(path, html, { minWords: 40 }));
+    files.push({ path: `blog/${e.slug}.html`, content: html });
   }
 
-  const indexBody = renderToStaticMarkup(<IndexView metas={metas} summaries={summaries} tools={<StaticTools metas={metas} />} results={null} />);
-  files.push({
-    path: 'blog.html',
-    content: page(input.template, {
+  const indexTitle = titleOf({ title: BLOG_PAGE_TITLE });
+  const indexHtml = page(input.template, {
+    path: '/blog',
+    title: indexTitle,
+    description: BLOG_DESCRIPTION,
+    head: headTags({
       path: '/blog',
-      title: `${BLOG_TITLE} | Kreators.Army`,
+      title: indexTitle,
       description: BLOG_DESCRIPTION,
-      head: headTags({
-        path: '/blog',
-        title: `${BLOG_TITLE} | Kreators.Army`,
-        description: BLOG_DESCRIPTION,
-        type: 'website',
-        image,
-        jsonLd: blogJsonLd(metas),
-      }),
-      css: input.css.index,
-      preload: input.preload.index,
-      body: indexBody,
+      type: 'website',
+      image,
+      jsonLd: blogJsonLd(metas),
     }),
+    css: input.css.index,
+    preload: input.preload.index,
+    root: await inLayout('/blog', <IndexView metas={metas} summaries={summaries} tools={<StaticTools metas={metas} />} results={null} />),
+    htmlAttrs: { 'data-field': '' },
   });
+  errors.push(...checkPage('/blog', indexHtml, { minWords: 40 }));
+  files.push({ path: 'blog.html', content: indexHtml });
+  if (errors.length) throw new Error(`blog prerender: ${errors.length} problem(s) would ship a broken page:\n  - ${errors.join('\n  - ')}`);
 
   files.push({ path: 'blog/rss.xml', content: rssXml(metas) });
   files.push({ path: 'sitemap.xml', content: sitemapXml(metas) });

@@ -3,6 +3,7 @@
 // ARMY_SENTENCE, STREET_SCENE, SITE.phones, SITE.email, BRANDS, BRAND_GUIDE_UPLOAD. Changing one of those is a one-line edit.
 
 import { quoteBatch } from '@kreators/shared';
+import { matchVideos, type VideoMatch } from './videoFind';
 
 // ---------- The site, its people and how to reach them ----------
 
@@ -89,7 +90,7 @@ export const OWN_ACTION_ROUTES: readonly string[] = ['/contact', '/contact-us', 
 /** The footer ask (content §1.3). Hidden on OWN_ACTION_ROUTES, legal pages and the 404; the secondary is hidden on /video-library. */
 export const CLOSING = {
   eyebrow: 'Get started',
-  title: 'Start your vox pop journey',
+  title: 'Start with a trial on your own brand',
   body: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.',
   secondary: 'Browse video library',
 };
@@ -149,8 +150,6 @@ export const RESULTS_NOTE = {
   long: 'These are past results from our work. How a video does also depends on the platform, the audience, your account history, ad spend, the offer and how it gets shared. So we never promise views.',
   short: 'Past results, not a promise.',
 };
-
-export const FEATURES = ['Authentic reactions', 'Native feed content', 'Natural conversations', 'Built for attention', 'Content people trust', 'Short-form ready'];
 
 /** The platform strip (content §2.7). */
 export const PLATFORMS = [
@@ -398,7 +397,7 @@ export const FAQS: Faq[] = [
     slug: 'how-does-the-trial-work',
     group: 'The trial',
     q: 'How does the trial work?',
-    a: 'You complete a short brief, we make the trial on your brand, usually in 7 to 14 days, and you review it. Nothing in the trial commits either of us to a paid pilot.',
+    a: 'You complete a short brief, we make the trial on your brand, usually in 7 to 14 days, and you review it. Nothing in the trial commits you, or us, to a package.',
   },
   {
     slug: 'what-do-you-need-for-the-trial',
@@ -531,8 +530,11 @@ export interface FormatPageContent {
   cardsTitle: string;
   cards: { name: string; body: string }[];
   metaDescription: string;
-  /** Videos that belong to this format, in order. Empty, or ids that are not live, falls back to the top four. */
-  videoIds: string[];
+  /**
+   * Videos that belong to this format, found by brand and title phrase (lib/videoFind matchVideos), never by id: ids change when the library is
+   * re-imported. Nothing live matches: the page draws four at random (FormatPage useFormat).
+   */
+  videoMatch: VideoMatch[];
   /** "Ideas that suit this format": four mechanisms (content §3.11). */
   ideas: Mechanism[];
   /** Founders only: the line under "Founder with the mic" ([8.8]). */
@@ -557,7 +559,8 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
       { name: 'Question of the week', body: 'One sharp question from your category, asked again and again, built into a repeatable series.' },
     ],
     metaDescription: 'Founder-led vox pop from Kreators.Army. Your founder takes the mic, asks real people about the problem you solve, and we cut it for Reels and Shorts.',
-    videoIds: ['seed-fyndflow', 'seed-brandingbum'],
+    // The founder has not yet named the videos that feature founders (open question): nothing listed, so the page draws at random.
+    videoMatch: [],
     ideas: ['Personal experiences', 'Product reactions', 'Debates and opposing opinions', 'Unexpected questions'],
     introLine: "We agree the introduction before the shoot, so people know who's asking.",
   },
@@ -575,7 +578,12 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
       { name: 'Shows and tours', body: 'Short recaps that bring people who missed it into the room, like our work with Rode.' },
     ],
     metaDescription: 'Vox pop at launches, pop-ups, meetups and shows. Kreators.Army brings the mic, talks to the crowd and turns the best reactions into short-form video.',
-    videoIds: ['seed-ansh-mehra', 'seed-rode'],
+    videoMatch: [
+      { brand: 'Rode', titles: ['rode launch'] },
+      { brand: 'Ansh Mehra', titles: ['ansh design'] },
+      { brand: '8Club', titles: ['8club event'] },
+      { brand: 'Offlyn', titles: ['kreator events'] },
+    ],
     ideas: ['Audience participation', 'Challenges', 'Rankings', 'Humour and playful interactions'],
   },
   retail: {
@@ -592,15 +600,19 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
       { name: 'Where to find it', body: 'Each edit can close on where your product is sold, in store or online.' },
     ],
     metaDescription: 'Street interviews for physical products. Real people try yours on camera, and each video can close on where to buy it. Vox pop by Kreators.Army.',
-    videoIds: ['seed-circlestore-1', 'seed-circlestore-2', 'seed-circlestore-3', 'seed-waxys'],
+    videoMatch: [
+      { brand: 'Waxys', titles: ['smell it'] },
+      { brand: 'BreadBerry', titles: ['blindfold bun'] },
+      { brand: 'Orgaheal', titles: ['plant vs whey'] },
+      { brand: 'Clotrio' },
+    ],
     ideas: ['Product reactions', 'A/B comparisons', 'Guessing and reveals', 'Rankings'],
   },
 };
 
-/** The videos for a format page: its own, in the order listed, or the top four when none of them are live. */
-export function formatVideos<V extends { id: string }>(content: FormatPageContent, videos: V[]): V[] {
-  const own = content.videoIds.flatMap((id) => videos.find((v) => v.id === id) ?? []);
-  return own.length > 0 ? own : videos.slice(0, 4);
+/** The format's own videos, in the order listed; empty when none of them is live (the page then draws at random). */
+export function formatVideos<V extends { id: string; brand: string; title: string }>(content: FormatPageContent, videos: readonly V[]): V[] {
+  return matchVideos(videos, content.videoMatch);
 }
 
 // ---------- Blog (content §3.12) ----------
@@ -789,7 +801,7 @@ export const CAST_LINES = {
   'contact.step5': { who: 'sochu', line: 'Three to five references help a lot.' },
   'contact.fiveRefs': { who: 'gola', line: "That's five. Perfect." },
   'contact.review': { who: 'bolu', line: "Looks good. Send it when you're ready." },
-  'contact.error': { who: 'tiko', line: 'Hmm, one field needs a look.' },
+  'contact.error': { who: 'tiko', line: 'Hmm, something needs a look.' },
   'contact.success': { who: 'bolu', line: "Brief received. That's my favourite kind." },
   'contact.question': { who: 'bolu', line: 'Ask away. I love a good question.' },
   'whyKreators.scripted': { who: 'tiko', line: 'Zzz. Another ad.' },
@@ -833,8 +845,12 @@ export const BRAND_GUIDE_UPLOAD = false;
 
 // ---------- Media the pages show (the only /media/ paths in src, V2-SPEC 3.5) ----------
 
-/** Home hero first paint: the front card before /api/videos answers. `poster` must equal the preload in public/theme.js (copy lint). */
-export const HERO = { firstId: 'seed-fyndflow', poster: '/media/fyndflow.jpg' } as const;
+/**
+ * Home hero first paint: the front card before /api/videos answers. `poster` must equal the preload in public/theme.js (copy lint). `brand` is the
+ * poster's own reel, found by brand and never by id (ids change on a re-import): lib/videoFind heroVideo, for the Trial phone, the Why Kreators photo
+ * and the kit's deck.
+ */
+export const HERO = { brand: 'FyndFlow', poster: '/media/fyndflow.jpg' } as const;
 
 export interface Still {
   src: string;

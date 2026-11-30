@@ -1,11 +1,68 @@
 import { useRef, type SyntheticEvent } from 'react';
-import type { Faq } from '../lib/content';
+import { Link } from 'react-router';
+import type { Faq, FaqGroup } from '../lib/content';
 import { tieLast } from '../lib/typo';
+
+/**
+ * (KA-30) Where each FAQ group leads on: the page that covers it. /faq shows one per group, and every answer page shows its group's.
+ */
+export const FAQ_GROUP_LINK: Record<FaqGroup, { to: string; label: string }> = {
+  'The format': { to: '/why-voxpop', label: 'Why vox pop' },
+  'The trial': { to: '/trial', label: 'How the trial works' },
+  'Packages and pricing': { to: '/pricing', label: 'See pricing' },
+  Production: { to: '/how-we-work', label: 'How we work' },
+  'Rights and results': { to: '/pricing', label: 'See pricing and usage rights' },
+};
+
+/** A blog guide, as its link: the slug, the post's own title (posts/<slug>.meta.ts) and, optionally, the section an answer points at. */
+interface Guide {
+  slug: string;
+  title: string;
+  hash?: string;
+}
+
+const GUIDE = {
+  whatIs: { slug: 'what-is-vox-pop-content', title: 'What is vox pop content? A guide for brands' },
+  brief: { slug: 'what-goes-in-a-vox-pop-brief', title: 'What goes in a vox pop brief, with a template' },
+  cost: { slug: 'vox-pop-video-cost-india', title: 'How much does a vox pop video cost in India?' },
+  shoot: { slug: 'how-a-vox-pop-shoot-works', title: 'How a vox pop shoot works, step by step' },
+  edit: { slug: 'how-to-edit-vox-pop-videos', title: 'How to edit a vox pop: hook, reaction, payoff' },
+  vary: { slug: 'eleven-ways-to-vary-a-vox-pop-batch', title: 'Eleven ways to vary a vox pop batch' },
+  techniques: { slug: 'street-interview-techniques', title: 'Street interview techniques: 10 frameworks with scripts' },
+  where: { slug: 'where-to-post-vox-pop-videos', title: 'Where to post vox pop videos: a platform guide' },
+} satisfies Record<string, Guide>;
+
+/** (KA-30) Each group's guide, unless the answer has a closer one below. */
+const GROUP_GUIDE: Record<FaqGroup, Guide> = {
+  'The format': GUIDE.whatIs,
+  'The trial': GUIDE.brief,
+  'Packages and pricing': GUIDE.cost,
+  Production: GUIDE.shoot,
+  'Rights and results': GUIDE.where,
+};
+
+const ANSWER_GUIDE: Record<string, Guide> = {
+  'are-the-answers-scripted': GUIDE.whatIs,
+  'who-asks-the-questions': GUIDE.techniques,
+  'is-the-trial-free': { ...GUIDE.cost, hash: 'is-the-trial-paid' },
+  'how-much-does-it-cost': GUIDE.cost,
+  'how-does-payment-work': { ...GUIDE.cost, hash: 'how-payment-works' },
+  'can-i-request-revisions': GUIDE.edit,
+  'how-long-is-each-video': GUIDE.edit,
+  'will-every-video-look-different': GUIDE.vary,
+  'where-can-i-use-the-videos': GUIDE.where,
+};
+
+/** The one blog guide an answer page links to, as its title and href. */
+export function faqGuide(faq: Faq): { title: string; to: string } {
+  const g = ANSWER_GUIDE[faq.slug] ?? GROUP_GUIDE[faq.group];
+  return { title: g.title, to: `/blog/${g.slug}${g.hash ? `#${g.hash}` : ''}` };
+}
 
 /**
  * One question and its answer (M5e): a plus that turns 45° into a cross on --spring-bouncy, the open row's tint fading in, the answer's first line
  * rising 6 px. `name` groups items so only one stays open, using the browser's own exclusive accordion. `onOpen` gets the answer element (Sochu looks at
- * it on the FAQ page). Styles: `.faqi` in components.css.
+ * it on the FAQ page). (KA-30) Each answer links its own page, /faq/<slug>. Styles: `.faqi` in components.css.
  */
 export function FaqItem({ faq, open, name, onOpen, id }: { faq: Faq; open?: boolean; name?: string; onOpen?: (answer: HTMLElement) => void; id?: string }) {
   const answer = useRef<HTMLParagraphElement>(null);
@@ -21,6 +78,9 @@ export function FaqItem({ faq, open, name, onOpen, id }: { faq: Faq; open?: bool
       <div className="faqi-a">
         <div className="faqi-a-in">
           <p ref={answer}>{tieLast(faq.a)}</p>
+          <Link to={`/faq/${faq.slug}`} className="faqi-link">
+            Link to this answer<span className="sr-only">: {faq.q}</span>
+          </Link>
         </div>
       </div>
     </details>

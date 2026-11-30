@@ -41,6 +41,16 @@ export async function evictPoster(origin: string, id: string, sha: string | null
 }
 
 const notFound = () => new Response('not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+const notModified = (etag: string, cacheControl: string) => new Response(null, { status: 304, headers: { ETag: etag, 'Cache-Control': cacheControl } });
+
+/** True when an If-None-Match header names `etag`: alone, in a list, in its weak form, or as `*`. */
+export function etagMatches(header: string | null, etag: string): boolean {
+  if (!header) return false;
+  return header.split(',').some((tag) => {
+    const t = tag.trim();
+    return t === '*' || t === etag || t === `W/${etag}`;
+  });
+}
 
 interface PosterRow {
   sha: string;
@@ -56,7 +66,12 @@ export async function servePoster(req: Request, env: Env, ctx: { waitUntil(p: Pr
   const url = new URL(req.url);
   const key = `${url.origin}${url.pathname}`;
   const edge = await caches.default.match(new Request(key)).catch(() => undefined);
-  if (edge) return edge;
+  if (edge) {
+    // (KA-63) A browser that already holds this poster is told so from the edge copy too, instead of being sent the whole image again.
+    const etag = edge.headers.get('ETag');
+    if (etag && etagMatches(req.headers.get('If-None-Match'), etag)) return notModified(etag, 'public, max-age=31536000, immutable');
+    return edge;
+  }
 
   const row = await env.DB.prepare('SELECT p.sha, p.mime, p.bytes, v.published, v.deleted_at FROM posters p JOIN videos v ON v.id = p.video_id WHERE p.video_id = ?').bind(id).first<PosterRow>();
   if (!row) return notFound();
@@ -76,7 +91,7 @@ export async function servePoster(req: Request, env: Env, ctx: { waitUntil(p: Pr
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': isPublic ? 'public, max-age=31536000, immutable' : 'private, no-store',
   };
-  if (req.headers.get('If-None-Match') === `"${row.sha}"`) return new Response(null, { status: 304, headers: { ETag: headers.ETag, 'Cache-Control': headers['Cache-Control'] } });
+  if (etagMatches(req.headers.get('If-None-Match'), headers.ETag)) return notModified(headers.ETag, headers['Cache-Control']);
   if (isPublic) {
     // The edge copy lives a day at most, so a deleted poster cannot outlive its row by more than that anywhere.
     const copy = new Response(bytes, { headers: { ...headers, 'Cache-Control': 'public, s-maxage=86400, max-age=31536000, immutable' } });

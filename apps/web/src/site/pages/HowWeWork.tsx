@@ -1,5 +1,6 @@
-import { Compass, Lightbulb, Package, ThumbsUp, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Compass, Lightbulb, Package, ThumbsUp, Users, Wrench, type LucideIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { Character, type CastId, type CharacterHandle } from '../../cast';
 import { onView, sayPatiently, useOnView, useSectionAt } from '../../components/brief/onView';
 import { CastBubble, useCastLine } from '../../components/chat';
@@ -25,6 +26,24 @@ const CHAPTERS = [
   { id: 'results', name: 'Results' },
 ] as const;
 const IDS = CHAPTERS.map((c) => c.id);
+
+/** (KA-31) The guide that goes deeper on a chapter, linked at its foot. Titles as the posts' metas have them (the metas stay out of this chunk). */
+const GUIDES = {
+  variety: { slug: 'eleven-ways-to-vary-a-vox-pop-batch', title: 'Eleven ways to vary a vox pop batch' },
+  street: { slug: 'how-a-vox-pop-shoot-works', title: 'How a vox pop shoot works, step by step' },
+  edit: { slug: 'how-to-edit-vox-pop-videos', title: 'How to edit a vox pop: hook, reaction, payoff' },
+} as const;
+
+function GuideLink({ guide }: { guide: (typeof GUIDES)[keyof typeof GUIDES] }) {
+  return (
+    <p className="tr-links hww-guide">
+      <Link to={`/blog/${guide.slug}`} className="tr-link">
+        Guide: {guide.title}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    </p>
+  );
+}
 
 function Chapter({ n, band, title, children }: { n: number; band?: 'alt' | 'dark'; title: ReactNode; children: ReactNode }) {
   const c = CHAPTERS[n - 1]!;
@@ -157,6 +176,7 @@ function Variety() {
         </ul>
         <p className="hww-line">Each video gets a clear purpose, and the batch still covers the wider range.</p>
       </div>
+      <GuideLink guide={GUIDES.variety} />
     </Chapter>
   );
 }
@@ -273,6 +293,7 @@ function OnTheStreet() {
           <StreetTileView key={t.vignette} tile={t} i={i} />
         ))}
       </ul>
+      <GuideLink guide={GUIDES.street} />
     </Chapter>
   );
 }
@@ -325,6 +346,7 @@ function InTheEdit() {
           early on, while the batch keeps to its plan. Working this way is how we keep our prices where they are.
         </p>
       </div>
+      <GuideLink guide={GUIDES.edit} />
     </Chapter>
   );
 }
@@ -410,7 +432,7 @@ function Results() {
       </div>
       <div className="hww-sub">
         <h3 className="h3">What we do control: the creative system</h3>
-        <CreativeLoop className="hww-loop" caption="Every batch shows us what works, so the next one is stronger." />
+        <CreativeLoop className="hww-loop" caption="Every batch shows us what works, and we bring it to the next one." />
       </div>
       <div className="hww-sub">
         <h3 className="h3">What we've learned</h3>
@@ -448,7 +470,7 @@ export default function HowWeWork() {
   return (
     <div className="hww">
       <Seo
-        title="How we work"
+        title="How we plan, shoot and edit vox pop videos"
         description="How Kreators.Army plans, shoots and edits vox pop street interviews: the setup, the variety, the planning, revisions, and what we can and can't promise."
       />
       <section className="page-hero hww-hero" data-align="center">

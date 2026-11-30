@@ -29,4 +29,16 @@
     poster.setAttribute('fetchpriority', 'high');
     document.head.appendChild(poster);
   }
+
+  // (KA-41) The pages that ask for the library as soon as they start ask now, while the bundle is still on its way. It must match the app's
+  // fetch('/api/videos') exactly (same address, cors mode, same-origin credentials) for the browser to hand this answer over: one request.
+  var path = location.pathname;
+  if (path === '/' || path === '/video-library' || path === '/blog' || path.indexOf('/blog/') === 0) {
+    var list = document.createElement('link');
+    list.rel = 'preload';
+    list.as = 'fetch';
+    list.href = '/api/videos';
+    list.crossOrigin = 'anonymous';
+    document.head.appendChild(list);
+  }
 })();

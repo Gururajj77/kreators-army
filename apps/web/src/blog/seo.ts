@@ -1,20 +1,30 @@
-// What search engines and answer engines read from the blog without running JavaScript: each page's <head> (title, description, canonical, Open
-// Graph, Twitter, article dates), its JSON-LD data blocks (BlogPosting, BreadcrumbList, FAQPage, HowTo, DefinedTermSet; Blog on the index), and the
-// site-wide sitemap.xml, /blog/rss.xml and /llms.txt. Pure functions: the build's prerender (./prerender.tsx) calls them in Node.
+// What search engines and answer engines read without running JavaScript: each page's <head> (title, description, canonical, Open Graph, Twitter,
+// article dates), its JSON-LD data blocks (on every page: Organization, WebSite, the page and its BreadcrumbList; BlogPosting, FAQPage, HowTo and
+// DefinedTermSet on posts; Blog on the index; Service with the packages' Offers on / and /pricing; FAQPage on /faq; a Question on each /faq/<slug>),
+// and the site-wide sitemap.xml, /blog/rss.xml and /llms.txt. Pure functions: the build's prerenders (./prerender.tsx, ../site/prerender.tsx) call
+// them in Node.
 //
 // JSON-LD goes in <script type="application/ld+json"> data blocks, which the CSP does not treat as script. Every tag the prerender adds to <head>
 // carries data-pre="<path>", so the live app's Seo (components/ui.tsx) can tell them apart and drop them when the visitor moves to another page.
+//
+// Never in this markup (growth backlog KA-05): AggregateRating, Review, JobPosting, a VideoObject carrying a MEGA address, or an Offer for the trial
+// (a price of 0 would read as "free"). The unverified rating and the metric testimonials stay out of llms.txt too (KA-10).
 
-import { ADD_ON, CLOSING, FAQS, PACKAGES, PRIMARY_ACTION, RESULTS_NOTE, SITE, SOCIALS } from '../lib/content';
+import { ADD_ON, CLOSING, FAQS, FORMATS, PACKAGE_INCLUDES, PACKAGES, PRIMARY_ACTION, RESULTS_NOTE, SITE, SOCIALS, callPhone, whatsappPhone } from '../lib/content';
+import { SITE_ORIGIN, type OgImage } from '../lib/prerenderPage';
 import { plainInline } from './inline';
 import { postWords } from './measure';
+import { ENTRIES } from './registry';
 import { STATIC_ROUTES } from './routes';
 import type { Post, PostMeta, StepsBlock } from './types';
 import { BLOG_DESCRIPTION } from './render/IndexView';
 import { ENTITY_LINE, minutesOf } from './render/PostView';
 
-export const SITE_ORIGIN = 'https://kreators.army';
+export { SITE_ORIGIN };
 const ORG_ID = `${SITE_ORIGIN}/#organization`;
+const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+const FOUNDER_ID = `${SITE_ORIGIN}/#founder`;
+const SERVICE_ID = `${SITE_ORIGIN}/#service`;
 const BLOG_ID = `${SITE_ORIGIN}/blog#blog`;
 export const BLOG_NAME = 'Kreators.Army blog';
 
@@ -24,9 +34,23 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** JSON for a <script> data block: "<" escaped, so no string can close the element. */
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 
-/** The publisher, as every page names it. */
+/** '+91 90191 71505' → '+91-90191-71505'. */
+const schemaPhone = (display: string) => display.trim().replace(/\s+/g, '-');
+
+/** The founder as the published posts credit him (a person author whose role names him founder), or null while no post does. */
+export function founder(): { name: string; role: string } | null {
+  for (const e of ENTRIES) {
+    const a = e.meta.author;
+    if (a.kind === 'person' && /^founder\b/i.test(a.role)) return { name: a.name, role: a.role };
+  }
+  return null;
+}
+
+/** The publisher, as every page names it: the same node (by @id) on every page, so the graphs join. sameAs stays Instagram only (KA-25). */
 export function organization() {
   const instagram = SOCIALS.find((s) => s.label === 'Instagram')?.url;
+  const phone = callPhone();
+  const lead = founder();
   return {
     '@type': 'Organization',
     '@id': ORG_ID,
@@ -35,23 +59,40 @@ export function organization() {
     logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/icon-512.png`, width: 512, height: 512 },
     description: ENTITY_LINE,
     email: SITE.email,
+    ...(phone ? { telephone: schemaPhone(phone.display) } : {}),
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, ...(phone ? { telephone: schemaPhone(phone.display) } : {}) },
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+    ...(lead ? { founder: { '@type': 'Person', '@id': FOUNDER_ID, name: lead.name, jobTitle: lead.role } } : {}),
     parentOrganization: { '@type': 'Organization', name: SITE.owner.name, url: SITE.owner.url },
     ...(instagram ? { sameAs: [instagram] } : {}),
   };
 }
 
+/** The site itself. */
+export function website() {
+  return { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE_ORIGIN}/`, name: SITE.name, inLanguage: 'en-IN', publisher: { '@id': ORG_ID } };
+}
+
 function author(meta: PostMeta) {
   if (meta.author.kind === 'person')
-    return { '@type': 'Person', name: meta.author.name, jobTitle: meta.author.role, description: meta.author.bio, ...(meta.author.url ? { url: meta.author.url } : {}), worksFor: { '@id': ORG_ID } };
+    return {
+      '@type': 'Person',
+      ...(meta.author.name === founder()?.name ? { '@id': FOUNDER_ID } : {}),
+      name: meta.author.name,
+      jobTitle: meta.author.role,
+      description: meta.author.bio,
+      ...(meta.author.url ? { url: meta.author.url } : {}),
+      worksFor: { '@id': ORG_ID },
+    };
   return { '@type': 'Organization', '@id': ORG_ID, name: SITE.name, url: `${SITE_ORIGIN}/` };
 }
 
 const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : `${SITE_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`);
 
-function breadcrumbs(items: { name: string; url: string }[]) {
+function breadcrumbs(items: { name: string; url: string }[], id?: string) {
   return {
     '@type': 'BreadcrumbList',
+    ...(id ? { '@id': id } : {}),
     itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
   };
 }
@@ -171,43 +212,146 @@ export function blogJsonLd(metas: readonly PostMeta[]): object {
   };
 }
 
+// ---------- The other pages' graph ----------
+
+/** What a page is, for its JSON-LD: the schema.org page type and anything extra it carries. */
+export type SitePageKind =
+  | { type: 'home' }
+  | { type: 'pricing' }
+  | { type: 'faq' }
+  | { type: 'faq-answer'; slug: string }
+  | { type: 'contact' }
+  | { type: 'collection' }
+  | { type: 'page' };
+
+export interface SitePageInput {
+  /** The canonical URL (absolute). */
+  url: string;
+  /** The whole <title>. */
+  title: string;
+  description: string;
+  kind: SitePageKind;
+  /** The trail after Home, each with its absolute URL. Empty for the home page. */
+  crumbs: { name: string; url: string }[];
+}
+
+/** The packages as a Service with one Offer each, from lib/content.ts. Prices exclude GST; no Offer for the trial (its fee is confirmed in writing). */
+export function service() {
+  const pricing = `${SITE_ORIGIN}/pricing`;
+  const tax = { valueAddedTaxIncluded: false };
+  const offer = (name: string, description: string, fee: number, videos: number) => ({
+    '@type': 'Offer',
+    name,
+    description,
+    price: fee,
+    priceCurrency: 'INR',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: fee, priceCurrency: 'INR', ...tax },
+    eligibleQuantity: { '@type': 'QuantitativeValue', value: videos, unitText: 'videos' },
+    url: pricing,
+  });
+  return {
+    '@type': 'Service',
+    '@id': SERVICE_ID,
+    name: 'Vox pop street interview videos',
+    serviceType: 'Vox pop street interview videos',
+    description: ENTITY_LINE,
+    provider: { '@id': ORG_ID },
+    audience: { '@type': 'BusinessAudience', name: 'D2C brands' },
+    url: pricing,
+    offers: [
+      ...PACKAGES.map((p) => offer(p.name, `${p.line} ${inr(p.perVideo)} a video, for one brand.`, p.fee, p.videos)),
+      offer(
+        `Add-on block of ${ADD_ON.blockOf} videos`,
+        `Beyond ${ADD_ON.after} videos: blocks of ${ADD_ON.blockOf} at ${inr(ADD_ON.fee)} a block (${inr(ADD_ON.perVideo)} a video).`,
+        ADD_ON.fee,
+        ADD_ON.blockOf,
+      ),
+    ],
+  };
+}
+
+const question = (f: (typeof FAQS)[number]) => ({
+  '@type': 'Question',
+  name: f.q,
+  url: `${SITE_ORIGIN}/faq/${f.slug}`,
+  acceptedAnswer: { '@type': 'Answer', text: f.a },
+});
+
+/** The JSON-LD graph for one non-blog page: the Organization and WebSite (as on every page), the page itself and its trail. */
+export function siteJsonLd(p: SitePageInput): object {
+  const k = p.kind;
+  const type = k.type === 'faq' ? 'FAQPage' : k.type === 'contact' ? 'ContactPage' : k.type === 'collection' ? 'CollectionPage' : 'WebPage';
+  const crumbId = `${p.url}#breadcrumb`;
+  const faq = k.type === 'faq-answer' ? FAQS.find((f) => f.slug === k.slug) : undefined;
+  if (k.type === 'faq-answer' && !faq) throw new Error(`siteJsonLd: no FAQ with slug ${k.slug}`);
+  const webPage = {
+    '@type': type,
+    '@id': `${p.url}#webpage`,
+    url: p.url,
+    name: p.title,
+    description: p.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': WEBSITE_ID },
+    ...(k.type === 'home' ? { about: { '@id': ORG_ID } } : {}),
+    ...(k.type === 'pricing' ? { mainEntity: { '@id': SERVICE_ID } } : {}),
+    ...(k.type === 'faq' ? { mainEntity: FAQS.map(question) } : {}),
+    ...(faq ? { mainEntity: question(faq) } : {}),
+    ...(p.crumbs.length ? { breadcrumb: { '@id': crumbId } } : {}),
+  };
+  const graph: object[] = [organization(), website(), webPage];
+  if (k.type === 'home' || k.type === 'pricing') graph.push(service());
+  if (p.crumbs.length) graph.push(breadcrumbs([{ name: 'Home', url: `${SITE_ORIGIN}/` }, ...p.crumbs], crumbId));
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+// ---------- <head> ----------
+
 export interface HeadInput {
-  /** The page's path, '/blog' or '/blog/<slug>'. */
+  /** The page's path, '/blog' or '/blog/<slug>' (or any prerendered page's). */
   path: string;
+  /** The absolute canonical URL, when it is not the path's own (/contact-us names /contact). */
+  canonical?: string;
   title: string;
   description: string;
   type: 'website' | 'article';
-  image: string;
-  jsonLd: object;
+  image: OgImage;
+  /** The page's graph; none for a page that is not indexed (the 404). */
+  jsonLd?: object;
   noindex?: boolean;
   article?: { published?: string; modified?: string; section: string; tags: string[] };
 }
 
-/** The tags the prerender puts in <head>, each marked data-pre="<path>". */
+/**
+ * The tags the prerender puts in <head>, each marked data-pre="<path>". twitter:card is "summary" while the one social image is a portrait poster (a
+ * large card would crop it); a 1200x630 card can switch it to summary_large_image (KA-56).
+ */
 export function headTags(h: HeadInput): string {
   const pre = `data-pre="${esc(h.path)}"`;
-  const url = `${SITE_ORIGIN}${h.path}`;
+  const url = h.canonical ?? `${SITE_ORIGIN}${h.path}`;
   const meta = (attr: 'name' | 'property', key: string, content: string) => `<meta ${attr}="${key}" content="${esc(content)}" ${pre} />`;
   const tags = [
-    `<link rel="canonical" href="${esc(url)}" ${pre} />`,
+    h.noindex ? '' : `<link rel="canonical" href="${esc(url)}" ${pre} />`,
     h.noindex ? `<meta name="robots" content="noindex,nofollow" ${pre} />` : '',
     meta('property', 'og:type', h.type),
     meta('property', 'og:site_name', SITE.name),
     meta('property', 'og:locale', 'en_IN'),
     meta('property', 'og:title', h.title),
     meta('property', 'og:description', h.description),
-    meta('property', 'og:url', url),
-    meta('property', 'og:image', h.image),
-    meta('name', 'twitter:card', 'summary_large_image'),
+    h.noindex ? '' : meta('property', 'og:url', url),
+    meta('property', 'og:image', h.image.url),
+    h.image.width ? meta('property', 'og:image:width', h.image.width) : '',
+    h.image.height ? meta('property', 'og:image:height', h.image.height) : '',
+    h.image.alt ? meta('property', 'og:image:alt', h.image.alt) : '',
+    meta('name', 'twitter:card', 'summary'),
     meta('name', 'twitter:title', h.title),
     meta('name', 'twitter:description', h.description),
-    meta('name', 'twitter:image', h.image),
+    meta('name', 'twitter:image', h.image.url),
+    h.image.alt ? meta('name', 'twitter:image:alt', h.image.alt) : '',
     h.article?.published ? meta('property', 'article:published_time', h.article.published) : '',
     h.article?.modified ? meta('property', 'article:modified_time', h.article.modified) : '',
     h.article ? meta('property', 'article:section', h.article.section) : '',
     ...(h.article?.tags ?? []).map((t) => meta('property', 'article:tag', t)),
-    `<link rel="alternate" type="application/rss+xml" title="${esc(BLOG_NAME)}" href="/blog/rss.xml" ${pre} />`,
-    `<script type="application/ld+json" ${pre}>${json(h.jsonLd)}</script>`,
+    h.jsonLd ? `<script type="application/ld+json" ${pre}>${json(h.jsonLd)}</script>` : '',
   ];
   return tags.filter(Boolean).join('\n    ');
 }
@@ -293,9 +437,20 @@ function inr(n: number): string {
   return `₹${rest},${last}`;
 }
 
-/** /llms.txt (llmstxt.org): who Kreators.Army is, the facts the site states, the main pages and every published post with its one-line summary. */
+/**
+ * /llms.txt (llmstxt.org): who Kreators.Army is, the facts the site states, the main pages, every FAQ answer and every published post with its one-line
+ * summary. Every line comes from lib/content.ts or the posts' metas. Not listed until the founder settles the unverified proof (KA-10): /testimonials,
+ * /numbers, the rating and the metric testimonials.
+ */
 export function llmsTxt(metas: readonly PostMeta[]): string {
   const page = (path: string, name: string, line: string) => `- [${name}](${SITE_ORIGIN}${path}): ${line}`;
+  const phone = callPhone();
+  const whatsapp = whatsappPhone();
+  const lead = founder();
+  const formatLine = (slug: keyof typeof FORMATS) => {
+    const d = FORMATS[slug].metaDescription;
+    return d.charAt(0).toLowerCase() + d.slice(1);
+  };
   const lines = [
     `# ${SITE.name}`,
     '',
@@ -310,8 +465,12 @@ export function llmsTxt(metas: readonly PostMeta[]): string {
     '- Fees exclude applicable taxes, including GST where applicable. Packages are fully prepaid, and usage rights for the final videos transfer on full payment.',
     `- The trial: ${CLOSING.body}`,
     '- Turnaround: a trial usually takes 7 to 14 days, and a paid batch usually takes 14 to 21 days. Exact delivery dates are confirmed in the pilot agreement.',
+    `- Every package includes: ${PACKAGE_INCLUDES.map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; ')}.`,
     `- Results: ${RESULTS_NOTE.long}`,
     `- Contact: ${SITE.email}, or "${PRIMARY_ACTION.label}" at ${SITE_ORIGIN}${PRIMARY_ACTION.to}.`,
+    ...(phone ? [`- Phone${whatsapp && whatsapp.display === phone.display ? ' and WhatsApp' : ''}: ${phone.display}.`] : []),
+    ...(whatsapp && whatsapp.display !== phone?.display ? [`- WhatsApp: ${whatsapp.display}.`] : []),
+    lead ? `- Founder: ${lead.name}.` : `- Who runs it: ${SITE.operatorLine}`,
     '',
     '## Pages',
     '',
@@ -320,8 +479,19 @@ export function llmsTxt(metas: readonly PostMeta[]): string {
     page('/trial', 'The trial', 'how the trial works and what happens after it.'),
     page('/video-library', 'Video library', 'the videos made so far.'),
     page('/why-voxpop', 'Why vox pop', 'why real reactions hold attention.'),
+    page('/why-kreators', 'Why Kreators', 'real reactions filmed on the street, instead of scripted creator content.'),
+    page('/founders', 'Vox pop for founders', formatLine('founders')),
+    page('/events', 'Vox pop at events', formatLine('events')),
+    page('/retail', 'Vox pop for retail', formatLine('retail')),
     page('/faq', 'FAQ', 'answers about price, the trial, revisions, payment and usage.'),
     page('/contact', 'Contact', 'request a trial video.'),
+    page('/careers', 'Careers', 'roles on the team and how to send us your work.'),
+    page('/legal/terms', 'Terms of Service', 'the terms for trials and packages.'),
+    page('/legal/privacy', 'Privacy Policy', 'what the site collects and why.'),
+    '',
+    '## FAQ',
+    '',
+    ...FAQS.map((f) => `- [${f.q}](${SITE_ORIGIN}/faq/${f.slug}): ${f.a}`),
     '',
     '## Blog',
     '',

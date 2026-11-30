@@ -440,6 +440,119 @@
     }
   }
 
+  /* ---------- (KA-36) Why brands pick us: six reasons, 3 x 2 plates, each a glyph, a title, one line and sometimes a link. 2 x 3 below 1069,
+     one column on a phone. ---------- */
+  .wk-why-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+  }
+
+  .wk-why-head > * {
+    margin: 0;
+  }
+
+  .wk-why-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wk-why-tile {
+    gap: 12px;
+    padding: 28px 28px 24px;
+  }
+
+  .wk-why-tile > .h4 {
+    margin: 6px 0 0;
+  }
+
+  .wk-why-glyph {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--sunken);
+    color: var(--ink);
+  }
+
+  .wk-why-body {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    letter-spacing: var(--t-body-track);
+    line-height: var(--t-body-lh);
+    text-wrap: pretty;
+  }
+
+  /* (growth review) The site's text-action shape (buttons.css "Text actions"): an orange label, a trailing arrow, an underline that grows from the left. */
+  .wk-why-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--act-ink);
+    font-weight: var(--w-semibold);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 calc(100% - 9px);
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    transition:
+      color var(--dur-hover) ease,
+      background-size 320ms var(--ease-out);
+  }
+
+  :root[data-still] .wk-why-link {
+    transition: none;
+  }
+
+  .wk-why-tile > .wk-why-link {
+    margin-top: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .wk-why-link:hover {
+      color: var(--act-ink-hover);
+      background-size: 100% 1.5px;
+    }
+  }
+
+  .wk-why-foot {
+    margin: 24px 0 0;
+  }
+
+  /* A long title as a link: inline, so on a phone the arrow follows the last word instead of standing at the far edge. The padding keeps a tall
+     target without spreading the two lines apart. */
+  .wk-why-foot > .wk-why-link,
+  .vp-reasons-foot > .vp-reason-link {
+    display: inline;
+    padding-block: 10px;
+  }
+
+  @media (max-width: 1068px) {
+    .wk-why-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 734px) {
+    .wk-why-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .wk-why-tile {
+      padding: 24px 24px 20px;
+    }
+  }
+
   /* ---------- The case ---------- */
   .wk-case-in {
     display: grid;
@@ -722,56 +835,93 @@
     font-weight: var(--w-semibold);
   }
 
-  /* Six faces, six short lines, one strip from edge to edge. */
-  .vp-strip-list {
+  /* (KA-37) Why it works: three reasons, each a frame, a title, a line or two and the guide that goes deeper. Three across; one column on a phone,
+     where the frame turns landscape so the three stay short. */
+  .vp-reasons {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 48px var(--gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .vp-strip-item {
-    position: relative;
+  .vp-reason {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vp-reason-photo {
+    display: block;
     overflow: hidden;
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 12px;
+    border-radius: var(--r-tile);
     background: var(--c-ground);
   }
 
-  .vp-strip-item > img {
+  .vp-reason-photo > img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .vp-strip-line {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
-    left: 20px;
+  .vp-reason > .h4 {
     margin: 0;
-    color: #ffffff;
   }
 
-  @media (max-width: 1068px) {
-    .vp-strip-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  .vp-reason-body {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    letter-spacing: var(--t-body-track);
+    line-height: var(--t-body-lh);
+    text-wrap: pretty;
+  }
+
+  /* (growth review) The site's text-action shape (buttons.css "Text actions"): an orange label, a trailing arrow, an underline that grows from the left. */
+  .vp-reason-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--act-ink);
+    font-weight: var(--w-semibold);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 calc(100% - 9px);
+    background-repeat: no-repeat;
+    background-size: 0% 1.5px;
+    transition:
+      color var(--dur-hover) ease,
+      background-size 320ms var(--ease-out);
+  }
+
+  :root[data-still] .vp-reason-link {
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .vp-reason-link:hover {
+      color: var(--act-ink-hover);
+      background-size: 100% 1.5px;
     }
+  }
+
+  .vp-reasons-foot {
+    margin: 32px 0 0;
   }
 
   @media (max-width: 734px) {
-    .vp-strip-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .vp-reasons {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
     }
 
-    .vp-strip-line {
-      right: 16px;
-      bottom: 16px;
-      left: 16px;
-      font-size: var(--t-body-size);
-      letter-spacing: var(--t-body-track);
-      line-height: var(--t-body-lh);
+    .vp-reason-photo {
+      aspect-ratio: 16 / 10;
     }
   }
 

@@ -1,4 +1,4 @@
-import { multiBrand, seededRandom, seededShuffle, type SeededShuffleOptions, type Video } from '@kreators/shared';
+import { brandKey, multiBrand, seededRandom, seededShuffle, type SeededShuffleOptions, type Video } from '@kreators/shared';
 
 // The video library's finding rules, kept free of React so they read (and test) on their own: the facets and their counts, the sorts, the search
 // and its suggestions, and the upload date as words. Used by site/VideoLibrary.tsx, and for the date by the tiles and the player.
@@ -439,4 +439,47 @@ export function withoutWordsOf(q: string, label: string): string {
       return t !== undefined && !textHit(t, words, compact);
     })
     .join(' ');
+}
+
+// ---------- Videos named by brand and title, never by id (ids change when the library is re-imported) ----------
+
+/** One video a page asks for: its brand (loosely: "Rode" finds "Rode Mic") and, in order, title phrases it may carry. No titles: any of the brand's. */
+export interface VideoMatch {
+  brand: string;
+  titles?: readonly string[];
+}
+
+/** Titles compare folded and without punctuation ("Smell It and Guess" holds "smell it"). */
+const titleKey = (s: string) => fold(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** One brand key starts with the other, at three characters or more so a stray initial matches nothing (as lib/thread.ts). */
+function sameBrand(a: string, b: string): boolean {
+  const x = brandKey(a);
+  const y = brandKey(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  return Math.min(x.length, y.length) >= 3 && (x.startsWith(y) || y.startsWith(x));
+}
+
+/** The live videos for `wanted`, in its order, each at most once: per entry, the first title phrase that matches (or the brand's first video). */
+export function matchVideos<V extends { id: string; brand: string; title: string }>(videos: readonly V[], wanted: readonly VideoMatch[]): V[] {
+  const used = new Set<string>();
+  const out: V[] = [];
+  for (const w of wanted) {
+    const own = videos.filter((v) => !used.has(v.id) && sameBrand(v.brand, w.brand));
+    const hit = w.titles?.length ? w.titles.map((t) => own.find((v) => titleKey(v.title).includes(titleKey(t)))).find(Boolean) : own[0];
+    if (!hit) continue;
+    used.add(hit.id);
+    out.push(hit);
+  }
+  return out;
+}
+
+/**
+ * The hero poster's own reel (content HERO.brand), for the surfaces that play it: a row of that brand with a stored preview clip first, then one that
+ * may preview its own file, then any. Undefined while the library loads or when the brand has no live video.
+ */
+export function heroVideo<V extends Pick<Video, 'brand' | 'previewUrl' | 'previewOk'>>(videos: readonly V[] | undefined, brand: string): V | undefined {
+  const own = (videos ?? []).filter((v) => sameBrand(v.brand, brand));
+  return own.find((v) => v.previewUrl) ?? own.find((v) => v.previewOk) ?? own[0];
 }

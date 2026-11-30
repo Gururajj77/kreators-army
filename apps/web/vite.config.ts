@@ -85,8 +85,9 @@ export default defineConfig({
             },
           },
         ],
-        // svg keeps the cast's plates available offline. The admin chunk is never precached.
-        globPatterns: ['**/*.{js,css,html,woff2,svg}'],
+        // svg keeps the cast's plates available offline. The admin chunk is never precached. index.html is the only page precached (the offline
+        // fallback above): every other page is prerendered HTML (scripts/blogPrerender.ts), fetched network first like any page, never installed.
+        globPatterns: ['**/*.{js,css,woff2,svg}', 'index.html'],
         // (blogcore10) The blog's prerendered pages and post bodies are fetched when read, not installed with the app: 22 posts would add about 1 MB.
         globIgnores: ['**/admin-*.js', '**/admin-*.css', 'blog.html', 'blog/**', '**/post-*.js'],
       },
@@ -105,6 +106,8 @@ export default defineConfig({
           `assets/${namedChunk(chunk.facadeModuleId) ?? (chunk.moduleIds.some((id) => id.endsWith('/src/blog/registry.ts')) ? 'blog' : '[name]')}-[hash].js`,
         assetFileNames: (asset) => {
           const name = asset.names[0] ?? '';
+          // The main sheet (app.css, linked by index.html) is app-*.css; it holds base.css's .post-toc too, so it is named before the blog test below.
+          if (name.endsWith('.css') && asset.originalFileNames.includes('index.html')) return 'assets/app-[hash][extname]';
           if (name.endsWith('.css') && typeof asset.source === 'string' && asset.source.includes('.post-toc')) return 'assets/blog-[hash][extname]';
           const named = NAMED_CSS[name.replace(/\.css$/, '')];
           return named && name.endsWith('.css') ? `assets/${named}-[hash][extname]` : 'assets/[name]-[hash][extname]';

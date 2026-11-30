@@ -2182,8 +2182,9 @@
     bottom: calc(16px + env(safe-area-inset-bottom) + var(--to-top-dock, 0px));
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    /* (KA-65, A11Y-04) 44px across, the touch-target minimum (Nav.tsx SIZE matches). */
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -2210,11 +2211,11 @@
     view-transition-name: to-top;
   }
 
-  /* A 48px target round the 40px disc. */
+  /* A 48px target round the 44px disc. */
   .to-top::before {
     content: '';
     position: absolute;
-    inset: -4px;
+    inset: -2px;
     border-radius: 50%;
   }
 
@@ -2584,6 +2585,28 @@
   .faqi-a-in > p {
     max-width: 68ch;
     margin: 0;
+  }
+
+  /* (KA-30) The answer's own page: a quiet link under it, 44px tall to tap. */
+  .faqi-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 2px 0 -10px;
+    color: var(--muted);
+    font-size: var(--t-subhead-size);
+    letter-spacing: var(--t-subhead-track);
+    line-height: var(--t-subhead-lh);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+    transition: color var(--dur-hover) ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faqi-link:hover {
+      color: var(--ink);
+    }
   }
 
   /* Answers run to ten lines on a phone, past balance's limit (tieLast keeps the last two words together either way). */

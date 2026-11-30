@@ -21,7 +21,8 @@ export function LibraryIntro() {
         <h1 className="display">
           Watch the <span className="g-word">work</span>
         </h1>
-        <p className="lead">Real street interviews for real brands. Play any video here, or open it where it was posted.</p>
+        {/* (KA-34) No "open it where it was posted" until the library's rows carry their posted links (KA-50). */}
+        <p className="lead">Real street interviews for real brands. Play any video right here.</p>
       </div>
     </div>
   );

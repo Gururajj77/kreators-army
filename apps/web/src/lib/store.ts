@@ -6,9 +6,12 @@ const THEME_KEY = 'kreators-theme';
 const STILL_KEY = 'kreators-still';
 const META_COLOR: Record<Theme, string> = { light: '#f7f5f2', dark: '#0b0b0d' };
 
-const root = document.documentElement;
+// The build's prerender (src/site/prerender.tsx) imports this in Node, where there is no document: the stores then hold the defaults and touch nothing.
+const SSR = typeof document === 'undefined';
+const root = (SSR ? { dataset: {} } : document.documentElement) as HTMLElement;
 
 function applyTheme(theme: Theme) {
+  if (SSR) return;
   root.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLOR[theme]);
 }
@@ -57,7 +60,7 @@ interface StillState {
   toggle: () => void;
 }
 
-const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedQuery = SSR ? ({ matches: false, addEventListener() {} } as unknown as MediaQueryList) : matchMedia('(prefers-reduced-motion: reduce)');
 let userStill = false;
 try {
   userStill = localStorage.getItem(STILL_KEY) === '1';

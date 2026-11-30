@@ -1,7 +1,7 @@
 import { seededShuffle, type Video } from '@kreators/shared';
 import { Check, ChevronDown, Search, Shuffle, X } from 'lucide-react';
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactElement, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { Character, type CharacterHandle } from '../cast';
 import { CastBubble, useCastLine } from '../components/chat';
@@ -20,7 +20,8 @@ import { chipLabel, facetDefs, facets as facetsOf, newShuffleSeed, passes, poste
 // The video library (V2-SPEC 5.7, content §3.6, visual §2.6). The brands are story rings (M6): a ring is a filter, set in the address, and turns grey
 // once a video of that brand has been opened. The glass bar's top row is one line: the Uploaded menu (and the count) on the left, the search (with
 // suggestions) truly centred, the sort and Shuffle on the right; on phones the search takes its own line first. Below it, the chip rails. The grid shows
-// two full rows first, then four more as the visitor nears the end (or presses "View more"). The default order is Shuffled: a fresh random order per
+// two full rows first, then four more as the visitor nears the end (or presses "View more"). (KA-33) When the library is longer than those two rows,
+// the trial card takes their last cell and stays there as more rows load; once every video shows, the end card fills the last row's gap. The default order is Shuffled: a fresh random order per
 // visit (the seed is made once per mount and kept in the history entry, so Back returns to the same order; it is not written to the address). "Our
 // picks" (featured first, then the library's order) is ?sort=featured. The finding rules (facets, sorts, search) live in lib/videoFind.ts.
 //
@@ -703,18 +704,25 @@ function LibraryEmpty({ onClear, hasFilters, fix }: { onClear: () => void; hasFi
   );
 }
 
-/** The end of the work: a deck of three posters and the one thing worth saying there. It fills the last row's gap where there is one. */
+/** The trial card's face: a deck of three posters and the one thing worth saying there. */
+function EndCard({ videos }: { videos: Video[] }) {
+  return (
+    <DeckCard videos={videos} to={contactHref()} className="lib-end-card">
+      <span className="lib-end-title">Want one for your brand?</span>
+      <PrimaryFace size="sm" className="lib-end-go" />
+      <span className="sr-only">{PRIMARY_ACTION.label}</span>
+    </DeckCard>
+  );
+}
+
+/** The end of the work: the trial card, filling the last row's gap where there is one. */
 function LibraryEnd({ fill, videos }: { fill: number[]; videos: Video[] }) {
   const [r4, r3, r2] = fill;
   // A full last row (0 left) puts the card in one cell of a new row.
   const style = { '--rest-4': Math.max(1, r4 ?? 1), '--rest-3': Math.max(1, r3 ?? 1), '--rest-2': Math.max(1, r2 ?? 1) } as CSSProperties;
   return (
     <div className="lib-end" data-r4={r4} data-r3={r3} data-r2={r2} style={style}>
-      <DeckCard videos={videos} to={contactHref()} className="lib-end-card">
-        <span className="lib-end-title">Want one for your brand?</span>
-        <PrimaryFace size="sm" className="lib-end-go" />
-        <span className="sr-only">{PRIMARY_ACTION.label}</span>
-      </DeckCard>
+      <EndCard videos={videos} />
     </div>
   );
 }
@@ -846,7 +854,8 @@ export function VideoLibrary() {
   const animate = filtered.length <= ANIMATE_MAX;
 
   const n = filtered.length;
-  const fill = [4, 3, 2].map((cols) => (cols - (n % cols)) % cols);
+  // (KA-33) At c columns the trial card also sits in the grid when the videos run past the first rows (see `inline` below), one cell more to fill.
+  const fill = [4, 3, 2].map((c) => (c - ((n + (n > FIRST_ROWS * c ? 1 : 0)) % c)) % c);
   const ready = !isPending && !isError;
 
   // ---- Two full rows, then more. The columns are the grid's own (measured, so they follow the CSS at every width and on resize). Any change of the
@@ -880,8 +889,19 @@ export function VideoLibrary() {
   });
   const current = reveal.key === viewKey;
   const rows = current ? reveal.rows : FIRST_ROWS;
-  const shown = Math.min(n, rows * cols);
+  // (KA-33) When the videos run past the first two rows, the trial card is the last cell of those rows (`slot`) and stays there as more rows load,
+  // so the ask is in view long before the last video (it was shown only once all 107 were). It takes a cell, so `r` rows hold one video fewer;
+  // the rows shown are always full. Which videos fit depends on the columns and the count only, so the card never jumps while the grid grows.
+  const inline = n > FIRST_ROWS * cols;
+  const slot = FIRST_ROWS * cols - 1;
+  const shownAt = (r: number) => Math.min(n, r * cols - (inline ? 1 : 0));
+  const shown = shownAt(rows);
   const left = n - shown;
+  // Once every video shows, the end card fills the last row's gap; with the card already in the grid and no gap, it is left out (no lone cell).
+  const restNow = (cols - ((n + (inline ? 1 : 0)) % cols)) % cols;
+  const endCard = n > 0 && left === 0 && !(inline && restNow === 0);
+  // The inline card's posters are the videos just after it, so the deck never repeats the tiles beside it.
+  const inlineVideos = inline ? [...filtered.slice(slot), ...filtered.slice(0, slot)].slice(0, 3) : [];
   const revealSaid = current ? reveal.said : '';
 
   // Kept in the history entry (the router's own replace drops it, so it is written again after each one).
@@ -903,7 +923,7 @@ export function VideoLibrary() {
     // Loading on its own while the button has the focus (a keyboard visitor tabbed to it, which scrolled it near) hands the focus on too.
     if (focus || moreRef.current?.contains(document.activeElement)) focusFrom.current = shown;
     const nextRows = rows + MORE_ROWS;
-    const nextShown = Math.min(n, nextRows * cols);
+    const nextShown = shownAt(nextRows);
     setReveal({ key: viewKey, rows: nextRows, said: `Showing ${nextShown} of ${n} ${videoWord(n)}` });
   };
   const moreLatest = useRef(more);
@@ -951,9 +971,10 @@ export function VideoLibrary() {
   // A video beyond the shown rows (a deep link, or the player's next) brings its row in, so closing the player lands on its tile.
   useEffect(() => {
     if (index < shown) return;
-    const need = Math.ceil((index + 1) / cols);
+    // One cell more than the tile itself, for the trial card among the first rows.
+    const need = Math.ceil((index + (inline ? 2 : 1)) / cols);
     setReveal((r) => ({ key: viewKey, rows: Math.max(need, r.key === viewKey ? r.rows : FIRST_ROWS), said: '' }));
-  }, [index, shown, cols, viewKey]);
+  }, [index, shown, cols, viewKey, inline]);
 
   // The count is announced once the visitor pauses, not on every key.
   const [said, setSaid] = useState<number | null>(null);
@@ -976,9 +997,17 @@ export function VideoLibrary() {
   }, [brandFacet, videos]);
   const ringCounts = useMemo(() => new Map((brandFacet?.options ?? []).map((o) => [o.value, o.count] as const)), [brandFacet]);
 
+  // The tiles with the trial card spliced in at its slot (the end of the first rows), when the videos run past them.
+  const withCard = (cells: ReactElement[], card: ReactElement): ReactElement[] => {
+    if (!inline) return cells;
+    const out = [...cells];
+    out.splice(slot, 0, card);
+    return out;
+  };
+
   return (
     <>
-      <Seo title="Video library" description="Watch Kreators.Army vox pop street interviews made for real brands. Filter by brand and reach, then play any video or open it where it was posted." />
+      <Seo title="Vox pop video examples for D2C brands" description="Watch Kreators.Army vox pop street interviews made for real brands. Filter by brand and play any video." />
 
       <header className="lib-head">
         <div className="ground" aria-hidden />
@@ -1041,20 +1070,31 @@ export function VideoLibrary() {
               <div ref={grid} className="lib-grid">
                 {animate ? (
                   <AnimatePresence initial={false} mode="popLayout" onExitComplete={exitsDone}>
-                    {filtered.slice(0, shown).map((v, i) => (
-                      <m.div key={v.id} className="lib-cell" layout="position" layoutDependency={signature} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring.snappy}>
-                        <VideoTile video={v} eager={i < 4} onOpen={(video) => show(video.id)} sticker date />
-                      </m.div>
-                    ))}
+                    {withCard(
+                      filtered.slice(0, shown).map((v, i) => (
+                        <m.div key={v.id} className="lib-cell" layout="position" layoutDependency={signature} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring.snappy}>
+                          <VideoTile video={v} eager={i < 4} onOpen={(video) => show(video.id)} sticker date />
+                        </m.div>
+                      )),
+                      // A motion cell like the tiles, so it moves and leaves with them (and takes popLayout's ref). Not a .lib-cell: tile counts skip it.
+                      <m.div key="lib-cta" className="lib-end" data-inline="" layout="position" layoutDependency={signature} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring.snappy}>
+                        <EndCard videos={inlineVideos} />
+                      </m.div>,
+                    )}
                   </AnimatePresence>
                 ) : (
-                  filtered.slice(0, shown).map((v, i) => (
-                    <div key={v.id} className="lib-cell">
-                      <VideoTile video={v} eager={i < 4} onOpen={(video) => show(video.id)} sticker date />
-                    </div>
-                  ))
+                  withCard(
+                    filtered.slice(0, shown).map((v, i) => (
+                      <div key={v.id} className="lib-cell">
+                        <VideoTile video={v} eager={i < 4} onOpen={(video) => show(video.id)} sticker date />
+                      </div>
+                    )),
+                    <div key="lib-cta" className="lib-end" data-inline="">
+                      <EndCard videos={inlineVideos} />
+                    </div>,
+                  )
                 )}
-                {n > 0 && left === 0 && <LibraryEnd fill={fill} videos={filtered.slice(0, 3)} />}
+                {endCard && <LibraryEnd fill={fill} videos={filtered.slice(0, 3)} />}
               </div>
             </LayoutGroup>
             {left > 0 && (

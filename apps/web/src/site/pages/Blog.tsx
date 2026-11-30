@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ENTRIES } from '../../blog/registry';
 import { BLOG_DESCRIPTION, IndexView, TOOLS_LINE, TOOLS_TITLE, filterPosts, isFiltering, tagList, type BlogFilter } from '../../blog/render/IndexView';
+import { BLOG_PAGE_TITLE } from '../../lib/prerenderPage';
 import { categorySlug } from '../../blog/render/PostView';
 import { BLOG_CATEGORIES } from '../../blog/types';
 import { ChipRail } from '../../components/tabs';
@@ -123,7 +124,7 @@ export default function Blog() {
 
   return (
     <div ref={box}>
-      <Seo title="Blog" description={BLOG_DESCRIPTION} canonical="/blog" />
+      <Seo title={BLOG_PAGE_TITLE} description={BLOG_DESCRIPTION} canonical="/blog" />
       <IndexView
         metas={metas}
         summaries={summaries}

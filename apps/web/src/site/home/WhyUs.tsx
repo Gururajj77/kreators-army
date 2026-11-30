@@ -1,14 +1,16 @@
 import { ArrowRight } from 'lucide-react';
-import { useRef, type CSSProperties, type FocusEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, type CSSProperties, type FocusEvent, type PointerEvent } from 'react';
 import { Link } from 'react-router';
 import { Character, type CastId, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { Reveal, RollNumber, SectionHead, Tile } from '../../components/ui';
-import { ARMY_SENTENCE, CAST, TEAM, castById, type CastLineKey } from '../../lib/content';
+import { ARMY_SENTENCE, CAST, SITE, TEAM, castById, type CastLineKey } from '../../lib/content';
+import { useVideos } from '../../lib/queries';
 import { ArmySentence } from './ArmySentence';
 
-// #about, Why us (V2-SPEC 5.2 row 3): the two-tone statement with the word scrub (M12), the Army sentence stage (M2) when ARMY_SENTENCE is set, then
-// the Meet the Army bento (id="features"): the copy tile, four army tiles that are real buttons, the team figures, and the mascots note under it.
+// #about, Why us (V2-SPEC 5.2 row 3): the section's H2 (set as the eyebrow) and the two-tone statement under it with the word scrub (M12), the Army
+// sentence stage (M2) when ARMY_SENTENCE is set, then the Meet the Army bento (id="features"): the copy tile, four army tiles (pointer toys, out of
+// the tab order: A11Y-03), the team figures, and the mascots note under it.
 
 const LEDE_INK = 'We build videos around real reactions.';
 const LEDE_REST = 'Natural chats with real people, made for the feed. Planned to grab attention and hold it, never scripted.';
@@ -35,9 +37,20 @@ function Lede() {
   );
 }
 
-/** A tile that is a real button: a tap, a hover or keyboard focus plays the signature move, and the character says its line once, in the plate tone. */
+/**
+ * A tile that plays: a tap or a hover plays the signature move, and the character says its line once, in the plate tone. (A11Y-03) Decorative, so it
+ * stays out of the tab order and the accessibility tree: four of them cost keyboard users four stops on the way to the prices, and the names are in
+ * the mascots note under the bento.
+ */
 function ArmyTile({ id, i, className }: { id: CastId; i: number; className: string }) {
   const actor = useRef<CharacterHandle>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const button = wrap.current?.querySelector('button');
+    if (!button) return;
+    button.tabIndex = -1;
+    button.setAttribute('aria-hidden', 'true');
+  }, []);
   const member = castById(id);
   const cast = useCastLine();
   const line = `home.army.${id}` as CastLineKey;
@@ -57,6 +70,7 @@ function ArmyTile({ id, i, className }: { id: CastId; i: number; className: stri
   return (
     <Reveal i={i} className={className}>
       <div
+        ref={wrap}
         className="h-full"
         onPointerEnter={onEnter}
         onFocus={onFocus}
@@ -94,11 +108,15 @@ const MASCOTS = CAST.map((c) => c.name)
   .replace(/, ([^,]*)$/, ' and $1');
 
 export function WhyUs() {
+  // (KA-38) A checkable line instead of a vague one: the live count, or no number while the library loads.
+  const { data: videos } = useVideos();
+  const count = videos?.length;
   return (
     <section id="about" className="band-alt why-section">
       <div className="section">
         <div className="wrap">
-          <SectionHead className="why-head" center={false} eyebrow="Why us" title={<Lede />} scrub />
+          {/* (KA-38) The H2 is a name, not a 22-word sentence; the statement is the paragraph under it, set as before (home.css .why-head). */}
+          <SectionHead className="why-head" center={false} title={<>Why vox pop with {SITE.name}</>} lead={<Lede />} scrub />
         </div>
 
         {ARMY_SENTENCE && <ArmySentence />}
@@ -110,9 +128,13 @@ export function WhyUs() {
               <Tile className="h-full">
                 <div className="why-copy">
                   <span className="eyebrow">Meet the Army</span>
-                  <h3 className="why-copy-title">Not another editing agency</h3>
+                  <h3 className="why-copy-title">One team, from the question to the final cut</h3>
                   <p className="why-copy-body">Most influencer and creator videos today feel scripted. So we do the opposite. We take the conversation to the street and film real reactions to what you sell.</p>
-                  <p className="why-copy-foot">Every batch carries what we've learned from campaigns across consumer brands.</p>
+                  <p className="why-copy-foot">
+                    <Link to="/video-library" className="why-copy-foot-link">
+                      {count ? `See ${count} of our videos in the library.` : 'See our videos in the library.'}
+                    </Link>
+                  </p>
                   <Link to="/careers" className="why-copy-link">
                     Who makes the videos <ArrowRight className="size-4" aria-hidden />
                   </Link>

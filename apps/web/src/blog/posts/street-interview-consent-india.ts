@@ -557,6 +557,9 @@ const post: Post = {
       },
     },
 
+    // The approved CTA line's first sentence only: the full line would push the reading time past meta.readingMinutes (30).
+    { type: 'cta', text: 'See the format on your own brand first.' },
+
     { type: 'h2', id: 'why-now', text: 'Why does consent matter more now?', toc: 'Why it matters now' },
 
     `Because people have seen what careless filming does. Strangers filmed without consent and posted online have made the news in Bengaluru, and India's data rules are tightening. A crew has to earn trust in the first ten seconds.`,

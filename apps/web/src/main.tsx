@@ -41,12 +41,21 @@ installButtonFx();
 // Numbers the glass cards so neighbours show different silhouettes (lib/silhouettes.ts).
 installSilhouettes();
 
-createRoot(document.getElementById('root') as HTMLElement).render(
-  <StrictMode>
-    <Motion>
-      <QueryClientProvider client={queryClient}>
-        <App />
-      </QueryClientProvider>
-    </Motion>
-  </StrictMode>,
-);
+const root = createRoot(document.getElementById('root') as HTMLElement);
+const start = () =>
+  root.render(
+    <StrictMode>
+      <Motion>
+        <QueryClientProvider client={queryClient}>
+          <App />
+        </QueryClientProvider>
+      </Motion>
+    </StrictMode>,
+  );
+
+// (KA-42) Every public page arrives as static HTML (src/site/prerender.tsx, src/blog/prerender.tsx), already the page. Let the browser paint it before
+// React replaces #root, so the first paint and LCP are that page and not wherever the first render has got to: requestAnimationFrame runs just before
+// the next paint, and the timeout after it once that paint is done. A hidden tab never paints, so it starts at once. No hydration: createRoot still
+// draws the same components over the same markup.
+if (document.querySelector('#root > main[data-prerendered]') && document.visibilityState === 'visible') requestAnimationFrame(() => setTimeout(start, 0));
+else start();

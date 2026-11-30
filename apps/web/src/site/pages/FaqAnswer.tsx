@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router';
+import { FAQ_GROUP_LINK, faqGuide } from '../../components/FaqItem';
 import { Seo } from '../../components/ui';
 import { FAQS } from '../../lib/content';
 import { tieLast } from '../../lib/typo';
@@ -27,6 +28,9 @@ export default function FaqAnswer() {
   if (!faq) return <NotFound />;
 
   const related = [...FAQS.filter((f) => f.group === faq.group && f.slug !== faq.slug), ...FAQS.filter((f) => f.group !== faq.group)].slice(0, 3);
+  // (KA-30) Where to go on from the answer: the page that covers its group, and the one guide that goes deeper.
+  const onward = FAQ_GROUP_LINK[faq.group];
+  const guide = faqGuide(faq);
 
   return (
     <article className="read">
@@ -38,6 +42,20 @@ export default function FaqAnswer() {
       <p className="read-eyebrow small">{faq.group}</p>
       <h1 className="h2-sm">{faq.q}</h1>
       <p className="read-answer">{tieLast(faq.a)}</p>
+      <ul className="read-onward faq-onward">
+        <li>
+          <Link to={onward.to} className="read-onward-link">
+            {onward.label}
+            <ArrowRight className="size-4 flex-none" aria-hidden />
+          </Link>
+        </li>
+        <li>
+          <Link to={guide.to} className="read-onward-link">
+            <span>Guide: {guide.title}</span>
+            <ArrowRight className="size-4 flex-none" aria-hidden />
+          </Link>
+        </li>
+      </ul>
 
       <nav className="read-related" aria-labelledby="read-related-h">
         {/* The page's one gradient word. content.md marks none on answer pages, and the question itself is never the place for one ("Is the trial free?"). */}

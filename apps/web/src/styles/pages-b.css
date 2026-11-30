@@ -1048,6 +1048,24 @@
     align-items: start;
   }
 
+  /* (KA-31) The format pages' next steps: pricing, the trial and a guide, as Trial's arrow links (.tr-links, pages-d.css). Events sets the row
+     after the run of show, level with the beats' copy column (past the spine and its gap). */
+  .tr-links.fmt-next {
+    margin-top: 24px;
+  }
+
+  .tr-links.ev-next {
+    margin-top: 72px;
+    padding-left: calc(var(--ev-col, 32px) + 40px);
+  }
+
+  @media (max-width: 734px) {
+    .tr-links.ev-next {
+      margin-top: 48px;
+      padding-left: calc(20px + 18px);
+    }
+  }
+
   @media (max-width: 1068px) {
     /* Stacked, the heading and its paragraph read as one block. */
     .rt-why {

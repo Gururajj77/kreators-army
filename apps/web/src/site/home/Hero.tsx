@@ -6,7 +6,7 @@ import { CastBubble, useCastLine } from '../../components/chat';
 import { FrameDeck, StoryRing, WALL_DEAL, deckOrder, usePhone } from '../../components/frames';
 import { Street } from '../../components/street';
 import { Cta, PrimaryCta } from '../../components/ui';
-import { BRANDS, HERO, IMPACT, SITE, type CastLineKey } from '../../lib/content';
+import { BRANDS, HERO, IMPACT, RESULTS_NOTE, SITE, type CastLineKey } from '../../lib/content';
 
 // The hero stands on the street (V2-SPEC 5.2, visual §1.3): the copy on the left, and on the right the reel deck on the footpath's back edge with the
 // four around it, Sochu and Gola further back, Bolu and Tiko in front. The deck paints HERO.poster before /api/videos answers, so the preloaded poster
@@ -158,7 +158,7 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
       <div className="wrap hero-in">
         <div className="hero-copy">
           <span className="eyebrow" style={rise(0)}>
-            Street interview videos for D2C brands
+            Vox pop street interviews for D2C brands
           </span>
           <h1 className="display-md" style={rise(1)}>
             Turning real <span className="g-word">reactions</span> into brand content
@@ -174,6 +174,8 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
           </div>
           <div className="hero-proof" style={rise(4)}>
             <Proof />
+            {/* (KA-09) Every result the site shows carries the note (content RESULTS_NOTE, CLAIMS rule 2): the hero's figures too. */}
+            <p className="hero-proof-note">{RESULTS_NOTE.short}</p>
           </div>
         </div>
 

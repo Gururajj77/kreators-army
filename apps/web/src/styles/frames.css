@@ -1344,6 +1344,25 @@
     width: 100%;
   }
 
+  /* (KA-16) The first-paint card stands over the deck from outside it (FrameDeck), in the deck's own box: the top of the wrap, centred the way the
+     deck is (an absolute child of this column flexbox takes the place of a lone centred item), the deck's width and shape. Outside the deck, the
+     hero's first-visit settle (home.css, on .vdeck) does not move or shrink the first paint. */
+  .vdeck-wrap > .vdeck-cover {
+    inset: auto;
+    top: 0;
+    width: var(--fw);
+    aspect-ratio: 280 / 580;
+    /* The browser takes a later picture as the LCP only if it is larger, and on the phone wall the front card (a 3D place, data-pos 0) measures a
+       few square pixels more than this flat card in the same box. Half a percent larger (about a pixel), this stays the LCP. */
+    scale: 1.005;
+  }
+
+  /* (KA-16) The front card under the first-paint card is transparent until the cover starts to leave (it would only peek out under it while the
+     deck settles in). Transparent, not hidden: a tap and the keyboard still reach it. */
+  .vdeck-card[data-covered] > .vframe {
+    opacity: 0;
+  }
+
   /* Phones keep the right back card only, so the street shows on the left (visual §1.2). */
   @media (max-width: 734px) {
     .vdeck-card[data-slot='1'] {

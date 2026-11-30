@@ -11,7 +11,7 @@ const post: Post = {
   meta,
 
   answer:
-    "A vox pop video's cost in India depends mostly on people and time: who plans the questions, who interviews strangers, the crew, locations, editing, revisions and usage rights. Kreators.Army packages are ₹50,000 for 5 videos, ₹85,000 for 10 and ₹1,50,000 for 20, GST extra where applicable. Doing it yourself costs less cash and more hours.",
+    "A vox pop video's cost in India depends mostly on people and time: who plans the questions, who interviews strangers, the crew, locations, editing, revisions and usage rights. [Kreators.Army packages](/pricing) are ₹50,000 for 5 videos, ₹85,000 for 10 and ₹1,50,000 for 20, GST extra where applicable. Doing it yourself costs less cash and more hours.",
 
   takeaways: [
     'A vox pop price is mostly people and time: planning the question, stopping strangers, asking the follow-up and finding the few seconds worth keeping.',
@@ -177,6 +177,8 @@ const post: Post = {
     "Two things it won't do. It won't price 7 or 15 videos, because we quote in-between numbers in writing rather than guess. And it won't split one package across two brands, even for an agency.",
 
     'A bigger batch costs less per video for a plain reason. We produce a batch in one planned cycle, not one video at a time. The brief, the planning and the shoot set-up are largely shared, so each extra video carries less of them.',
+
+    { type: 'cta', text: 'See the format on your own brand first. Scope, the number of trial videos and any fee are confirmed in writing.' },
 
     // ------------------------------------------------------------------
     { type: 'h2', id: 'what-moves-a-quote', text: 'What moves a vox pop quote up or down?', toc: 'What moves a quote' },
@@ -582,7 +584,7 @@ const post: Post = {
       type: 'list',
       items: [
         "**Trial videos are for evaluation only.** They can't be published, boosted, used in ads, repurposed or sublicensed unless a paid engagement is confirmed in writing.",
-        '**Nothing in the trial commits either of us** to a paid pilot.',
+        '**Nothing in the trial commits either of us** to a package.',
       ],
     },
 
