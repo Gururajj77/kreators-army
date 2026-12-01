@@ -812,6 +812,9 @@ export interface FrameDeckProps {
   viewsCard?: boolean;
   /** (r21slider) On phones, the 5-up slider on a curved wall instead of round 15's one flat card (the hero; deal it WALL_DEAL videos there). */
   wall?: boolean;
+  /** (hero round, 2026-12-01) One flat phone at every width (round 15's phone deck: the next reels wait unseen behind the front one), so other
+   *  things can stand right beside it. Off by default: the fan of three. */
+  flat?: boolean;
   className?: string;
 }
 
@@ -821,7 +824,7 @@ export interface FrameDeckProps {
  * views sticker on each arrival. Arrows and swipe step it by hand, still or not. (r21slider) On a phone with `wall` (the hero) the same deck is a
  * 5-up slider on a curved wall instead: the middle reel opens the player, a side reel in view comes to the middle when tapped, and every step slides.
  */
-export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = true, wall: wallOnPhones = false, className }: FrameDeckProps) {
+export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = true, wall: wallOnPhones = false, flat: flatAlways = false, className }: FrameDeckProps) {
   const box = useRef<HTMLDivElement>(null);
   const ok = useMotionOk();
   const onScreen = useRunning(box);
@@ -832,8 +835,9 @@ export function FrameDeck({ videos, poster, onOpen, paused = false, viewsCard = 
   const [arrived, setArrived] = useState(0);
   const [armed, setArmed] = useState(false);
   const [cover, setCover] = useState<'on' | 'leaving' | 'off'>('on');
-  const flat = usePhone();
-  const wall = flat && wallOnPhones;
+  const phone = usePhone();
+  const flat = phone || flatAlways;
+  const wall = phone && wallOnPhones;
   const list = videos ?? [];
   const key = list.map((v) => v.id).join('|');
 

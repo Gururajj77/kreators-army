@@ -247,6 +247,9 @@ export const BRANDS: { name: string; logo?: string }[] = ['CircleStore', 'Hackda
 
 export const brandLogo = (name: string): string | undefined => BRAND_LOGOS[name];
 
+/** The founder's own brands (follow-up, 2026-11-30): never presented as clients, so a chart of top brands leaves them out. */
+export const OWN_BRANDS = ['FyndFlow', 'BrandingBum'] as const;
+
 // ---------- Track record (live-site claims, kept with RESULTS_NOTE beside them, D6) ----------
 
 export interface Stat {
@@ -301,9 +304,72 @@ export const PLATFORMS_HEAD = { strong: 'Vox pop as a service for brands.', rest
 export const SOURCES = {
   /** N06: about 1.7 seconds with a post in a mobile feed. `figure` is the number itself, typed here once: Home's Stop card, /why-voxpop and How we
    *  work read it from here. A no-break space keeps the number and its unit on one line. */
-  attention: { label: 'Facebook IQ, 2016', url: 'https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative', figure: '1.7\u00a0seconds' },
+  attention: {
+    label: 'Facebook IQ, 2016',
+    url: 'https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative',
+    figure: '1.7\u00a0seconds',
+    /** (hero round, 2026-12-01) The same sentence, re-opened that day: "people spend, on average, 1.7 seconds with a piece of content on mobile
+     *  compared to 2.5 seconds on desktop". Home's hero columns card draws both. */
+    mobile: 1.7,
+    desktop: 2.5,
+  },
   /** N01: 88% trust recommendations from people they know above any other channel. */
-  trust: { label: 'Nielsen, Trust in Advertising, 2021', url: 'https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/' },
+  trust: {
+    label: 'Nielsen, Trust in Advertising, 2021',
+    url: 'https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/',
+    /** (hero round, 2026-12-01) Re-opened that day: "88% of global respondents trust recommendations from people they know more than any other
+     *  channel" (online survey, September 2021, more than 40,000 consumers). Home's hero ring draws it. */
+    share: 88,
+    short: 'Nielsen, 2021',
+  },
+  /** C01, (hero round, 2026-12-01) put back for Home's numbers panel on the lead's list. The Next Web, 14 May 2026, re-opened that day: "78% of
+   *  consumers say they would rather see adverts made by people, even if AI could produce better ones", from Canva's State of Marketing and AI
+   *  report (3,547 consumers across seven countries). canva.com's own report page refuses scripts, so the link is the coverage that quotes it. */
+  canva: {
+    label: "Canva's State of Marketing and AI report, 2026, via The Next Web",
+    url: 'https://thenextweb.com/news/canva-ai-marketing-consumer-trust-gap-report',
+    share: 78,
+    short: 'Canva, 2026, via The Next Web',
+  },
+} as const;
+
+/**
+ * (hero round, 2026-12-01) Home's numbers panel: the charts read live from the video library (site/home/libraryStats.ts), and one ring is outside
+ * research (SOURCES.canva). Labels come in two sets: `views` while most of the library has view counts, `videos` (shares of the library's videos,
+ * never a count of them) until then. Views are views: no word here calls them results, reach or sales.
+ */
+export const NUMBERS_PANEL = {
+  title: 'Our video library, in numbers',
+  lead: 'The charts read live from our video library. The ring is outside research.',
+  action: 'See all the numbers',
+  from: 'From our video library',
+  failed: "The library didn't load this time.",
+  listLabel: 'Charts from our video library, and one research figure',
+  ring: {
+    label: 'Ads made by people',
+    caption: "of consumers said they'd still choose ads made by humans, even if AI could do a better job.",
+  },
+  views: {
+    categories: 'Views by category',
+    brands: 'Top brands by views',
+    platform: 'Views by platform',
+    length: 'Views by video length',
+    line: 'Library views over time',
+    lineAria: 'Views of our library videos, added up by upload month',
+    unit: 'views',
+    note: "Views are the counts we've recorded for past videos. We never promise views.",
+  },
+  videos: {
+    categories: 'Videos by category',
+    brands: 'Top brands by videos',
+    platform: 'Videos by platform',
+    length: 'Videos by length',
+    line: 'Library growth',
+    lineAria: 'Share of our dated library videos uploaded by the end of each month',
+    since: 'Since',
+    unit: 'of our videos',
+    note: 'Percentages are shares of the videos in our library.',
+  },
 } as const;
 
 /**
@@ -1338,6 +1404,21 @@ export const BRAND_GUIDE_UPLOAD = false;
  * and the kit's deck.
  */
 export const HERO = { brand: 'FyndFlow', poster: '/media/fyndflow.jpg' } as const;
+
+/** (hero round, 2026-12-01) The Home hero's words. The H1 and the lead are the founder's chosen lines, verbatim; `word` is the H1's one gradient
+ *  word. The eyebrow says what we make, since the H1 no longer does. */
+export const HERO_COPY = {
+  eyebrow: 'Vox pop street interviews for D2C brands',
+  title: { before: 'Ads get skipped.', word: 'People', after: "don't." },
+  lead: 'Kreators.Army is word of mouth at scale. Real people react to your product on camera, and we turn those moments into videos made to be noticed, believed and acted on.',
+  /** The small cards around the hero's phone. Research cards cite SOURCES; the library card reads the live list. */
+  cards: {
+    trust: { label: 'Word of mouth', caption: 'trust recommendations from people they know most' },
+    attention: { label: 'Time with a post', mobile: 'Mobile', desktop: 'Desktop' },
+    proof: { label: 'Our work so far', brands: 'Trusted by' },
+    library: 'Our video library',
+  },
+} as const;
 
 export interface Still {
   src: string;

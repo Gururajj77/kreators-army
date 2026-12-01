@@ -9,14 +9,16 @@ import { Faq } from './home/Faq';
 import { Formats } from './home/Formats';
 import { Hero } from './home/Hero';
 import { Interaction } from './home/Interaction';
+import { NumbersPanel } from './home/NumbersPanel';
 import { Pricing } from './home/Pricing';
 import { Process } from './home/Process';
 import { Testimonials } from './home/Testimonials';
 import { WhyUs } from './home/WhyUs';
 import { Work } from './home/Work';
 
-// Home (V2-SPEC 5.2). Bands: page (the street), page, alt, dark, page, page, alt, page, page, alt, then the footer. (growth3 CORE-09) The order follows
-// the category's usual home: hero and proof, the work, the audience band, the process, the interaction, case studies, testimonials, formats,
+// Home (V2-SPEC 5.2). Bands: page (the street), page, page (the numbers panel), alt, dark, page, page, alt, page, page, alt, then the footer.
+// (growth3 CORE-09) The order follows the category's usual home: hero and proof, the work, the numbers, the audience band, the process, the
+// interaction, case studies, testimonials, formats,
 // pricing, the FAQ and the closing band with the trial's speed promise. One video plays at a time on the whole page:
 // the deck's front card, else Reel 1, else the newest thread reply (the video token decides; the player takes it by force).
 
@@ -48,8 +50,11 @@ export function Home() {
   return (
     <>
       <Seo description="Vox pop street interview videos for D2C brands: strangers answer your question, cut for Reels and Shorts. From ₹50,000 for 5 videos, after a free trial." />
-      <Hero videos={data} onOpen={open} paused={viewing} />
+      <Hero videos={data} failed={isError} onOpen={open} paused={viewing} />
       <Work videos={videos} loading={isPending} failed={isError} onRetry={() => void refetch()} onOpen={open} />
+      {/* (hero round, 2026-12-01) The chart cluster right after Work's stat strip, where the category puts its numbers: Work shows the videos and the
+          headline figures, and the panel breaks the same library down before the why and the how. */}
+      <NumbersPanel videos={videos} loading={isPending} failed={isError} />
       <WhyUs />
       <Process />
       <Interaction videos={isError ? [] : data} onOpen={open} />

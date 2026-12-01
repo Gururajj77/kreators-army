@@ -1,24 +1,27 @@
-import { formatInr, type Video } from '@kreators/shared';
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import type { Video } from '@kreators/shared';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { Character, castLookAt, type CastId, type CharacterHandle } from '../../cast';
+import { BarList, ChartCard, ChartSkeleton, Columns, Ring } from '../../components/charts';
 import { CastBubble, useCastLine } from '../../components/chat';
-import { FrameDeck, StoryRing, WALL_DEAL, deckOrder, usePhone } from '../../components/frames';
+import { FrameDeck, StoryRing, deckOrder } from '../../components/frames';
 import { Street } from '../../components/street';
-import { Cta, PrimaryCta } from '../../components/ui';
-import { BRANDS, CLOSING, HERO, IMPACT, OUTPUT, PACKAGES, RESULTS_NOTE, TRIAL_DAYS, type CastLineKey, type Stat } from '../../lib/content';
+import { Cta, PrimaryCta, Reveal } from '../../components/ui';
+import { BRANDS, CLOSING, HERO, HERO_COPY, IMPACT, NUMBERS_PANEL, OUTPUT, RESULTS_NOTE, SOURCES, TRIAL_DAYS, type CastLineKey, type Stat } from '../../lib/content';
+import { libraryStats } from './libraryStats';
 
-// The hero stands on the street (V2-SPEC 5.2, visual §1.3): the copy on the left, and on the right the reel deck on the footpath's back edge with the
-// four around it, Sochu and Gola further back, Bolu and Tiko in front. The deck paints HERO.poster before /api/videos answers, so the preloaded poster
-// stays the first paint; the street's art arrives after that, behind everything. Then the deck is this load's random order (deckOrder), and the
-// poster leaves the way a card leaves the deck when its picture is not the first card's (FrameDeck).
+// The hero (hero round, 2026-12-01): the founder's headline and lead centred, the two buttons and the trial's speed, then one phone playing our
+// reels on the street, with small cards on either side of it (two research figures, our own proof figures, and the library's views by category),
+// and the four standing on the footpath at its foot. Phones: the copy, the buttons, then the phone with two of the cards (the trust ring and the
+// proof). The deck paints HERO.poster before /api/videos answers, so the preloaded poster stays the first paint; the street's art arrives after
+// that, behind everything. Then the deck is this load's random order (deckOrder), and the poster leaves the way a card leaves the deck when its
+// picture is not the first card's (FrameDeck).
 
 const INTRO_KEY = 'kreators-hero-seen';
 
-/** The proof row's figures (follow-up 2, 2026-11-30): the views, then what the studio has made (content OUTPUT). The old creators count and
- *  star rating were not true and are gone. */
+/** The proof figures (follow-up 2, 2026-11-30): the views, then what the studio has made (content OUTPUT). The old creators count and star rating
+ *  were not true and are gone. */
 const FIGURES = [IMPACT[0], ...OUTPUT].filter((s): s is Stat => s !== undefined);
-/** The smallest package: the hero's price anchor. */
-const FROM = PACKAGES[0];
+const CARDS = HERO_COPY.cards;
 
 // Real logos first and letter discs after them, so the row reads as clients, not initials. Stable, so the order in content.ts holds within each group.
 const PROOF_BRANDS = [...BRANDS].sort((a, b) => Number(!a.logo) - Number(!b.logo));
@@ -31,33 +34,94 @@ function firstVisit() {
   }
 }
 
-function Proof() {
+/** A source line under a research figure: the study's short name, linked, in a new tab. */
+function Source({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <dl className="proof">
-      {FIGURES.map((f) => (
-        <div key={f.label} className="proof-item">
-          <dt>{f.label}</dt>
-          <dd className="proof-figure">
-            {f.end}
-            {f.suffix}
+    <a className="chart-source" href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  );
+}
+
+/** Our proof: the views, the videos made and the hours shot, then the brands as story rings, and the results note with them (KA-09). */
+function ProofCard() {
+  return (
+    <ChartCard label={CARDS.proof.label} foot={RESULTS_NOTE.short} className="hero-proof">
+      <dl className="proof">
+        {FIGURES.map((f) => (
+          <div key={f.label} className="proof-item">
+            <dt>{f.label}</dt>
+            <dd className="proof-figure">
+              {f.end}
+              {f.suffix}
+            </dd>
+          </div>
+        ))}
+        <div className="proof-item proof-brands">
+          <dt>
+            {CARDS.proof.brands}
+            <span className="sr-only"> brands</span>
+          </dt>
+          <dd>
+            <span className="sr-only">{BRANDS.map((b) => b.name).join(', ')}</span>
+            {/* Story rings (M6), decorative here: the brand names are the sentence above. */}
+            <span className="proof-rings" aria-hidden>
+              {PROOF_BRANDS.map((b) => (
+                <StoryRing key={b.name} brand={b.name} logo={b.logo} size={26} decorative />
+              ))}
+            </span>
           </dd>
         </div>
-      ))}
-      <div className="proof-item proof-brands">
-        <dt>
-          Trusted by<span className="proof-word"> brands</span>
-        </dt>
-        <dd>
-          <span className="sr-only">{BRANDS.map((b) => b.name).join(', ')}</span>
-          {/* Story rings (M6), decorative here: the brand names are the sentence above. */}
-          <span className="proof-rings" aria-hidden>
-            {PROOF_BRANDS.map((b) => (
-              <StoryRing key={b.name} brand={b.name} logo={b.logo} size={36} decorative />
-            ))}
-          </span>
-        </dd>
+      </dl>
+    </ChartCard>
+  );
+}
+
+/** The cards beside the phone. Two columns on wider screens; on phones the trust ring and the proof only, over the phone's two edges. */
+function HeroCards({ videos, failed }: { videos: Video[] | undefined; failed: boolean }) {
+  const stats = useMemo(() => (videos ? libraryStats(videos) : null), [videos]);
+  const labels = stats ? NUMBERS_PANEL[stats.measure] : null;
+  const rows = stats?.categories.slice(0, 4) ?? [];
+  return (
+    <div className="hero-cards">
+      <div className="hero-cards-col" data-side="start">
+        <Reveal i={2} className="hero-card hero-card-trust">
+          <ChartCard label={CARDS.trust.label}>
+            <div className="hero-ring">
+              <Ring value={SOURCES.trust.share} size={76} stroke={8} />
+              <p className="hero-ring-caption">
+                {CARDS.trust.caption}
+                <Source href={SOURCES.trust.url}>{SOURCES.trust.short}</Source>
+              </p>
+            </div>
+          </ChartCard>
+        </Reveal>
+        <Reveal i={4} className="hero-card hero-card-proof">
+          <ProofCard />
+        </Reveal>
       </div>
-    </dl>
+      <div className="hero-cards-col" data-side="end">
+        {/* Live: the same list the library and /numbers read. Grey bars until it answers; no card if it fails or has no categories. */}
+        {((!stats && !failed) || rows.length > 0) && (
+          <Reveal i={3} className="hero-card hero-card-library">
+            <ChartCard label={labels ? labels.categories : NUMBERS_PANEL.views.categories} foot={CARDS.library} busy={!stats}>
+              {stats ? <BarList rows={rows} unit={labels?.unit} stack /> : <ChartSkeleton kind="bars" rows={4} />}
+            </ChartCard>
+          </Reveal>
+        )}
+        <Reveal i={5} className="hero-card hero-card-attention">
+          <ChartCard label={CARDS.attention.label} foot={<Source href={SOURCES.attention.url}>{SOURCES.attention.label}</Source>}>
+            <Columns
+              unit="seconds on average"
+              cols={[
+                { label: CARDS.attention.mobile, value: SOURCES.attention.mobile, display: `${SOURCES.attention.mobile} s` },
+                { label: CARDS.attention.desktop, value: SOURCES.attention.desktop, display: `${SOURCES.attention.desktop} s` },
+              ]}
+            />
+          </ChartCard>
+        </Reveal>
+      </div>
+    </div>
   );
 }
 
@@ -81,14 +145,16 @@ function Talker({ who, line, cast, size, intro, className, children }: { who: Ca
   );
 }
 
-export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; onOpen: (v: Video) => void; paused: boolean }) {
+/** How many reels the phone deals: it shows one at a time and turns every 4.5 s. */
+const DEAL = 5;
+
+export function Hero({ videos, failed = false, onOpen, paused }: { videos: Video[] | undefined; failed?: boolean; onOpen: (v: Video) => void; paused: boolean }) {
   // Read once on the first render, written after it, so a strict-mode double render agrees with itself.
   const [intro] = useState(firstVisit);
-  // (r21slider) Phones get the 5-up slider (FrameDeck `wall`): five reels in view and two waiting on each side. Wider screens keep the fan of four.
-  const phone = usePhone();
   const bolu = useRef<CharacterHandle>(null);
   const cast = useCastLine();
   const { say } = cast;
+  const deck = useMemo(() => videos && deckOrder(videos, undefined, DEAL), [videos]);
 
   useEffect(() => {
     if (intro) {
@@ -100,8 +166,8 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
     }
     // After the four have landed, one wave, then Bolu's question. The cue waits for the rig if it is late.
     const wave = intro ? window.setTimeout(() => bolu.current?.play('wave'), 1500) : 0;
-    // (r20bubbles) Stacked (below 1068) the stage can start under the fold, where say() turns the line down for good: then it comes when Bolu
-    // scrolls in. And a busy token (another character's move) gets two more tries, as in How it works.
+    // (r20bubbles) The stage can start under the fold, where say() turns the line down for good: then it comes when Bolu scrolls in. And a busy
+    // token (another character's move) gets two more tries, as in How it works.
     let io: IntersectionObserver | null = null;
     let retry = 0;
     let tries = 0;
@@ -146,6 +212,7 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
 
   // 70 ms apart, starting just after the headline has settled.
   const cue = (i: number) => (intro ? 620 + i * 70 : undefined);
+  const { title } = HERO_COPY;
 
   return (
     <section className="hero" data-intro={intro ? '' : undefined}>
@@ -154,15 +221,16 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
       <div className="wrap hero-in">
         <div className="hero-copy">
           <span className="eyebrow" style={rise(0)}>
-            Vox pop street interviews for D2C brands
+            {HERO_COPY.eyebrow}
           </span>
-          <h1 className="display-md" style={rise(1)}>
-            Strangers answer your <span className="g-word">question</span> on camera
+          <h1 className="display-md hero-title" style={rise(1)}>
+            <span className="hero-title-line">{title.before}</span>{' '}
+            <span className="hero-title-line">
+              <span className="g-word">{title.word}</span> {title.after}
+            </span>
           </h1>
-          {/* (founder answer 9) The price anchor and the free trial in the lead; no city in the hero. */}
           <p className="lead hero-lead" style={rise(2)}>
-            We take it to the street and cut the best moments into short videos. Packages start at{' '}
-            {formatInr(FROM.fee)} for {FROM.videos} videos, after a free trial on your own brand.
+            {HERO_COPY.lead}
           </p>
           <div className="hero-actions" style={rise(3)} onPointerOver={onAction}>
             <PrimaryCta size="lg" className="hero-cta" />
@@ -174,18 +242,17 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
           <p className="hero-note" style={rise(3)}>
             Free trial on your own brand · usually ready in {TRIAL_DAYS}
           </p>
-          <div className="hero-proof" style={rise(4)}>
-            <Proof />
-            {/* (KA-09) Every result the site shows carries the note (content RESULTS_NOTE, CLAIMS rule 2): the hero's figures too. */}
-            <p className="hero-proof-note">{RESULTS_NOTE.short}</p>
-          </div>
         </div>
 
         {/* .street-floor: --floor-front and --floor-back, the footpath's edges, from the hero's own width (a container) and --street-h. */}
         <div className="hero-stage street-floor">
           <Talker who="sochu" line="home.hero.sochu" cast={cast} size="var(--c-sochu)" intro={cue(3)} className="hero-sochu" />
           <Talker who="gola" line="home.hero.gola" cast={cast} size="var(--c-gola)" intro={cue(2)} className="hero-gola" />
-          <FrameDeck className="hero-deck" videos={videos && deckOrder(videos, undefined, phone ? WALL_DEAL : 4)} poster={HERO.poster} onOpen={onOpen} paused={paused} wall />
+          <FrameDeck className="hero-deck" videos={deck} poster={HERO.poster} onOpen={onOpen} paused={paused} flat />
+          {/* The cards' box is the phone's own box, so each card is placed against the phone's edges. */}
+          <div className="hero-floats">
+            <HeroCards videos={videos} failed={failed} />
+          </div>
           <span className="hero-char hero-bolu">
             <Character ref={bolu} who="bolu" size="var(--c-bolu)" prop intro={cue(0)} interactive>
               <CastBubble {...cast.bubble('home.hero.intro')} />
