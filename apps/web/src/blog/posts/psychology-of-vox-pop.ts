@@ -677,9 +677,7 @@ const post: Post = {
       rowHeaders: true,
     },
 
-    `There's one more limit. A crew can plan the question, the setup, who to approach, the follow-ups and the edit.`,
-
-    `But nobody can control exactly how a stranger will respond in the moment, and none of these effects changes that.`,
+    `There's one more limit. These effects can shape the question and the edit, but none of them decides how a stranger answers in the moment.`,
 
     // ---------------------------------------------------------------- Cheat sheet
     { type: 'h2', id: 'cheat-sheet', text: 'The seven effects on one page', toc: 'Cheat sheet' },

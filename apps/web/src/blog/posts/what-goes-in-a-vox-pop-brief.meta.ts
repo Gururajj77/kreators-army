@@ -4,7 +4,7 @@ const meta: PostMeta = {
   slug: 'what-goes-in-a-vox-pop-brief',
   title: 'What goes in a vox pop brief, with a template',
   metaTitle: 'What goes in a vox pop brief | Kreators.Army',
-  description: 'A vox pop brief covers six things: objective, brand prominence, viewer response, must-haves, brand guide and references. Build yours with the template.',
+  description: 'A vox pop brief tells the crew six things, from the objective and how much brand to show to the must-haves and references. Build yours with our template.',
   primaryQuery: 'vox pop brief',
   secondaryQueries: ['street interview brief template', 'video brief template', 'how to brief a video agency', 'creative brief for vox pop', 'ugc brief template'],
   datePublished: '2026-11-11',

@@ -4,7 +4,7 @@ const meta: PostMeta = {
   slug: 'vox-pop-video-cost-india',
   title: 'How much does a vox pop video cost in India?',
   metaTitle: 'How much does a vox pop cost in India? | Kreators.Army',
-  description: 'What a vox pop video costs in India and why: crew, interviewer, editing, rights and revisions. Kreators.Army packages start at ₹50,000 for five videos plus GST.',
+  description: 'What a vox pop video costs in India and what you pay for, from the interviewer to the edit. Kreators.Army packages start at ₹50,000 for five videos plus GST.',
   primaryQuery: 'vox pop video cost',
   secondaryQueries: [
     'street interview video price india',

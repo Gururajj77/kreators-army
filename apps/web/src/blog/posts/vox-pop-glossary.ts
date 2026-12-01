@@ -881,8 +881,6 @@ const post: Post = {
 
     `Each of these is easier to spot on screen than on the page. So watch three videos from [our library of street interviews](/video-library) with the list beside you.`,
 
-    `These terms help you plan the parts a crew controls, from the question and the setup to who you approach, the follow-up and the edit. But nobody can control exactly how a stranger will respond in the moment.`,
-
     `To watch these terms at work on your own product, start with a trial. [Request a trial video](/contact).`,
   ],
 

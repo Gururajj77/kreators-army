@@ -9,7 +9,7 @@ const meta: PostMeta = {
   secondaryQueries: ['full funnel video content', 'street interview funnel', 'tofu mofu bofu video', 'full funnel video strategy', 'five beat interview'],
   datePublished: '2026-11-11',
   dateModified: '2026-12-01',
-  readingMinutes: 30,
+  readingMinutes: 29,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

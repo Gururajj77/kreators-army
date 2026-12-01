@@ -623,7 +623,7 @@ export function llmsTxt(metas: readonly PostMeta[]): string {
     '- Where we shoot: Bengaluru. Soon also in other major Indian cities, at an additional cost.',
     '- Languages: English, Hindi (optional) or Hinglish.',
     // (founder answer 15) One parent line; the former name once.
-    `- Who runs it: ${SITE.name} (formerly Kreators.Agency) is owned and run by ${SITE.owner.name}, a Bengaluru studio${lead ? ` run by its founder, ${lead.name}` : ''}.`,
+    `- Who runs it: ${SITE.name} (formerly Kreators.Agency) is owned and run by ${SITE.owner.name}, a Bengaluru studio${lead ? ` led by its founder, ${lead.name}` : ''}.`,
     '',
     '## Pages',
     '',

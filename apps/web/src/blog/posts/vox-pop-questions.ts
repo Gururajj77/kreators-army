@@ -34,10 +34,10 @@ const post: Post = {
       type: 'definition',
       id: 'vox-pop-video',
       term: 'Vox pop video',
-      text: 'A vox pop video is a short street interview. A host takes one question to the street and strangers answer on camera, without a script. The best reactions are edited into a video for Reels, Shorts or other short-form feeds. Brands use vox pop to show how ordinary people talk about a product or idea.',
+      text: 'A vox pop video is a short street interview. A host takes one question to the street and strangers answer on camera, without a script. The best reactions are edited into a video for Reels, Shorts or other short-form feeds, and brands use it to show how ordinary people talk about a product or idea.',
     },
 
-    'If you’re new to the format, start with [what vox pop content is](/blog/what-is-vox-pop-content) and come back with a product in mind.',
+    'If you’re new to the format, start with [what vox pop content is](/blog/what-is-vox-pop-content).',
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
     { type: 'h2', id: 'what-makes-a-good-question', text: 'What makes a good vox pop question?', toc: 'What makes a good question' },
@@ -46,7 +46,7 @@ const post: Post = {
 
     'We think the question is the product. The spot, the host and the edit all serve whatever it sets off, because a stranger gives you a few seconds and the question decides what they do with them.',
 
-    'Before a question goes to the street, it should pass five tests:',
+    'A street-ready question passes five tests:',
 
     {
       type: 'list',
@@ -60,11 +60,11 @@ const post: Post = {
       ],
     },
 
-    'None of the five tests asks for cleverness. The seven filmed questions further down look almost boring on paper, and that’s on purpose, because nobody on a footpath has time to decode a clever one.',
+    'None of the five tests asks for cleverness. The seven questions we’ve filmed look almost boring on paper, because nobody on a footpath has time to decode a clever one.',
 
     'A plain question isn’t a weak one. In a 2022 experiment with TV news items, viewers trusted vox pops less than an expert quoting a poll. Yet the vox pops moved their personal opinions more[^vox-vs-expert].',
 
-    'The question also sits inside a chain. A street interaction has six parts: setup, question, participant, follow-up, reaction and edit. A strong question can’t rescue a bad setup, and a weak question wastes a good one.',
+    'The question also sits inside a chain of six parts: setup, question, participant, follow-up, reaction and edit. So a strong question can’t rescue a bad setup.',
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
     { type: 'h2', id: 'question-types', text: 'What types of vox pop questions are there?', toc: 'The 11 question types' },
@@ -97,11 +97,11 @@ const post: Post = {
       ],
     },
 
-    'If you remember one row, make it the A/B. It’s the easiest question to answer while walking, and it still leaves room for a reason.',
+    'If you remember one row, make it the A/B. It’s the easiest question to answer while walking, and it leaves room for a reason.',
 
     { type: 'h3', id: 'fault-line-question', text: 'The FAULT line, step by step' },
 
-    'The FAULT line goes after the moment someone hesitated. We’d rather film one person saying "I almost didn’t buy it" than ten people saying they love a product, because a viewer who is still deciding recognises that doubt.',
+    'The FAULT line goes after the moment someone hesitated. We’d rather film one person saying "I almost didn’t buy it" than ten people saying they love a product, because a viewer who’s still deciding recognises that doubt.',
 
     {
       type: 'framework',
@@ -110,7 +110,7 @@ const post: Post = {
       tagline: 'Ask about the moment they almost put it back.',
       parts: [
         { key: 'F', name: 'Find the hesitation', text: '"Was there a moment you almost didn’t buy this?" Most people have one, and few brands ask.' },
-        { key: 'A', name: 'Amplify it, without judgement', text: '"What was the actual thought in your head?" Let them say the doubt out loud.' },
+        { key: 'A', name: 'Amplify it, without judgement', text: '"What was the actual thought in your head?" Give them time to say the doubt out loud, and don’t react to it.' },
         { key: 'U', name: 'Uncover what changed', text: '"So what flipped it?" It’s the most important question here.' },
         { key: 'L', name: 'Let the shift land', text: 'Say nothing after they answer, so the camera catches the change on their face.' },
         { key: 'T', name: 'Tie it to the feeling', text: 'Say back what it felt like, as in "So it was about whether it was worth the risk?", and let them correct you.' },
@@ -145,7 +145,7 @@ const post: Post = {
         '**Ground them.** Ask about today, such as where they’re headed or what they ate. It costs nothing, and they hear their own voice on camera before anything is at stake.',
         '**Go one step further.** Ask a soft follow-up on whatever they said.',
         '**Ask the main question.** Wait until their shoulders have dropped.',
-        '**Accept the answer.** Don’t judge or correct it, and don’t look too delighted either.',
+        '**Accept the answer.** Don’t judge, correct or look too delighted.',
         '**Ask the stakes question.** "What would you lose if this stopped existing?"',
         '**Leave the last answer alone.** Don’t nod, and don’t fill the silence after it.',
       ],
@@ -153,7 +153,7 @@ const post: Post = {
 
     'The stakes question lands harder than "What do you like about it?" for a reason. Behavioural economists estimate that a loss weighs roughly twice as much as an equal gain[^loss-aversion]. So asking what someone would lose makes them weigh it properly.',
 
-    'The whole order fits in one exchange. In the script below, the middle three questions go from surface to pressure to identity.',
+    'The script below runs the whole order. Its middle three questions go from surface to pressure to identity.',
 
     {
       type: 'script',
@@ -197,11 +197,11 @@ const post: Post = {
       ],
     },
 
-    'They ask about a trip, a taste, a bad buy or an opinion. A passer-by can answer any of them before the signal turns green, and the follow-up does the digging.',
+    'A passer-by can answer any of them before the signal turns green, and the follow-up does the digging.',
 
     'The first one is the video at the top of this page, CircleStore’s Goa Vs Mobile.',
 
-    'Other library titles show more shapes, and you can read the mechanism from the title alone. BreadBerry’s Blindfold Milk and Blindfold Bun are blind tests, Waxys’ Smell It And Guess is a guess, and CircleStore even has one called Acceptable Vs Taboo.',
+    'Other library titles show more shapes. BreadBerry’s Blindfold Milk and Blindfold Bun are blind tests, Waxys’ Smell It And Guess is a guess, and CircleStore even has one called Acceptable Vs Taboo.',
 
     {
       type: 'video',
@@ -386,7 +386,7 @@ const post: Post = {
 
     { type: 'h3', id: 'products-people-can-hold', text: 'Food, beauty, fashion, fitness, home and gadgets' },
 
-    'Food and drink questions work best with something to taste. A blindfold or a single bite turns a question into a guess or a memory, which is the whole idea behind BreadBerry’s Blindfold Milk above. Ask about allergies before anything goes in anyone’s mouth.',
+    'Food and drink questions work best with something to taste. A blindfold or a single bite turns a question into a guess or a memory, which is the idea behind BreadBerry’s Blindfold Milk above. Ask about allergies before anything goes in anyone’s mouth.',
 
     'Beauty questions should stay on routines and feelings. "Did this clear your skin?" invites a claim, and India’s ad code expects objective claims to be backed by evidence a street answer can’t give[^asci-code]. Smell is the easy win, because anyone can say what a scent reminds them of.',
 
@@ -402,7 +402,7 @@ const post: Post = {
 
     'Second-hand is the confession category, because people enjoy telling you about a bad buy. "What would you never buy second-hand?" can sting, but the answer is the objection your product page has to handle.',
 
-    'Work answers start polished, and within two seconds someone will tell you they’re "learning a lot". Stay with them and ask what feels heavy. The neat answer often gives way.',
+    'Work answers start polished. Within two seconds someone will tell you they’re "learning a lot". But stay with them and ask what feels heavy, and the neat answer often gives way.',
 
     'For B2B, try office lunch breaks and conference coffee queues, and make the person the expert on their own job. The unused-tool question gets a laugh and a sales objection in the same breath.',
 
@@ -412,14 +412,14 @@ const post: Post = {
 
     'Keep festival questions on family, food, gifts and shopping, and away from belief. CircleStore’s library has Diwali Buying and Diwali Selling, two halves of one season. Shoot a few weeks early, and the edit is ready while people are still shopping.',
 
-    'At an event, people chose to be there, so warm-ups come easily. The stakes question can wait for the end of the night.',
+    'At an event, people chose to be there, so warm-ups come easily and the stakes question can wait for the end of the night.',
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
     { type: 'h2', id: 'city-lens', text: 'How do vox pop questions change by city?', toc: 'Questions by city lens' },
 
     'A city changes your vox pop questions only through a guess about who you’re asking. Write down what you expect people to be thinking, pick the question that tests it, and let the street prove you wrong.',
 
-    'Planning by who, where and which type keeps the question on the person and off the product. The table has three lenses to start from. Nobody in any city is one type, so treat each row as a bet to test.',
+    'Planning by who, where and which type keeps the question on the person and off the product. Nobody in any city is one type, so treat each row as a bet to test.',
 
     {
       type: 'table',
@@ -453,7 +453,7 @@ const post: Post = {
     // ---------------------------------------------------------------------------------------------------------------------------------------
     { type: 'h2', id: 'follow-up-questions', text: 'Which follow-up questions reach the second answer?', toc: 'Follow-ups that reach the second answer' },
 
-    'Short follow-ups reach the second answer best, asked once the first answer has picked a side. "Interesting, why though?" works after almost anything, and an echo of their own words often works better. After that, match the follow-up to the question type.',
+    'Short follow-ups reach the second answer best, asked once the first answer has picked a side. "Interesting, why though?" works after almost anything, and an echo of their words often works better. After that, match the follow-up to the question type.',
 
     'The first answer is the one people think they’re supposed to give. It sounds reasonable and won’t look silly later. The second comes after they’ve heard themselves speak, and it’s usually closer to what they believe.',
 
@@ -463,7 +463,7 @@ const post: Post = {
         '**"Interesting, why though?"** Ask this all-purpose second question once they’ve picked a side.',
         '**The echo.** Repeat their key two or three words, then wait. Former FBI hostage negotiator Chris Voss calls this mirroring[^voss-mirroring]. If they say it felt "more honest", you say "More honest?" and nothing else.',
         '**"What flipped it?"** Ask it after any hesitation. It’s the centre of the FAULT line.',
-        '**"What would you lose?"** The stakes follow-up goes last. Leave the silence alone after it.',
+        '**"What would you lose?"** The stakes follow-up goes last, followed by silence.',
         '**The slightly wrong guess.** "So it’s mostly about the taste, then?" People correct a wrong guess more freely than they answer a direct question.',
         '**"When did that stop being enough?"** A third layer, once "why" has had its answer. It moves from the reason to the moment something changed.',
         '**"Can you help me understand something?"** It makes them the teacher, and experts talk. People who feel tested go quiet or play safe.',
@@ -529,7 +529,7 @@ const post: Post = {
       id: 'fix-this-question',
       props: {
         title: 'Fix this question',
-        intro: 'Each of these six vox pop questions is weak. Pick the rewrite you’d take to the street.',
+        intro: 'For each weak question, pick the rewrite you’d take to the street.',
         questions: [
           {
             q: 'Weak: "Do you like our candles?"',
@@ -595,7 +595,7 @@ const post: Post = {
 
     'Test a question by reading it aloud, then asking three people who don’t know your brand. If they ask what you mean or answer in one word, rewrite it. If they start telling a story, it’s ready.',
 
-    'Your team can’t do this test for you, because they already know what you mean. To them, each question sounds clear.',
+    'Your team can’t do this test for you, because they already know what you mean.',
 
     {
       type: 'steps',
@@ -682,21 +682,19 @@ const post: Post = {
 
     'Start with one question from the bank, and change one word so it fits your product. Then ask three people who have never heard of your brand. If they answer with a story, you’ve got a vox pop question.',
 
-    'On a shoot, we plan the question, the setup, who we approach, the follow-up and the edit. What we can’t control is exactly how a stranger will respond in the moment.',
+    'No question decides how a stranger answers in the moment. A good one gives more of those moments a chance to happen.',
 
-    'A good question gives more of those moments a chance to happen.',
-
-    'To see a street interview made with your own product, [request a trial video](/contact). Most trials are 1 to 3 videos. It’s free unless we agree otherwise in writing before it starts.',
+    'To see a street interview on your own product, [request a trial video](/contact). Most trials are 1 to 3 videos. It’s free unless we agree otherwise in writing before it starts.',
   ],
 
   faqs: [
     {
       q: 'What are good vox pop questions?',
-      a: 'Good vox pop questions are easy to answer in a second and hard to answer in one word. "Salt or sweet?", "New phone or a Goa trip?" and "Smell this. What does it remind you of?" all work on a busy footpath. Pair each vox pop question with a follow-up such as "Interesting, why though?", because the second answer is usually the one worth keeping.',
+      a: 'Good vox pop questions are easy to answer in a second and hard to answer in one word. "Salt or sweet?", "New phone or a Goa trip?" and "Smell this. What does it remind you of?" all work on a busy footpath. Pair each one with a follow-up such as "Interesting, why though?", because the second answer is usually the one worth keeping.',
     },
     {
       q: 'How many questions should one vox pop video use?',
-      a: 'Use one main question per vox pop video. Around it sit a warm-up, which rarely makes the edit, and one or two follow-ups. So a batch of five videos needs five different main questions. Bring eight to ten to the shoot, each with its follow-up written down, and drop the ones that fall flat on the day.',
+      a: 'Use one main question per vox pop video. Around it sit a warm-up, which rarely makes the edit, and one or two follow-ups. So a batch of five videos needs five different main questions. Bring eight to ten to the shoot, each with its follow-up written down, and drop the ones that fall flat.',
     },
     {
       q: 'What are some funny street interview questions?',
@@ -704,7 +702,7 @@ const post: Post = {
     },
     {
       q: 'Should the brand be named in a vox pop question?',
-      a: 'Usually, the brand shouldn’t be named in the first question. Ask about the person’s life, then bring the product in by handing it over. Be open about who you’re filming for, though, and if the interviewer represents your brand, agree the introduction before the shoot. If anyone on camera is paid, works for you or was cast, say so clearly when the video is posted.',
+      a: 'Usually not in the first question. Ask about the person’s life, then hand the product over. Be open about who you’re filming for, though, and if the interviewer represents your brand, agree the introduction before the shoot. If anyone on camera is paid, works for you or was cast, say so clearly when you post the video.',
     },
     {
       q: 'Which vox pop questions should you avoid?',
@@ -712,7 +710,7 @@ const post: Post = {
     },
     {
       q: 'How do you write a good follow-up question?',
-      a: 'Write the follow-up before the shoot, and keep it shorter than the first question. "Interesting, why though?" works after almost any choice, and repeating someone’s key two or three words and then waiting often works better still. After a hesitation, ask "What flipped it?". After a big answer, ask "What would you lose?" and stay quiet. When they use a feeling word, stay on it.',
+      a: 'Write the follow-up before the shoot, and keep it shorter than the first question. "Interesting, why though?" works after almost any choice, and an echo of their key words often works better. After a hesitation, ask "What flipped it?". After a big answer, ask "What would you lose?" and stay quiet. When they use a feeling word, stay on it.',
     },
     {
       q: 'Is it okay to ask people about money in a street interview?',

@@ -537,7 +537,7 @@ const post: Post = {
     },
     {
       q: 'Can viewers tell an ad is AI-made?',
-      a: `Viewers can often tell. NielsenIQ's 2024 study of more than 2,000 people found they identified most of the AI-generated ads they were shown, across low- and high-quality examples. But the tools keep improving. A 2026 survey reported by The Next Web found 70% of people expect AI ads to become impossible to spot without a label.`,
+      a: `Viewers can often tell when an ad is AI-made. NielsenIQ's 2024 study of more than 2,000 people found they identified most of the AI-generated ads they were shown, across low- and high-quality examples. But the tools keep improving. A 2026 survey reported by The Next Web found 70% of people expect AI ads to become impossible to spot without a label.`,
     },
     {
       q: 'Is AI UGC allowed in India?',

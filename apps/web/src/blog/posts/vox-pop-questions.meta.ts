@@ -5,7 +5,7 @@ const meta: PostMeta = {
   title: '120 vox pop questions for brands, sorted by category',
   metaTitle: '120 vox pop questions for brands | Kreators.Army',
   description:
-    '120 vox pop questions for brands: warm-ups, aspiration, taboo, contrast and follow-ups for food, beauty, fashion, tech and money, plus a question builder.',
+    '120 vox pop questions for brands, from warm-ups and taboo questions to follow-ups, for food, beauty, fashion, tech and money. There’s a question builder too.',
   primaryQuery: 'vox pop questions',
   secondaryQueries: [
     'street interview questions',

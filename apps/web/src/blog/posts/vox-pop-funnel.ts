@@ -720,7 +720,7 @@ const post: Post = {
 
     `Try it on three people at work before it goes near a street. If the Conclusion beat gets you a line you'd happily put on your product page, the question is ready.`,
 
-    `We plan the question, the setup, who we approach, the follow-ups and the edit. We can't control exactly how a stranger will respond in the moment, so we don't guarantee views or sales. [Our FAQ on views and sales](/faq/do-you-guarantee-views) explains why.`,
+    `A stack can shape the questions and the edit, but nobody controls how a stranger answers in the moment, so we don't guarantee views or sales. [Our FAQ on views and sales](/faq/do-you-guarantee-views) explains why.`,
 
     `If you'd like to see the format on your own brand first, [request a trial video](/contact). Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start.`,
   ],

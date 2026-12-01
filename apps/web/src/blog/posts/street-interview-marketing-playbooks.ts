@@ -807,9 +807,7 @@ const post: Post = {
 
     'Consent deserves more than a bullet. Data protection duties in India are arriving in phases, so have a lawyer check your release form before you rely on it. Our guide to [filming consent in India](/blog/street-interview-consent-india) goes further.',
 
-    "There's also a limit we should state. We plan the question, the setup, who we approach and the follow-up, and we make the edit. We can't control exactly how a stranger will respond in the moment.",
-
-    'Each method here is built around that limit.',
+    "There's also a limit to state. However well you plan the question and the follow-up, nobody controls how a stranger answers in the moment, and each method here is built around that.",
 
     { type: 'h2', id: 'where-to-start', text: 'Where should you start this week?', toc: 'Where to start' },
 
@@ -835,7 +833,7 @@ const post: Post = {
     },
     {
       q: 'Do street interviews suit D2C brands?',
-      a: "Usually, yes. Street interviews suit D2C brands with physical products best, because people can hold, taste or try the product and react on camera. They also suit brands whose buyers have a strong habit or doubt worth discussing. They suit a category less well when the main question is safety or medical efficacy, which a stranger's reaction can't answer.",
+      a: "Street interviews usually suit D2C brands, and they suit brands with physical products best, because people can hold, taste or try the product and react on camera. They also suit brands whose buyers have a strong habit or doubt worth discussing. They suit a category less well when the main question is safety or medical efficacy, which a stranger's reaction can't answer.",
     },
     {
       q: 'How often should a brand run street interviews?',
