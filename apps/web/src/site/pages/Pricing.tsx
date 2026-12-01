@@ -212,7 +212,7 @@ function Calculator() {
             describedBy={helper}
           />
           <p id={helper} className="calc-help">
-            Each brand needs its own package. Same number of videos for each.
+            One package covers one brand. This assumes the same number of videos for each.
           </p>
         </div>
       </div>
@@ -280,7 +280,7 @@ function PricingQuietLine() {
 const GET: { figure: string; line: string }[] = [
   { figure: PACKAGE_SIZES, line: 'finished videos for one brand, each with its own idea' },
   { figure: 'Vertical 9:16', line: 'our main format, with captions, made for Reels, Shorts and other short-form feeds' },
-  { figure: 'Usage rights', line: 'to post and to run as ads, once paid in full' },
+  { figure: 'Usage rights', line: 'to post and run as ads, once paid in full' },
 ];
 
 /** FACTS.otherSizes (FACTS.sizes' second sentence, "Need another size? Ask when we confirm the scope."), under the tiles, so the size fact is said
@@ -294,7 +294,7 @@ function WhatYouGet() {
       <div className="wrap">
         {/* (founder answers 2026-12-01) The consent covers use in ads, so the lead says the footage is cleared for it (FACTS.consent; no release or
             minors detail, which is still unconfirmed). */}
-        <SectionHead title={<span id="pr-get-h">What you get</span>} lead={`Every video arrives edited and ready to post. ${FACTS.consent}`} />
+        <SectionHead title={<span id="pr-get-h">What you get</span>} lead={`You get each video edited and ready to post. ${FACTS.consent}`} />
         <ul className="pr-get-tiles" aria-label="What you get" {...railStop(phone)}>
           {GET.map((g, i) => (
             <Reveal key={g.figure} as="li" i={i} className="plate pr-get-tile">
@@ -304,7 +304,7 @@ function WhatYouGet() {
           ))}
         </ul>
         <p className="pr-get-foot">
-          {OTHER_SIZES} Raw footage isn't included. <a href="#not-included">What isn't included</a>
+          {OTHER_SIZES} Raw footage isn't included, and you can <a href="#not-included">see the full list</a> below.
         </p>
       </div>
     </section>
@@ -351,7 +351,7 @@ function PriceContext() {
       <div className="wrap">
         <SectionHead
           title="What the market charges"
-          lead="Prices published in India, for context. Ranges, not quotes, checked in November 2026. What each price includes, and whether it includes GST, differs from seller to seller."
+          lead="For context, these are ranges that sellers in India publish, checked in November 2026. None is a quote, and what each includes, GST or not, differs by seller."
         />
         <Reveal>
           <dl className="mkt">
@@ -370,7 +370,7 @@ function PriceContext() {
                 <span className="mkt-range">
                   {formatInr(high.perVideo)} down to {formatInr(low.perVideo)} a video, usage rights included on full payment, including ads
                 </span>
-                <span className="mkt-source">Our packages, above. Beyond 20 videos, {formatInr(ADD_ON.perVideo)} a video.</span>
+                <span className="mkt-source">From our packages above. Beyond 20 videos, it's {formatInr(ADD_ON.perVideo)} a video.</span>
               </dd>
             </div>
           </dl>
@@ -384,7 +384,7 @@ function Payment() {
   return (
     <section id="payment" className="section pr-pay">
       <div className="wrap">
-        <SectionHead eyebrow="How payment works" title="Fully prepaid" />
+        <SectionHead eyebrow="How payment works" title="You pay before we start" />
         <Reveal as="ol" className="pr-track">
           {PAYMENT_STEPS.map((s, i) => (
             <li key={s} className="pr-track-step" style={{ '--i': i } as CSSProperties}>
@@ -426,16 +426,16 @@ export default function Pricing() {
     <div className="pr">
       <Seo
         title="Vox pop video pricing: packages from ₹50,000"
-        description="Vox pop video packages: 5 videos for ₹50,000, 10 for ₹85,000, 20 for ₹1,50,000. One brand each, prepaid, GST extra, usage rights included. Free trial first."
+        description="Vox pop video packages: 5 videos for ₹50,000, 10 for ₹85,000 or 20 for ₹1,50,000. Each is for one brand and prepaid, with GST extra. A free trial comes first."
       />
       <PageHero
         eyebrow="Pricing"
         title={
           <>
-            Priced per <span className="g-word">package</span>, paid up front
+            You pay per <span className="g-word">package</span>, up front
           </>
         }
-        lead="Choose 5, 10 or 20 videos for one brand. The bigger the batch, the lower the rate per video. The trial comes first, and it's free."
+        lead="Choose 5, 10 or 20 videos for one brand. The more you order, the less each video costs, and you start with a free trial."
       />
 
       <section className="section pr-packages">
@@ -444,7 +444,7 @@ export default function Pricing() {
           <Reveal className="pr-packages-in">
             <PackageCards />
             <AddOnRow />
-            <p className="pr-fine">All amounts are in Indian rupees (INR). GST is extra where it applies.</p>
+            <p className="pr-fine">All amounts are in Indian rupees (INR), and GST is extra where it applies.</p>
             {/* (founder answer 10) The two positioning lines, and the quiet second way in. The primary action is unchanged. */}
             <ul className="pr-promises">
               <li>{FACTS.realPeople}</li>
@@ -461,7 +461,7 @@ export default function Pricing() {
           <SectionHead
             title={
               <>
-                <span className="inline-block">Need a different number?</span> <span className="inline-block">Work out a batch</span>
+                <span className="inline-block">Need a different number?</span> <span className="inline-block">Work out your batch</span>
               </>
             }
           />
@@ -487,7 +487,7 @@ export default function Pricing() {
 
       <section className="section pr-rules">
         <div className="wrap">
-          <SectionHead title="The rules" />
+          <SectionHead title="How the packages work" />
           <Reveal className="pr-rules-in">
             <PricingRules />
           </Reveal>
@@ -514,7 +514,7 @@ export default function Pricing() {
           {/* (KA-31) The long answer, as a guide. */}
           <p className="tr-links pr-guide">
             <Link to={`/blog/${COST_GUIDE.slug}`} className="tr-link">
-              Guide: {COST_GUIDE.title}
+              {COST_GUIDE.title}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </p>

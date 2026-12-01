@@ -271,7 +271,7 @@ export function FormatMeasure({ id, copy }: { id: string; copy: FormatMeasureCop
       </ol>
       <p className="fmt-caveat">
         {copy.caveat}{' '}
-        <Link to="/faq/do-you-guarantee-views">Why we never promise results</Link>
+        <Link to="/faq/do-you-guarantee-views">Why we can't promise results</Link>
       </p>
     </Block>
   );

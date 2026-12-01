@@ -26,26 +26,26 @@ const OPENING: Still[] = [STILLS.streetTrio, STILLS.streetCorner, STILLS.hostGro
 const REASONS: { still: Still; title: string; body: string; guide: { label: string; to: string } }[] = [
   {
     still: STILLS.fyndflow,
-    title: 'Real answers hold attention',
-    body: 'Nobody knows what a stranger will say next, so viewers stay to find out. A good question also gets them answering it in their heads.',
+    title: 'Unscripted answers hold attention',
+    body: 'Nobody knows what a stranger will say next, so your viewers stay to find out. A good question also gets them answering it in their heads.',
     guide: { label: 'Why vox pops work', to: '/blog/psychology-of-vox-pop' },
   },
   {
     still: STILLS.eightClub,
     title: 'Made for the feed',
-    body: "Real people talking, cut vertical for Reels and Shorts. Feeds are filling up with AI-made ads, and a real person on a real street stands out.",
+    body: 'We cut each video vertical, for your Reels and Shorts. In feeds filling up with AI-made ads, a person on a Bengaluru street stands out.',
     guide: { label: 'Where to post vox pop videos', to: '/blog/where-to-post-vox-pop-videos' },
   },
   {
     still: STILLS.anshMehra,
-    title: 'Planned, never scripted',
-    body: "We plan the questions and who we approach. We don't script what people say. One answer is an opinion. Five strangers in one video start to feel like proof.",
+    title: 'Planned around your question',
+    body: "We plan the questions and who we approach, but we don't script what people say. One answer is just an opinion. Five strangers in one video start to feel like proof.",
     guide: { label: 'What is vox pop content?', to: '/blog/what-is-vox-pop-content' },
   },
 ];
 
 /** The two-tone statement: the plain half, then the bold half. (growth round 2) Reworded so it no longer echoes a competitor's heading. */
-const THESIS = ['Ads tell people what to think.', "A stranger's honest answer lets them decide for themselves."] as const;
+const THESIS = ['An ad tells people what to think,', "while a stranger's answer lets them decide for themselves."] as const;
 const THESIS_WORDS = THESIS.join(' ').split(' ').length;
 
 interface Finding {
@@ -64,19 +64,19 @@ interface Finding {
 const RESEARCH: Finding[] = [
   {
     figure: '88%',
-    text: 'trust recommendations from people they know more than any other channel. People trust people.',
+    text: 'trust recommendations from people they know more than any other channel.',
     source: `${SOURCES.trust.label} (40,000+ people)`,
     url: SOURCES.trust.url,
   },
   {
     figure: SOURCES.attention.figure,
-    text: 'is about how long people spend with a post in a mobile feed. So the first moment of a video has to earn the rest.',
+    text: 'is about how long people spend with a post in a mobile feed. The first moment has to earn the rest.',
     source: SOURCES.attention.label,
     url: SOURCES.attention.url,
   },
   {
     figure: 'Up to 89%',
-    text: "of a digital ad's success comes from the creative, when the creative is strong. The video is the part you control.",
+    text: "of a digital ad's success comes from the creative, when the creative is strong.",
     source: 'Nielsen, 2017',
     url: 'https://www.nielsen.com/insights/2017/perspectives-want-a-successful-ad-get-creative/',
   },
@@ -130,7 +130,7 @@ function Findings({ items, className }: { items: Finding[]; className?: string }
  *  ahead, so more copies of the same ad don't win belief. Our words; no heading or line of theirs, light edit or not. */
 const RESEARCH_HEAD = {
   title: "More ads won't buy trust",
-  lead: "The video is the part of an ad you control, and only about 1 in 20 ads ever pulls ahead. Making more copies of the same ad doesn't make people believe it. A stranger's honest answer is one of the few things people still take at face value, and every video in a batch tries a different idea.",
+  lead: "The video is the part of an ad you control, and only about 1 in 20 ads ever pulls ahead. More copies of the same ad won't make people believe it. So each video in a batch tries a different idea, with a stranger answering in their own words.",
 };
 
 function Research() {
@@ -139,7 +139,7 @@ function Research() {
       <div className="wrap">
         <SectionHead center={false} title={<span id="vp-research-h">{RESEARCH_HEAD.title}</span>} lead={RESEARCH_HEAD.lead} />
         <Findings items={RESEARCH} />
-        <p className="vp-research-note">These studies are about people and ads in general, not about our videos. How a video performs depends on many things, so we never promise views or sales.</p>
+        <p className="vp-research-note">These studies are about people and ads in general, and none of them looked at our videos. How a video performs depends on many things, so we never promise you views or sales.</p>
       </div>
     </section>
   );
@@ -153,11 +153,11 @@ function Skeptic() {
         <div className="vp-skeptic-copy">
           <SectionHead center={false} title={<span id="vp-skeptic-h">Your customers have seen every kind of ad</span>} />
           <Reveal as="p">
-            First came the glossy studio ad, and people learned to skip it. Then creator videos, until viewers noticed the same script and a discount code in
-            every one. Then influencers, with "paid partnership" under every post. Now AI can churn out a "homemade" ad in minutes.
+            First came the glossy studio ad, and your customers learned to skip it. Then came creator videos, until viewers noticed the same script and a discount
+            code in each one. Influencers followed, with "paid partnership" under every post. Now AI can churn out a "homemade" ad in minutes.
           </Reveal>
           <Reveal as="p">
-            So people trust less of what they see. A stranger answering a question on a real street is one of the few things that still reads as real.
+            So people trust less of what they see. A stranger on the street, answering in their own words, still comes across as&nbsp;real.
           </Reveal>
         </div>
         <Findings items={SKEPTIC} />
@@ -173,7 +173,7 @@ function WhereWeFilm() {
   return (
     <section className="section vp-where-section" aria-labelledby="vp-where-h">
       <div className="wrap vp-where">
-        <SectionHead center={false} title={<span id="vp-where-h">Where we can film</span>} lead="Anywhere real people already are, if the place allows it." />
+        <SectionHead center={false} title={<span id="vp-where-h">Where we can film</span>} lead="We can film anywhere people already are, if the place allows it." />
         <Reveal as="ul" className="vp-where-chips">
           {PLACES.map((p) => (
             <li key={p}>{p}</li>
@@ -222,7 +222,7 @@ export default function WhyVoxpop() {
     <>
       <Seo
         title="Why vox pop videos work for brands"
-        description="Why street interviews work: real people, honest answers, no script. What research says about trust, attention, AI-made ads and creative, with sources."
+        description="Why street interviews work for brands: strangers answer in their own words. What research says about trust, attention, AI-made ads and creative, with sources."
       />
 
       <section className="vp-cover">
@@ -236,7 +236,7 @@ export default function WhyVoxpop() {
                 The voice of the <span className="g-word">people</span>
               </>
             }
-            lead="We film real people answering questions about what you sell. They aren't reading lines, so viewers believe them more than a scripted ad."
+            lead="We film strangers answering questions about what you sell, and because nobody is reading lines, viewers believe them more than a scripted ad."
           >
             <PrimaryCta size="lg" />
           </HeroCopy>
@@ -253,7 +253,7 @@ export default function WhyVoxpop() {
         <span className="scrim vp-band-scrim" aria-hidden />
         <div className="wrap vp-band-line">
           <h2 id="vp-stop" className="display">
-            A real answer is hard to scroll past.
+            An unscripted answer is hard to scroll past.
           </h2>
         </div>
       </section>
@@ -293,7 +293,7 @@ export default function WhyVoxpop() {
         </div>
       </section>
 
-      <section className="section vp-reasons-section" aria-label="Why it works">
+      <section className="section vp-reasons-section" aria-label="Why vox pop works">
         <div className="wrap">
           <ul className="vp-reasons">
             {REASONS.map((r, i) => (
@@ -327,9 +327,9 @@ export default function WhyVoxpop() {
           <img src={STILLS.giftBox.src} alt={STILLS.giftBox.alt} loading="lazy" />
         </div>
         <div className="vp-spread-copy">
-          <SectionHead className="vp-spread-head" center={false} size="h2" title="Best with a product in hand" lead="Vox pop works best for physical products. Real people can try yours and share honest reactions on camera." />
+          <SectionHead className="vp-spread-head" center={false} size="h2" title="Best with a product in hand" lead="Vox pop works best for physical products. Strangers can try yours on camera and react on the spot." />
           <Reveal as="p" className="vp-spread-line">
-            Your product can be part of the conversation. We just won't force a brand pitch onto a stranger.
+            Your product can be part of the chat. We just won't force a brand pitch onto a stranger.
           </Reveal>
         </div>
         <Reveal as="blockquote" className="vp-quote">
@@ -345,8 +345,8 @@ export default function WhyVoxpop() {
         <div className="wrap">
           <SectionHead
             center={false}
-            title={<span id="vp-cases-h">Real brands, real streets</span>}
-            lead="What we made for each brand, and the formats we used."
+            title={<span id="vp-cases-h">Brands we've filmed for</span>}
+            lead="See what we made for each brand and the formats we used."
             action={
               <Cta to="/case-studies" kind="ghost" arrow>
                 All case studies
@@ -360,7 +360,7 @@ export default function WhyVoxpop() {
       <section className="section">
         <div className="wrap vp-feeds">
           <div className="vp-feeds-head">
-            <SectionHead center={false} title="Made for every feed" />
+            <SectionHead center={false} title="Cut for Reels, Shorts and more" />
             <Reveal className="vp-feeds-action">
               <Cta to="/video-library" kind="ghost" arrow>
                 {CLOSING.secondary}

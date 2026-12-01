@@ -24,7 +24,7 @@ import { FOUNDER_INCLUDES, FOUNDER_STEPS, FOUNDER_STORY } from './formatCopy';
 // package includes, the question deck, ideas and six questions. Copy: lib/content.ts FORMATS and FAQS, and formatCopy.ts for this page's blocks.
 
 /** For founders who aren't used to a camera. Every line is how the format already works (FORMATS.founders, the FAQ). */
-const CAMERA = ['No script to learn.', 'We plan the questions with you first.', 'Our anchor and crew stand beside you.', 'We agree how you introduce yourself.'];
+const CAMERA = ["You won't need to learn any lines.", 'We plan the questions with you first and agree how you introduce yourself.', 'Our anchor and crew stand beside you.'];
 
 const content = FORMATS.founders;
 
@@ -33,7 +33,7 @@ const content = FORMATS.founders;
 const NEXT = [
   { to: '/pricing', label: 'See packages and pricing' },
   { to: '/trial', label: 'How the trial works' },
-  { to: '/blog/vox-pop-for-b2b-brands', label: 'Guide: Vox pop for B2B and SaaS' },
+  { to: '/blog/vox-pop-for-b2b-brands', label: 'Vox pop for B2B and SaaS' },
 ];
 
 // ---------- The story panel (where the portrait video was) ----------
@@ -81,7 +81,7 @@ function QuestionOfTheWeek({ name, body, videos, onOpen }: { name: string; body:
   const examples: Card[] = resolved.length
     ? resolved.map((p, i) => ({ week: `Example ${i + 1}`, question: p.question, video: p.video }))
     : INTERACTION_THREAD.filter((t) => !t.fallback).map((t, i) => ({ week: `Example ${i + 1}`, question: t.q }));
-  const cards: Card[] = [...examples, { week: 'Next week', question: 'Your category, your question.', action: true }];
+  const cards: Card[] = [...examples, { week: 'Next week', question: 'Your question could be next.', action: true }];
   // A position on an endless tape, not an index: a card can leave and come round again while its last exit is still running, so each pass needs its own key.
   const [pos, setPos] = useState(0);
   const [flick, setFlick] = useState<Flick>({ dir: 1, side: 1 });
@@ -197,7 +197,7 @@ function QuestionOfTheWeek({ name, body, videos, onOpen }: { name: string; body:
                 <ChevronRight className="size-5" aria-hidden />
               </button>
             </div>
-            <p className="small m-0 fp-qotw-note">Real questions from our brand shoots. These aren't founder videos.</p>
+            <p className="small m-0 fp-qotw-note">These come from brand shoots, so none is a founder video.</p>
           </div>
         </div>
 

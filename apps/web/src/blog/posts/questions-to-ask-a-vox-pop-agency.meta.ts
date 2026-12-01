@@ -5,7 +5,7 @@ const meta: PostMeta = {
   title: '12 questions to ask before you hire a vox pop agency',
   metaTitle: 'Questions to ask a vox pop agency | Kreators.Army',
   description:
-    'Hiring a vox pop or street interview team in India? Twelve questions to ask first, what a good answer sounds like, the red flags, and how we answer each one.',
+    'Twelve questions to ask a vox pop agency in India before you hire one, with what a good answer sounds like, the red flags and how we answer each one.',
   primaryQuery: 'questions to ask a vox pop agency',
   secondaryQueries: [
     'how to choose a vox pop agency',

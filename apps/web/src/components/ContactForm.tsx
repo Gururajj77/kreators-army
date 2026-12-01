@@ -633,7 +633,7 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
   const errorLead = (() => {
     const err = send.error;
     if (err instanceof ApiError && err.status < 500 && !err.message.startsWith('Request failed')) return err.message;
-    return 'We could not send that.';
+    return "We couldn't send that.";
   })();
   // Too many sends from this connection: retrying fails for up to an hour, so the email is the only way on.
   const limited = send.error instanceof ApiError && send.error.status === 429;
@@ -860,7 +860,7 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
                 </button>
               ) : (
                 <p className="bf-five" role="status">
-                  That's five. Perfect.
+                  That's five, the most the form takes.
                 </p>
               )}
             </fieldset>
@@ -874,7 +874,7 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
                 type="url"
                 inputMode="url"
                 maxLength={500}
-                help="Google Drive, Dropbox, Notion or Canva all work. Please make sure we can open it."
+                help="A Google Drive, Dropbox, Notion or Canva link works. Check that we can open it."
                 value={draft.guide}
                 error={linkErrors.guide}
                 onChange={text('guide')}
@@ -1023,8 +1023,8 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
 
           {trial && step === REVIEW && (
             <p className="bf-note">
-              Creative direction, branding and must-haves are best locked before the shoot. Changes after filming may need extra editing, revised deliverables
-              or a reshoot.
+              It's best to lock the creative direction, branding and must-haves before the shoot. Changes after filming may need extra editing, revised
+              deliverables or a reshoot.
             </p>
           )}
 
@@ -1096,11 +1096,11 @@ export function ContactForm({ onMode }: { onMode?: (mode: Mode) => void }) {
           {sent && (
             <div className="cf-done">
               <h2 ref={doneRef} tabIndex={-1} className="h2-sm">
-                {trial ? 'Thanks, your brief is in' : 'Thanks, we have your question'}
+                {trial ? "Thanks, we've got your brief" : "Thanks, we've got your question"}
               </h2>
               {/* (founder answers 2 and 6) The trial is free; we usually reply within 48 to 72 hours. */}
               <p className="lead">
-                {trial ? "Next, we'll confirm the trial's scope in writing. We usually reply within 48 to 72 hours." : "We'll reply by email, usually within 48 to 72 hours."}
+                {trial ? "We usually reply within 48 to 72 hours. Next, we'll confirm the trial's scope with you in writing." : "We'll reply by email, usually within 48 to 72 hours."}
               </p>
               {/* (Follow-up 2, 2026-11-30) Right under the reply time, on both thank-you screens: the faster way, email or WhatsApp (the number is the
                   wa.me link). It replaces the old "You can also reach us at ..." line, which named the same two. */}

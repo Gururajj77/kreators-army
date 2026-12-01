@@ -5,7 +5,7 @@ const meta: PostMeta = {
   title: 'Vox pop vs UGC vs testimonials: which should you use?',
   metaTitle: 'Vox pop vs UGC vs testimonials | Kreators.Army',
   description:
-    "Vox pop, UGC and testimonial videos compared: who speaks, what's scripted, what each costs to make, where each fits in the funnel and the disclosure each needs.",
+    'Vox pop, UGC or a testimonial? Compare who speaks, what gets scripted, what each costs to make, where it fits in the funnel and what it has to disclose.',
   primaryQuery: 'vox pop vs ugc',
   secondaryQueries: [
     'street interview ads vs ugc',

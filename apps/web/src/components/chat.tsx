@@ -284,7 +284,7 @@ export interface ChatThreadProps {
   chain?: RefObject<ChainHandle | null>;
   /** useVideoPlayer().open */
   onOpen: (v: Video) => void;
-  /** "Real questions we've filmed". */
+  /** "Questions we've filmed". */
   label: string;
   className?: string;
 }

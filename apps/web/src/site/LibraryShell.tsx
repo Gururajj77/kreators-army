@@ -28,8 +28,8 @@ export function LibraryIntro() {
         </h1>
         {/* (KA-34) No "open it where it was posted" until the library's rows carry their posted links (KA-50). */}
         <p className="lead">
-          {MADE && `We've made ${MADE.end}${MADE.suffix} short videos for brands. Here's a selection. `}
-          {FACTS.realPeople} Play any video right here.
+          {MADE && `We've made ${MADE.end}${MADE.suffix} short videos for brands, and this is a selection. `}
+          You can play any video right here. {FACTS.realPeople}
         </p>
       </div>
     </div>

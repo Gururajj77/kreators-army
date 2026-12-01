@@ -9,16 +9,16 @@ import { categorySlug } from './PostView';
 
 /** One line under each cluster's heading. */
 export const CATEGORY_LINES: Record<BlogCategory, string> = {
-  Understand: 'What vox pop is, why it holds attention, and where it fits next to other formats.',
-  Plan: 'Strategy, briefs and the funnel: the work before anyone picks up a mic.',
-  Shoot: 'Questions, interview technique and consent on the street.',
-  'Edit and publish': 'Hooks, the edit, and where the finished videos go.',
+  Understand: 'Start here to learn what vox pop is, why people watch it and how it compares with other formats.',
+  Plan: 'Plan the strategy, the brief and the funnel before anyone picks up a mic.',
+  Shoot: 'Write the questions, run the interviews and get consent on the street.',
+  'Edit and publish': 'Cut the hook and the edit, then choose where the finished videos go.',
 };
 
 export const BLOG_TITLE = 'Blog';
 export const BLOG_DESCRIPTION =
-  'Guides to vox pop and street interview videos for brands: strategy, questions, shooting, editing and where to post, from Kreators.Army.';
-export const BLOG_LEAD = 'Guides on vox pop, street interviews and short-form video, from the team that plans, films and edits them.';
+  'Guides to vox pop and street interview videos for brands, from Kreators.Army. Learn how to plan, write the questions, shoot, edit and choose where to post.';
+export const BLOG_LEAD = 'Use these guides to plan, film and edit vox pop and street interview videos. They come from the team that makes them for brands.';
 
 export interface BlogFilter {
   q: string;

@@ -4,7 +4,7 @@ const meta: PostMeta = {
   slug: 'what-is-vox-pop-content',
   title: 'What is vox pop content? A guide for brands',
   metaTitle: 'What is vox pop content? A guide for brands | Kreators.Army',
-  description: "Vox pop means 'voice of the people'. What a vox pop video is, why brands use it, how it differs from UGC and testimonials, and what makes one worth watching.",
+  description: "Vox pop means 'voice of the people'. See what a vox pop video is, why brands use one, how it differs from UGC and testimonials and what makes it worth watching.",
   primaryQuery: 'what is vox pop',
   secondaryQueries: [
     'vox pop meaning',

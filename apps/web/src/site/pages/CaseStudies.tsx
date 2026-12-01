@@ -30,7 +30,7 @@ export default function CaseStudies() {
                 What we made, <span className="g-word">brand by brand</span>
               </>
             }
-            lead={`${CASE_STUDIES.length} brands and ${CASE_STUDY_VIDEOS} videos. For each one: who the brand is, what we made, the formats we used, and the videos to watch.`}
+            lead={`We made ${CASE_STUDY_VIDEOS} videos for these ${CASE_STUDIES.length} brands. Each case study shows who the brand is, what we made and the formats we used, with videos you can watch.`}
           >
             <PrimaryCta size="lg" />
             <Cta to="/video-library" kind="ghost" size="lg" arrow>
@@ -71,7 +71,7 @@ export default function CaseStudies() {
             ))}
           </ul>
           <p className="small cs-muted cs-index-note">
-            Each case study shows who the brand is, what we made and the formats we used. We leave out views and sales: those numbers belong to the brand.
+            You won't find views or sales here, because those numbers belong to the brand.
           </p>
         </div>
       </section>

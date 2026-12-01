@@ -68,7 +68,7 @@ export const FOUNDER_STORY = {
     { title: 'What you do differently', body: 'People hold the product and spot the difference for themselves, in front of the person who made it.' },
     { title: 'Why it matters to them', body: 'Strangers talk about the problem they live with, in their own words. That lands harder than any claim on a pack.' },
   ],
-  note: 'We plan it with you before the shoot. The answers on the street stay real.',
+  note: 'We plan it with you before the shoot. Nobody on the street gets a script.',
 };
 
 /** FMT-F3: how a founder shoot works. LOCK_LIST, PACKAGE_INCLUDES ("Planning together before each shoot"), FAQ does-our-founder-need-to-be-good-on-camera.
@@ -76,12 +76,12 @@ export const FOUNDER_STORY = {
  *  and FACTS.shoots says so right after "clients don't come along" to street shoots ("A founder video is different"). */
 export const FOUNDER_STEPS: FormatStepsCopy = {
   title: 'How a founder shoot works',
-  lead: 'We do the prep: the questions, the crew and the edit. Your founder just talks to people.',
+  lead: 'We handle the questions, the crew and the edit. Your founder just talks to people.',
   items: [
-    { name: 'Talk it through', body: 'We talk through your business, your customers and what makes you different.' },
-    { name: 'Lock the brief', body: 'The questions, how your founder introduces themselves, the must-haves and the things to avoid.' },
-    { name: 'Take the mic', body: 'Your founder asks strangers on the street, with our anchor and crew beside them. We follow the answers worth following.' },
-    { name: 'Get the batch', body: `Short vertical videos, edited for Reels and Shorts and ready to post on your own channels. ${FACTS.whoRunsAds}` },
+    { name: 'Talk it through', body: 'Tell us about your business, your customers and what makes you different.' },
+    { name: 'Lock the brief', body: "Together we agree the questions, your founder's introduction, the must-haves and the things to avoid." },
+    { name: 'Take the mic', body: 'Your founder asks strangers on the street, with our anchor and crew beside them. We follow up on good answers.' },
+    { name: 'Get the batch', body: `You get short vertical videos, edited for Reels and Shorts and ready for your own channels. ${FACTS.whoRunsAds}` },
   ],
 };
 
@@ -98,7 +98,7 @@ export const FOUNDER_INCLUDES = {
 /** FMT-E1: who does what. (Founder answers 2026-12-01, "only videos") Both sides now say who runs the ads: you or your agency; we deliver the videos
  *  and don't buy media. We film at your event, which your team runs. */
 export const EVENT_SPLIT = [
-  { who: 'Your team', does: 'Runs the event, gets our crew in and tells us who is coming. Afterwards, you or your agency run any ads.' },
+  { who: 'Your team', does: "Runs the event, gets our crew in and tells us who's coming. Afterwards, you or your agency run any ads." },
   { who: 'Our team', does: "Plans the questions, finds people worth hearing, then films, edits and delivers the videos. We don't buy media." },
 ];
 
@@ -106,9 +106,9 @@ export const EVENT_SPLIT = [
 export const EVENT_ANGLES = {
   title: 'Three angles we plan for',
   items: [
-    { name: 'First reactions', body: 'People meet what you launched, try it in their hands and ask the honest questions.' },
+    { name: 'First reactions', body: 'People meet what you launched, try it in their hands and ask the questions they came with.' },
     { name: 'Experts and regulars', body: 'Speakers, makers and regulars say what they think of your category, in a room where their view carries weight.' },
-    { name: 'The community', body: 'Who turned up, and why they came. Put enough of them together and the crowd becomes the story.' },
+    { name: 'The community', body: 'People say why they turned up. Put enough of them together and the crowd becomes the story.' },
   ],
 };
 
@@ -122,13 +122,13 @@ export const EVENT_BRANDS = ['Rode', 'Ansh Mehra', '8Club'];
  */
 export const EVENT_CASES: { title: string; lead: string; items: FormatCase[] } = {
   title: "Events we've filmed",
-  lead: 'What we filmed, and why the format suits that kind of event.',
+  lead: 'Each card shows what we filmed and why the event suits the format.',
   items: [
     {
       brand: 'Rode',
       meta: 'Launch event',
       filmed: 'People on the floor at a Rode launch, in one short video.',
-      why: 'A launch puts the product and curious people in the same room.',
+      why: 'A launch brings the product and curious people together.',
       match: { brand: 'Rode', titles: ['rode launch', 'launch'] },
     },
     {
@@ -153,8 +153,8 @@ export const EVENT_MEASURE: FormatMeasureCopy = {
   title: 'How to tell if an event video worked',
   lead: "Agree what you'll look at before the day. Then judge the videos on attention first.",
   rows: [
-    { q: 'Did people stop?', body: 'Open on a real answer, not on a logo card.', look: 'Views past the first few seconds, and average watch time.' },
-    { q: 'Did they get it?', body: 'What you made, who was there and why it matters, in one short video.', look: 'How many watched to the end, plus saves, shares and comments.' },
+    { q: 'Did people stop?', body: 'Start on a person answering. A logo card can come later.', look: 'Views past the first few seconds, and average watch time.' },
+    { q: 'Did they get it?', body: 'One short video should show what you made, who came and why it matters.', look: 'How many watched to the end, plus saves, shares and comments.' },
     { q: 'Did they take a next step?', body: 'End on one next step: the product, a sign-up or your next event.', look: 'Link clicks and sign-ups over a few weeks, next to your other content.' },
   ],
   caveat: "These numbers show attention and interest. On their own they can't show that an event paid for itself, and we never promise views or sales.",
@@ -165,31 +165,31 @@ export const EVENT_MEASURE: FormatMeasureCopy = {
 /** FMT-R7: how a retail video opens, and the line for brands that sell in several places. (gate) The 1.7-second figure stays on /why-voxpop, Home and
  *  How we work; here the opening is said as a general claim about the format, with no figure. */
 export const RETAIL_LINES = {
-  opening: 'Each video opens on the first try, not on a logo card: a real reaction is what makes people stop.',
+  opening: "Each video opens on someone's first try, because a stranger's reaction is what makes people stop.",
   places: "Sell in more than one place? Tell us in the brief, and we'll plan which video ends where.",
 };
 
 /** FMT-R3: from brief to shelf. Step 2 is the old "Category questions" card's line, moved here unchanged. No campaign guidance per shop: (founder answers
  *  2026-12-01, "only videos") we make and deliver the videos, and your team or agency runs any ads, which step 4 now says. */
 export const RETAIL_STEPS: FormatStepsCopy = {
-  title: 'From brief to shelf',
+  title: 'How a retail shoot works',
   lead: 'We plan every video around where people can buy what you make.',
   items: [
-    { name: 'Your products and shops', body: "What you sell, where it's sold and who buys it. It all goes in the brief." },
+    { name: 'Tell us where you sell', body: "Put what you sell, where it's sold and who buys it in the brief." },
     { name: 'Plan the questions', body: 'Questions about the category come first, so the product arrives as the answer.' },
-    { name: 'Film the first try', body: 'On the street, where people first meet the product.' },
-    { name: 'End on where to buy', body: `Vertical videos for Reels and Shorts, each closing on the place you name in the brief. ${FACTS.whoRunsAds}` },
+    { name: 'Film the first try', body: 'We film people trying it on the street.' },
+    { name: 'End on where to buy', body: `Each vertical video for Reels and Shorts closes on the place you name in the brief. ${FACTS.whoRunsAds}` },
   ],
 };
 
 /** FMT-R6: why each product brand suits the format, by case-study slug. "What we filmed" is the case study's own summary (lib/caseStudies.ts). */
 export const RETAIL_CASES = {
   title: "Product brands we've filmed",
-  lead: 'Three case studies, with what we filmed and why it suits the format. No sales figures: those belong to the brand.',
+  lead: 'Three case studies show what we filmed and why each suits the format. We leave sales figures to the brand.',
   slugs: ['waxys', 'breadberry', 'clotrio'],
   why: {
     waxys: "A scent is hard to show on a screen, so a stranger's guess does the showing.",
-    breadberry: 'Taste is personal, and a blindfold keeps the first reaction honest.',
+    breadberry: 'Taste is personal, and a blindfold leaves only the taste to judge.',
     clotrio: 'Everyone has a small clothing annoyance, so people answer fast and others nod along.',
   } as Record<string, string>,
 };
@@ -203,5 +203,5 @@ export const RETAIL_MEASURE: FormatMeasureCopy = {
     { q: 'Did they go looking?', body: 'A clear ending gives people somewhere to go.', look: 'Clicks to your product page, marketplace listing or store finder, and searches for your brand name.' },
     { q: 'Did sales move?', body: 'Only a fair comparison can tell.', look: "Sales where the videos ran against similar places where they didn't. It needs enough stores and enough time." },
   ],
-  caveat: 'A click shows interest, not a visit to a shop. Only a fair comparison can show a lift in sales, and we never promise one.',
+  caveat: "A click shows interest, but it can't prove that someone went to a shop. We never promise a lift in sales.",
 };

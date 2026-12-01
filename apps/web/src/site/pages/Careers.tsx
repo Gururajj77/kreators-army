@@ -10,10 +10,10 @@ import { useLineOnView } from './FormatPage';
 
 /** What each role does, in the words the site already uses for those stages of a shoot. */
 const ROLE_BODY: Record<CastId, string> = {
-  bolu: "Take the mic to the street and get real people answering on camera. You'll hear 'no' a lot. Good anchors smile and ask the next person.",
-  tiko: 'Go out with the anchors and capture real reactions, picture and sound.',
+  bolu: "Take the mic to the street and get strangers answering on camera. You'll hear 'no' a lot. Good anchors smile and ask the next person.",
+  tiko: "Go out with the anchors and capture people's reactions in clear picture and sound.",
   gola: 'Turn the best reactions into short videos for Reels and Shorts.',
-  sochu: 'Write simple, sharp questions that get honest answers.',
+  sochu: 'Write simple, sharp questions that strangers want to answer.',
 };
 
 const mailto = (subject: string) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
@@ -61,7 +61,7 @@ export default function Careers() {
   const cast = useLineOnView('careers.hero', bolu, hero, 900);
   return (
     <>
-      <Seo title="Careers" description="Work on real street interviews with Kreators.Army. Take the mic, film real reactions, cut short videos or plan the questions. Send us your work." />
+      <Seo title="Careers" description="Work on street interviews with Kreators.Army in Bengaluru. Take the mic, film strangers' reactions, cut short videos or plan the questions. Send us your work." />
 
       <section className="page-hero cr-hero" data-align="left">
         <div className="ground" aria-hidden />
@@ -73,7 +73,7 @@ export default function Careers() {
                 Talk to <span className="g-word">strangers</span> for a living
               </>
             }
-            lead="We're a team of creative people in Bengaluru. We take the conversation to the street, in English, Hindi or Hinglish, and turn real reactions into videos people actually watch."
+            lead="We're a team of creative people in Bengaluru. We take conversations to the street in English, Hindi or Hinglish, and turn what strangers say into short videos for brands."
           />
           <Character ref={bolu} who="bolu" size="clamp(112px, 30vw, 150px)" prop expression="talking" className="cr-hero-bolu">
             <CastBubble {...cast.bubble('careers.hero')} side="end" />

@@ -25,7 +25,7 @@ const content = FORMATS.events;
 const NEXT = [
   { to: '/pricing', label: 'See packages and pricing' },
   { to: '/trial', label: 'How the trial works' },
-  { to: '/blog/vox-pop-for-b2b-brands', label: 'Guide: Vox pop for B2B and SaaS' },
+  { to: '/blog/vox-pop-for-b2b-brands', label: 'Vox pop for B2B and SaaS' },
 ];
 
 const CUES = [

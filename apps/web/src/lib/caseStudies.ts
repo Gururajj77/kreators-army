@@ -79,13 +79,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: '36 to 84 seconds, most about a minute',
     headline: ['66 street videos about ', 'what things are worth'],
     summary: 'Guess the price, sell it to win, money talk and hot takes, for a marketplace of pre-owned things.',
-    why: 'A price guess turns every viewer into a player. They guess along, then stay for the reveal.',
+    why: 'A price guess turns every viewer into a player: you guess along, then stay for the reveal.',
     description: 'CircleStore case study: 66 vox pop street videos for a pre-owned marketplace. Guess the price, sell it to win, money talk and hot takes.',
     brandLine:
-      'CircleStore is a Bengaluru marketplace for pre-owned goods. People list things they no longer use, buyers make offers, and Circle picks up, checks and delivers each item.',
+      'CircleStore is a Bengaluru marketplace for pre-owned goods. You list things you no longer use, buyers make offers, and Circle picks up, checks and delivers each item.',
     topics: [
       'Buying and selling used things',
-      'What a listed item really costs: phones, laptops, watches, bags, furniture and appliances',
+      'What a listed item sells for: phones, laptops, watches, bags, furniture and appliances',
       'Money habits, being broke and what it costs to live',
       'Home and belonging',
       'Buying and selling at Diwali',
@@ -93,13 +93,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     mechanisms: ['Guessing and reveals', 'A/B comparisons', 'Challenges', 'Personal experiences', 'Debates and opposing opinions', 'Different follow-up structures'],
     formats: [
-      { name: 'Guess the price', body: 'People see a real listing and guess what it sells for. Then the price shows up.' },
+      { name: 'Guess the price', body: 'People see an item listed on the marketplace and guess what it sells for. Then the price shows up.' },
       { name: 'Sell it to win', body: 'People pitch something they own, on the spot.' },
-      { name: 'This or that', body: 'A Goa trip or a new phone? Branded or unbranded?' },
-      { name: 'Money talk', body: 'Money habits, being broke, and what it takes to live.' },
-      { name: 'Hot takes', body: 'Is the iPhone overhyped? What counts as a red flag?' },
-      { name: 'A home series', body: 'Feeling at home, the things we carry, and the third place.' },
-      { name: 'Rapid fire', body: 'Lots of short questions in one video.' },
+      { name: 'This or that', body: 'People answer "A Goa trip or a new phone?" and "Branded or unbranded?"' },
+      { name: 'Money talk', body: 'People talk about money habits, being broke and what it takes to live.' },
+      { name: 'Hot takes', body: 'Quick opinions on questions like "Is the iPhone overhyped?" and "What counts as a red flag?"' },
+      { name: 'A home series', body: 'Videos on feeling at home, the things we carry and the third place.' },
+      { name: 'Rapid fire', body: 'We ask lots of short questions in one video.' },
     ],
     made: '66 vertical videos for Instagram, in batches from March to November 2026. Most run about a minute.',
     examples: [
@@ -119,15 +119,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: '49 seconds to about two and a half minutes',
     headline: ['12 street videos about energy, focus and ', 'the crash'],
     summary: 'Highs and crashes, tongue twisters in Hindi and English, and bets people win or lose, all from one batch.',
-    why: 'A tongue twister or a bet is a tiny contest, and people watch to see who wins.',
+    why: 'A tongue twister or a bet is a tiny contest, and you watch to see who wins.',
     description: 'Hackdaily case study: 12 vox pop street videos about energy, focus and the crash, with tongue twisters, guesses and bets. Watch them here.',
     brandLine: 'Hackdaily sells single-serve wellness sachets. One of them is a powder that melts on your tongue.',
     topics: ['Energy, focus and the crash after a high', 'Tongue twisters in Hindi and English', 'Guesses and bets'],
     mechanisms: ['Challenges', 'Guessing and reveals', 'A/B comparisons', 'Personal experiences', 'Humour and playful interactions'],
     formats: [
       { name: 'High vs crash', body: 'People talk about their energy highs and the crash that comes after.' },
-      { name: 'Tongue twisters', body: 'In Hindi and in English, said fast on the street.' },
-      { name: 'Guesses and bets', body: 'Someone guesses it exactly. Someone loses the bet.' },
+      { name: 'Tongue twisters', body: 'People try them fast on the street, in Hindi and in English.' },
+      { name: 'Guesses and bets', body: 'One person guesses it exactly, and another loses the bet.' },
       { name: 'Playful questions', body: 'A video made only of questions, and "Do I look like I know?"' },
     ],
     made: '12 vertical videos for Instagram, all from one batch. They run from under a minute to about two and a half minutes.',
@@ -155,8 +155,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     mechanisms: ['Guessing and reveals', 'Personal experiences', 'Product reactions'],
     formats: [
       { name: 'Smell it and guess', body: 'People smell a scent and guess what it is.' },
-      { name: 'Memory questions', body: 'What does this smell remind you of?' },
-      { name: 'Scent and dating', body: 'Smells on a date, and the turn-offs.' },
+      { name: 'Memory questions', body: 'We ask people "What does this smell remind you of?"' },
+      { name: 'Scent and dating', body: 'People talk about smells on a date, and the turn-offs.' },
       { name: 'Home and routine', body: 'How a home should smell, and how people unwind.' },
     ],
     made: '6 vertical videos for Instagram, all from one batch. They run from about half a minute to a minute and a quarter.',
@@ -184,7 +184,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     mechanisms: ['Product reactions', 'Guessing and reveals', 'A/B comparisons'],
     formats: [
       { name: 'Blindfold tasting', body: 'A bun, milk bread and wheat bread, tasted blind.' },
-      { name: 'This or that', body: 'Salt or sweet?' },
+      { name: 'This or that', body: 'People choose between salt and sweet.' },
       { name: 'Product questions', body: 'The square slice, and what goes into bread.' },
     ],
     made: '6 vertical videos for Instagram, all from one batch. They run from under a minute to about a minute and a half.',
@@ -236,7 +236,7 @@ export const CASE_STUDY_VIDEOS = CASE_STUDIES.reduce((n, c) => n + c.videos, 0);
 /** The index page's words, shared with llms.txt and the JSON-LD. */
 export const CASE_STUDIES_PAGE = {
   title: 'Vox pop case studies',
-  description: `${CASE_STUDIES.length} brands and ${CASE_STUDY_VIDEOS} street-interview videos: who each brand is, what we made, the formats we used, and the videos to watch.`,
+  description: `Vox pop case studies from ${CASE_STUDIES.length} brands and ${CASE_STUDY_VIDEOS} street-interview videos. Each shows who the brand is, what we made and the formats we used.`,
 };
 
 /** A length in seconds as an ISO 8601 duration, for the JSON-LD: 84 → PT1M24S. */

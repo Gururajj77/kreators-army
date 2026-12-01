@@ -1009,7 +1009,7 @@ export function VideoLibrary() {
     <>
       <Seo
         title="Vox pop video examples for D2C brands"
-        description="Vox pop examples from Kreators.Army: street interviews, product tests, guessing games and event videos made for real brands. Filter by brand and play any video."
+        description="Vox pop examples from Kreators.Army: street interviews, product tests, guessing games and event videos made for brands. Filter by brand and play any video."
       />
 
       <header className="lib-head">

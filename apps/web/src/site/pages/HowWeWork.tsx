@@ -45,7 +45,7 @@ function GuideLink({ guide }: { guide: (typeof GUIDES)[keyof typeof GUIDES] }) {
   return (
     <p className="tr-links hww-guide">
       <Link to={`/blog/${guide.slug}`} className="tr-link">
-        Guide: {guide.title}
+        {guide.title}
         <ArrowRight className="size-4" aria-hidden />
       </Link>
     </p>
@@ -108,19 +108,19 @@ function TheIdea() {
     <Chapter n={1} title="What we control, and what we don't">
       <ControlSplit
         className="hww-split"
-        foot="Our job is to set up the best conditions for great reactions. Then we find the strongest moments and build the edit around them."
+        foot="Our job is to set up the best conditions for great reactions. Then we find the strongest moments and build your edit around them."
       />
       {/* (growth3 CORE-19) One interaction, walked through: no studio, no actors, the reaction caught as it happens. Never a promise of a change of mind. */}
       <div className="hww-sub">
         <h3 className="h3">One interaction, start to finish</h3>
         <p className="hww-body">
-          No studio, no actors, no set. Our anchor stops someone on the street and asks the question. They owe your brand nothing, so they say what they
-          really think. When the idea calls for it, they try the product right there while the camera keeps rolling. We catch the first reaction, the
-          follow-up and the verdict as they&nbsp;happen.
+          Our anchor stops a passer-by on the street and asks the question. There's no studio or set, and nobody is an actor. They owe your brand nothing,
+          so they say what they think. When the idea calls for it, they try the product right there while the camera keeps rolling. We film the first
+          reaction, the follow-up and the verdict as they&nbsp;happen.
         </p>
       </div>
       <div className="hww-sub">
-        <h3 className="h3">The whole interaction counts</h3>
+        <h3 className="h3">What shapes each moment</h3>
         <div ref={chainBox} className="hww-chain" data-bubble-bounds="">
           <span className="hww-chain-tiko" aria-hidden>
             <Character ref={tiko} who="tiko" size="var(--hww-k-sm)" prop>
@@ -135,8 +135,8 @@ function TheIdea() {
           ))}
         </ul>
         <p className="hww-body">
-          The interviewer is free to follow a good answer and dig deeper. We work with real strangers, so we can't promise any one person will be funny,
-          moved or surprised. What we can do is create more chances for those moments to&nbsp;happen.
+          The interviewer is free to follow a good answer and dig deeper. But we can't promise that any one stranger will be funny, moved or surprised.
+          What we can do is give those moments more chances to&nbsp;happen.
         </p>
       </div>
     </Chapter>
@@ -154,11 +154,11 @@ function Variety() {
   const cast = useCastLine();
   useOnView(grid, 0.5, () => void sayPatiently(() => cast.say('hww.mechanisms', { by: sochu.current })), 200);
   return (
-    <Chapter n={2} band="alt" title="Variety without a new set every time">
+    <Chapter n={2} band="alt" title="How each video in a batch stays different">
       <div className="hww-lede-row" data-bubble-bounds="">
         <p className="hww-body">
-          In a batch of five videos, we take care not to repeat a question or setup. Each video gets its own mechanism, a different way to spark a reaction, so
-          each one feels new. The shoot stays quick, and the moments stay real.
+          In a batch of five videos, we take care not to repeat a question or setup. Each video gets its own mechanism, a different way to spark a reaction:
+          a price guess in one, a blind taste test in the next. The shoot stays quick, each video feels new and the answers stay unscripted.
         </p>
         <span className="hww-mech-sochu" aria-hidden>
           <Character ref={sochu} who="sochu" size="var(--hww-k)" expression="happy" prop>
@@ -170,13 +170,13 @@ function Variety() {
         {MECHANISMS.map((m, i) => (
           <MechanismCard key={m} as="li" name={m} tone={toneAt(i)} />
         ))}
-        <li className="hww-mechs-note">It's a far easier way to get variety than making every video its own shoot.</li>
+        <li className="hww-mechs-note">This gets you variety without a separate shoot for each video.</li>
       </ul>
 
       <PhoneMore title="One main job per video" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">
-          Got several products? We're happy to plan the batch across them. We suggest one main goal per video. Don't try to fit every product, feature and
-          call to action into one. A video might be built to:
+          Got several products? We're happy to plan the batch across them. Give each video one main goal, and don't squeeze each product, feature and call
+          to action into one. A video might be built to:
         </p>
         <ul className="hww-jobs">
           {VIDEO_JOBS.map((job, i) => {
@@ -213,34 +213,34 @@ const STREET: StreetTile[] = [
   {
     vignette: 'passerby',
     wide: true,
-    title: 'Natural, not a pitch',
-    body: "Vox pop should feel nothing like a scripted ad, so we keep each chat natural, loose and fun. Your product can be part of the talk, but we won't push a brand pitch onto a stranger. Your brand joins a good conversation. It's never an ad in disguise.",
+    title: 'It feels like a chat',
+    body: "Vox pop should feel nothing like a scripted ad, so we keep each chat loose and fun. Your product can come up, but we won't push a brand pitch onto a stranger. Your brand joins a good conversation, out in the open.",
   },
   {
     vignette: 'intro',
-    title: "Clear about who's asking",
-    body: "When our interviewer speaks for your brand, we say so. We agree how they introduce themselves before the shoot, so it's clear who they're speaking for.",
+    title: 'People know who is asking',
+    body: 'When our interviewer speaks for your brand, they say so. We agree before the shoot how they introduce themselves.',
   },
   {
     vignette: 'gift',
     who: 'bolu',
     line: 'hww.reason',
     title: 'A reason to stop',
-    body: "We stop people on the street, so a small thank-you helps them pause and spend time with us. It works best as something they can hold or use on the spot. It never decides what anyone says. It just means more people stop to talk. We agree the exact gift before the shoot.",
+    body: 'A small thank-you helps people on the street pause and spend a few minutes with us. Something they can hold or use on the spot works best. More people stop to talk, and the gift never decides what anyone says. We agree the exact gift with you before the shoot.',
   },
   {
     vignette: 'branch',
     who: 'bolu',
     line: 'hww.follow',
     title: 'Room to follow a good moment',
-    body: "Once we agree the goal and direction, our team needs some freedom on the ground. If a chat starts to work, the interviewer may follow it, ask more or change course. We'd rather follow a great moment than push someone back to a script.",
+    body: "Once we've agreed the goal and direction with you, our team needs some freedom on the ground. If a chat starts to work, the interviewer may follow it, ask more or change course. When a great moment shows up, we stay with it.",
   },
   {
     vignette: 'framing',
     who: 'tiko',
     line: 'hww.varied',
-    title: 'Professional, and varied',
-    body: 'We keep a pro standard for framing, sound, camera angle, light where we can, how people look, the background and the whole shot. We shoot in batches. The variety comes from new people, places, backdrops, framing, styles and mechanisms. If an idea truly needs a special place, costume, tent, big prop or custom setup, we agree it before the shoot so we can plan for it.',
+    title: 'Shot to a pro standard',
+    body: "You get a pro standard for framing, sound, camera angle, light where possible, how people look and the background. Videos are shot in batches, and the variety comes from new people, places, backdrops, framing, styles and mechanisms. Some ideas need a special place, a costume, a tent, a big prop or a custom setup. We agree those with you before the shoot, so there's time to plan.",
   },
 ];
 
@@ -322,7 +322,7 @@ function OnTheStreet() {
             </p>
           </div>
           <div className="plate hww-two-plate">
-            <h3 className="hww-two-title">Where, and in which language</h3>
+            <h3 className="hww-two-title">Where we shoot, and in what language</h3>
             <p>
               {FACTS.where} {FACTS.languages}
             </p>
@@ -339,10 +339,10 @@ function OnTheStreet() {
 /** (growth3 CORE-18) The four beats most edits follow. No timestamps: they differ from video to video. (gate) Not a rule for every video: the brief
  *  can ask for an organic cut that ends on the surprise, or a logo in shot, so the ask comes when the brief asks for it. */
 const BEATS = [
-  { name: 'Hook', line: 'The question, or a face mid-reaction, not a logo card.' },
-  { name: 'Hold', line: 'The answer builds: a follow-up, a guess, a second person who disagrees.' },
-  { name: 'Proof', line: "The moment that settles it, in the stranger's own words." },
-  { name: 'Ask', line: 'A clean close: what it is, and where to find it, when the brief asks for it.' },
+  { name: 'Hook', line: 'Open on the question or a face mid-reaction, before any logo.' },
+  { name: 'Hold', line: 'Let the answer build with a follow-up, a guess or a second person who disagrees.' },
+  { name: 'Proof', line: "Show the moment that settles it, in the stranger's own words." },
+  { name: 'Ask', line: 'Close on what it is and where to find it, when the brief asks for that.' },
 ];
 
 function InTheEdit() {
@@ -351,8 +351,8 @@ function InTheEdit() {
   return (
     <Chapter n={4} band="dark" title="As tight as the story allows">
       <p className="hww-body">
-        Every video is made for short-form feeds. But we won't force one fixed length if it cuts the context or the payoff that makes a moment work. The
-        goal isn't just shorter. It's as tight and gripping as the story allows.
+        Your videos are made for short-form feeds, so we cut each one as tight as we can. But we won't force a fixed length if that cuts the context or the payoff
+        that makes a moment&nbsp;work.
       </p>
       {/* (growth round 2) The first seconds, with a cited figure (CLAIMS.md N06). (growth3 CORE-18) The usual shape of an edit as four named beats:
           hook, hold, proof, ask. A general claim about the format (a stranger's reaction makes a strong opening), with no number of ours. (gate) The
@@ -363,7 +363,7 @@ function InTheEdit() {
           <a href={SOURCES.attention.url} target="_blank" rel="noreferrer" className="hww-cite">
             {SOURCES.attention.label}
           </a>
-          ). A real stranger's reaction makes a strong opening: nobody knows what they'll say, so people wait to hear it. Most edits follow
+          ). A stranger's reaction makes a strong opening, because nobody knows what they'll say and people wait to hear it. Most edits follow
           four&nbsp;beats.
         </p>
         <ol className="hww-beats" aria-label="The four beats of a video">
@@ -400,15 +400,13 @@ function InTheEdit() {
             <p>Anything that needs a whole new idea, format or setup, new footage or a reshoot.</p>
           </div>
         </div>
-        <p className="hww-line">
-          Please send feedback through one main contact. That way the team gets one clear direction, not several that clash.
-        </p>
+        <p className="hww-line">Send your feedback through one main contact, so the team gets one clear direction to work from.</p>
       </PhoneMore>
-      <PhoneMore title="One planned production cycle" titleClass="h3" bodyClass="hww-sub">
+      <PhoneMore title="Your batch follows one plan" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">
-          We make the agreed batch in one planned cycle, usually {BATCH_DAYS}. We don't change direction from one video to the next. We can share work at agreed check-ins, mostly
-          early on, while the batch keeps to its plan. Working this way is how we keep our prices where they are. At the end, we hand over the finished videos.{' '}
-          {FACTS.whoRunsAds}
+          We make the agreed batch in one planned cycle, usually {BATCH_DAYS}, and keep the same direction from one video to the next. At agreed check-ins,
+          mostly early on, we can share work while the batch keeps to its plan. Working this way keeps our prices where they are. At the end, you get the
+          finished videos, ready for your team to post.
         </p>
       </PhoneMore>
       <GuideLink guide={GUIDES.edit} />
@@ -474,12 +472,12 @@ function BeforeTheShoot() {
       <LockList />
       <Reveal className="hww-split-line">
         <p className="two-tone hww-two-tone">
-          <strong>You bring the goal, the facts about your product and the must-haves.</strong> We handle the creative side: ideas, questions, interactions and
+          <strong>You bring the goal, your product facts and the must-haves.</strong> We handle the creative side: the ideas, the questions, the interactions and
           what happens on the street.
         </p>
         <p className="hww-small">
-          Tell us why people hesitate to buy: the price, the ingredients, "does it work?". We build questions around those doubts and let real people answer
-          them. You give us the right context. You never have to manage each conversation.
+          Tell us why people hesitate to buy, whether it's the price, the ingredients or "does it work?". We build questions around those doubts and let
+          strangers answer them. You give us the context, and you never have to manage a single conversation.
         </p>
       </Reveal>
     </Chapter>
@@ -491,10 +489,10 @@ function BeforeTheShoot() {
 /** (growth3 CORE-20) Getting the most from a batch: advice on using the videos. (Founder answers 2026-12-01, "only videos") Your team or agency runs
  *  the ads, so the advice says who; we never claim to run them. */
 const USE: { Glyph: LucideIcon; lead: string; rest: string }[] = [
-  { Glyph: FlaskConical, lead: 'Test ideas, not tweaks.', rest: 'Put a guessing video against a debate, not two cuts of the same one.' },
+  { Glyph: FlaskConical, lead: 'Test different ideas.', rest: 'Put a guessing video up against a debate, instead of two cuts of the same one.' },
   { Glyph: Send, lead: 'Post them all,', rest: 'and have your team or agency run the ones people watch to the end as ads.' },
-  { Glyph: Layers, lead: 'Keep your other content going.', rest: 'Vox pop works alongside it, not instead of it.' },
-  { Glyph: MessageCircle, lead: 'Tell us what worked.', rest: 'Every batch shows us what to try next.' },
+  { Glyph: Layers, lead: 'Keep your other content going.', rest: 'Vox pop is meant to sit alongside it.' },
+  { Glyph: MessageCircle, lead: 'Tell us what worked.', rest: 'It helps us plan your next batch.' },
 ];
 
 /** (growth3 CORE-21) The questions buyers ask about the process, answered in place (content HWW_FAQ_SLUGS), single-open like /faq. */
@@ -528,13 +526,13 @@ const JUDGE: { Glyph: LucideIcon; text: string }[] = [
 
 function Results() {
   return (
-    <Chapter n={6} band="alt" title="What we can promise, and what we can't">
+    <Chapter n={6} band="alt" title="What you can expect, and what you can't">
       <p className="hww-body">
-        We shape every video to win attention, keep people watching and serve your goal. But how a video performs also depends on things outside the edit: the
+        We shape each video to win attention, keep people watching and serve your goal. But how a video performs also depends on things outside the edit: the
         platform, the audience, your account history, ad spend, the offer and how it gets shared.
       </p>
       <div className="plate hww-callout" data-tone="ink">
-        <p>We can't guarantee results. That covers views, virality, reach and engagement. It also covers sales, conversions, cost per customer and return on ad spend.</p>
+        <p>We can't guarantee views, virality, reach or engagement, and the same goes for sales, conversions, cost per customer and return on ad spend.</p>
       </div>
       <PhoneMore title="How to judge the videos" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">Judge a vox pop video on attention first, then on what people do over the next few weeks.</p>
@@ -549,11 +547,11 @@ function Results() {
           ))}
         </ul>
         <p className="hww-line">
-          Sales usually come from many touches, not one video. So compare the batch with your other content over a few weeks.{' '}
+          A sale usually takes many touches, so compare the batch with your other content over a few weeks.{' '}
           <Link to="/faq/do-you-guarantee-views">Why we never promise views</Link>
         </p>
       </PhoneMore>
-      <PhoneMore title="Getting the most from a batch" titleClass="h3" bodyClass="hww-sub">
+      <PhoneMore title="How to get the most from a batch" titleClass="h3" bodyClass="hww-sub">
         <ul className="hww-jobs hww-use">
           {USE.map(({ Glyph, lead, rest }, i) => (
             <Reveal key={lead} as="li" className="plate hww-job" i={i}>
@@ -567,19 +565,19 @@ function Results() {
           ))}
         </ul>
       </PhoneMore>
-      <PhoneMore title="What we do control: the creative system" titleClass="h3" bodyClass="hww-sub">
-        <CreativeLoop className="hww-loop" caption="Every batch shows us what works, and we bring it to the next one." />
+      <PhoneMore title="How each batch improves the next" titleClass="h3" bodyClass="hww-sub">
+        <CreativeLoop className="hww-loop" caption="What we learn from one batch goes into the next." />
       </PhoneMore>
       <PhoneMore title="What we've learned" titleClass="h3" bodyClass="hww-sub">
         <figure className="plate hww-quote" data-tone="sochu">
           <blockquote>
             <p>
-              Great vox pop doesn't come from asking more questions, or from making every video look totally different. It comes from a clear goal, the right
-              mechanism, good chats with real people, enough variety on the street and the best moments built into the&nbsp;edit.
+              Great vox pop comes from a clear goal, the right mechanism, good chats with strangers, enough variety on the street and the best moments built
+              into the edit. Asking more questions won't get you there, and neither will making each video look totally&nbsp;different.
             </p>
           </blockquote>
           <figcaption>
-            From working with brands such as Hackdaily, CircleStore and others across consumer categories. <Link to="/case-studies">Read the case studies</Link>
+            From our work with Hackdaily, CircleStore and other consumer brands. <Link to="/case-studies">Read the case studies</Link>
           </figcaption>
         </figure>
       </PhoneMore>
@@ -612,7 +610,7 @@ export default function HowWeWork() {
     <div className="hww">
       <Seo
         title="How we plan, shoot and edit vox pop videos"
-        description="How we plan, shoot and edit vox pop street interviews: real strangers who agree to be filmed, varied ideas, a tight edit, and what we can and can't promise."
+        description="How we plan, shoot and edit vox pop street interviews with strangers who agree to be filmed, and what we can and can't promise about results."
       />
       <section className="page-hero hww-hero" data-align="center">
         <div className="ground" aria-hidden />
@@ -621,10 +619,10 @@ export default function HowWeWork() {
             eyebrow="How we work"
             title={
               <>
-                We engineer the <span className="g-word">interaction</span>, not the outcome
+                We plan everything except the <span className="g-word">answers</span>
               </>
             }
-            lead="We make videos with real people, real chats and real reactions. The answers aren't scripted. That's the point. Our craft is in everything around them."
+            lead="We choose the question, who we ask, how each moment is set up and how it's cut. What people say isn't scripted, and that's the point."
             scrubLead
           >
             <PrimaryCta size="lg" />

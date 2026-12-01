@@ -5,7 +5,7 @@ const meta: PostMeta = {
   title: 'Where to post vox pop videos: a platform guide',
   metaTitle: 'Where to post vox pop videos | Kreators.Army',
   description:
-    'Where vox pops fit: Instagram Reels, YouTube Shorts, Facebook, Snapchat, LinkedIn and WhatsApp. Which answer to lead with, how to repurpose and when to boost.',
+    'Where to post vox pop videos on Instagram Reels, YouTube Shorts, Facebook, Snapchat, LinkedIn and WhatsApp, which answer to open with and when to boost.',
   primaryQuery: 'where to post vox pop videos',
   secondaryQueries: [
     'vox pop instagram reels',
@@ -17,7 +17,7 @@ const meta: PostMeta = {
   ],
   datePublished: '2026-11-11',
   dateModified: '2026-12-01',
-  readingMinutes: 30,
+  readingMinutes: 29,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

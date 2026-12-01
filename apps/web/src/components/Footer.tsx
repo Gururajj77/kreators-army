@@ -34,7 +34,7 @@ const CAST_SIZE = 'var(--ft-cast)';
 
 const GLANCE_MS = 1800;
 
-/** (founder answer 15) The sister brand, named above the contacts. BrandingBum, in the bottom bar, is the only parent line. */
+/** (founder 2026-12-01) "Part of Kreators.App", named above the contacts (it was "Sister brand" from founder answer 15). BrandingBum, in the bottom bar, owns both. */
 const PARENT = { name: 'Kreators.App', url: 'https://kreators.app' } as const;
 
 const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
@@ -351,10 +351,10 @@ export function Footer() {
           <div className="ft-top">
             <div className="ft-lead">
               <div className="ft-reach">
-                {/* The sister brand first (round 13; founder answer 15 made it a sister, not a parent): its mark and its name, one link to it. */}
+                {/* Kreators.App first (round 13; founder 2026-12-01: "part of", no longer "sister brand"): its mark and its name, one link to it. */}
                 <a className="ft-link ft-parent" href={PARENT.url} target="_blank" rel="noopener">
                   <img className="ft-parent-logo" src="/logos/kreators-app.svg" alt="" width={22} height={22} decoding="async" />
-                  Sister brand: {PARENT.name}
+                  Part of {PARENT.name}
                 </a>
                 <ul className="ft-contacts">
                   <li>

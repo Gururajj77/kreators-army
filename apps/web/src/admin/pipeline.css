@@ -102,9 +102,20 @@
     }
   }
 
-  /* (enq) Archive or Unarchive, then Delete: kept together at the end of the detail's actions. When they wrap to a line of their own (a New
-     enquiry, with "Mark as contacted"), they line up at the end under the Stage menu instead of sitting alone at the start. On a line they
-     share, .adm-grow takes the free space first, so the auto margin adds nothing. Phones keep every row at the start. */
+  /* (founder 2026-12-01) Archive or Unarchive, then Delete: at the top right of the detail, beside the name and its chips, so the actions row
+     (Reply, WhatsApp, Mark as contacted, Stage) never wraps around them. On a narrow pane they drop under the name and stay at the right. */
+  .adm-lead-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 16px;
+  }
+
+  .adm-lead-top > .adm-lead-titles {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
   .adm-lead-keep {
     display: inline-flex;
     flex-wrap: wrap;
@@ -113,11 +124,40 @@
     margin-inline-start: auto;
   }
 
-  /* (enq) Several at once: "Select" above the list, then a check on each row and the bar (the Videos bulk bar's look). */
-  .adm-enq-listbar {
+  /* (founder 2026-12-01) The stage tabs (New, Contacted, Qualified …) stretch across the whole line, each tab growing evenly. They never shrink
+     below their label, so on a narrow screen the bar still scrolls sideways. */
+  .adm-stage-tabs {
     display: flex;
-    justify-content: flex-end;
-    min-height: 36px;
+    width: 100%;
+  }
+
+  .adm-stage-tabs > .tab-opt {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+
+  /* (founder 2026-12-01) The filter line under the stage tabs, in this order: Select, All · Complete · Partial, the search (which takes the free
+     space), then All · Trial briefs · Questions at the right edge. Select turns on a check per row and the bar above the list (the Videos bulk
+     bar's look); pressed again, it leaves Select mode. */
+  .adm-enq-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    width: 100%;
+  }
+
+  .adm-enq-filters > .adm-search-sm {
+    flex: 1 1 180px;
+  }
+
+  .adm-enq-filters > .adm-kind {
+    margin-inline-start: auto;
+  }
+
+  .adm-enq-select[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
   }
 
   .adm-enq-bulk .adm-bulk-sel {
@@ -636,8 +676,11 @@
       flex: 1 1 auto;
     }
 
-    .adm-lead-keep {
-      margin-inline-start: 0;
+    /* On a phone: Select and All · Complete · Partial share the first line, then the search, then All · Trial briefs · Questions (each full width). */
+    .adm-enq-filters > .adm-done {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
     }
 
     .adm-won {
@@ -672,14 +715,9 @@
     }
   }
 
-  /* ---------- (alerts) Email alerts: a one-line disclosure under the pipeline summary ---------- */
+  /* ---------- (alerts) Email alerts: (founder 2026-12-01) a button in the header, left of Export CSV, opening a small panel below it ---------- */
   .adm-alerts {
-    justify-self: start;
-    width: min(100%, 560px);
-    padding: 0 16px;
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: var(--plate-edge);
+    position: relative;
     font-size: 14px;
     line-height: 20px;
   }
@@ -687,12 +725,17 @@
   .adm-alerts summary {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 40px;
-    padding: 8px 0;
+    gap: 8px;
+    width: max-content;
+    min-height: 44px;
+    padding: 0 14px 0 16px;
+    border-radius: var(--btn-r-sm);
+    background: var(--surface);
+    box-shadow: var(--plate-edge);
     cursor: pointer;
     font-weight: 600;
     list-style: none;
+    white-space: nowrap;
   }
 
   .adm-alerts summary::-webkit-details-marker {
@@ -710,9 +753,19 @@
   }
 
   .adm-alerts-body {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    right: 0;
     display: grid;
     gap: 10px;
-    padding: 0 0 14px;
+    width: min(400px, calc(100vw - 32px));
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--surface-5);
+    box-shadow:
+      var(--shadow-5),
+      0 0 0 0.5px var(--line);
   }
 
   .adm-alerts-actions {
@@ -757,9 +810,45 @@
     }
   }
 
-  @media (max-width: 734px), (pointer: coarse) {
-    .adm-alerts summary {
-      min-height: 44px;
+  /* On a phone the header's buttons wrap, so the panel opens in place under its button, across the whole line. (founder 2026-12-01) Email
+     alerts and Export CSV share the first row and fill it together; Add enquiry takes the whole row under them. If the two can't fit side by
+     side (a long alerts status), each takes a whole row. */
+  @media (max-width: 734px) {
+    .adm-enq .adm-head-actions {
+      width: 100%;
+    }
+
+    .adm-enq .adm-head-actions > .adm-alerts,
+    .adm-enq .adm-head-actions > [data-csv] {
+      flex: 1 1 auto;
+    }
+
+    .adm-enq .adm-head-actions > [data-csv],
+    .adm-enq .adm-head-actions > [data-add-enquiry-open] {
+      justify-content: center;
+    }
+
+    .adm-enq .adm-head-actions > [data-add-enquiry-open] {
+      flex: 1 1 100%;
+    }
+
+    .adm-enq .adm-head-actions .adm-alerts summary {
+      width: auto;
+      justify-content: center;
+    }
+
+    .adm-enq .adm-head-actions .adm-alerts-chev {
+      margin-left: 0;
+    }
+
+    .adm-alerts[open] {
+      flex-basis: 100%;
+    }
+
+    .adm-alerts-body {
+      position: static;
+      width: auto;
+      margin-top: 8px;
     }
   }
 }

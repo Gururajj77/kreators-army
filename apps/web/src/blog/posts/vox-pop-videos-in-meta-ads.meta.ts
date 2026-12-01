@@ -5,7 +5,7 @@ const meta: PostMeta = {
   title: 'How to use vox pop videos in Meta ads',
   metaTitle: 'How to use vox pop videos in Meta ads | Kreators.Army',
   description:
-    'How to run vox pop street interview videos as Meta ads: cut an ad from a reaction, set up a fair test, give it time, judge attention first and grow the idea.',
+    'Run vox pop street interview videos as Meta ads. Cut the ad from a reaction, test ideas fairly, judge attention before sales and make more of what works.',
   primaryQuery: 'vox pop videos in meta ads',
   secondaryQueries: [
     'vox pop ads facebook',

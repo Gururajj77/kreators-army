@@ -296,28 +296,45 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
         <ArrowLeft className="size-4" aria-hidden /> All enquiries
       </Link>
       <header className="adm-lead-head">
-        <div className="adm-lead-titles">
-          <h2 id={headId} className="adm-lead-title">
-            {lead.name || 'No name'}
-          </h2>
-          <p className="adm-lead-meta">
-            <StatusChip tone={trial ? 'blue' : 'grey'}>{trial ? 'Trial brief' : 'Question'}</StatusChip>
-            <StatusChip tone={stageTone(lead.stage)}>{LEAD_STAGE_LABELS[lead.stage]}</StatusChip>
-            {lead.source !== 'form' && <StatusChip tone="grey">Added by hand · {LEAD_SOURCE_LABELS[lead.source]}</StatusChip>}
-            {partial ? (
-              <>
-                <StatusChip tone="amber">{stopLabel(lead)}</StatusChip>
-                <span title={exactTime(lead.updatedAt ?? lead.createdAt)}>Not sent · last saved {relativeTime(lead.updatedAt ?? lead.createdAt)}</span>
-              </>
+        {/* (founder 2026-12-01) Archive and Delete sit at the top right, beside the name, so the actions row never wraps around them. */}
+        <div className="adm-lead-top">
+          <div className="adm-lead-titles">
+            <h2 id={headId} className="adm-lead-title">
+              {lead.name || 'No name'}
+            </h2>
+            <p className="adm-lead-meta">
+              <StatusChip tone={trial ? 'blue' : 'grey'}>{trial ? 'Trial brief' : 'Question'}</StatusChip>
+              <StatusChip tone={stageTone(lead.stage)}>{LEAD_STAGE_LABELS[lead.stage]}</StatusChip>
+              {lead.source !== 'form' && <StatusChip tone="grey">Added by hand · {LEAD_SOURCE_LABELS[lead.source]}</StatusChip>}
+              {partial ? (
+                <>
+                  <StatusChip tone="amber">{stopLabel(lead)}</StatusChip>
+                  <span title={exactTime(lead.updatedAt ?? lead.createdAt)}>Not sent · last saved {relativeTime(lead.updatedAt ?? lead.createdAt)}</span>
+                </>
+              ) : (
+                <span title={exactTime(lead.createdAt)}>Received {relativeTime(lead.createdAt)}</span>
+              )}
+              {lead.contactedAt && (
+                <span title={exactTime(lead.contactedAt)} data-contacted-at>
+                  · First contacted {relativeTime(lead.contactedAt)}
+                </span>
+              )}
+            </p>
+          </div>
+          <span className="adm-lead-keep">
+            {archived ? (
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move(unarchiveStageFor(lead), 'unarchive')} disabled={!!moving} data-lead-unarchive>
+                <ArchiveRestore className="size-4" aria-hidden /> Unarchive
+              </button>
             ) : (
-              <span title={exactTime(lead.createdAt)}>Received {relativeTime(lead.createdAt)}</span>
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move('archived')} disabled={!!moving} data-lead-archive>
+                <Archive className="size-4" aria-hidden /> Archive
+              </button>
             )}
-            {lead.contactedAt && (
-              <span title={exactTime(lead.contactedAt)} data-contacted-at>
-                · First contacted {relativeTime(lead.contactedAt)}
-              </span>
-            )}
-          </p>
+            <button type="button" className="btn btn-sm btn-ghost" data-intent="danger" onClick={() => setConfirmDelete(true)} data-lead-delete>
+              <Trash2 className="size-4" aria-hidden /> Delete
+            </button>
+          </span>
         </div>
         <dl className="adm-lead-contact">
           <div>
@@ -394,20 +411,6 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
               ))}
             </select>
           </span>
-        </span>
-        <span className="adm-lead-keep">
-          {archived ? (
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move(unarchiveStageFor(lead), 'unarchive')} disabled={!!moving} data-lead-unarchive>
-              <ArchiveRestore className="size-4" aria-hidden /> Unarchive
-            </button>
-          ) : (
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move('archived')} disabled={!!moving} data-lead-archive>
-              <Archive className="size-4" aria-hidden /> Archive
-            </button>
-          )}
-          <button type="button" className="btn btn-sm btn-ghost" data-intent="danger" onClick={() => setConfirmDelete(true)} data-lead-delete>
-            <Trash2 className="size-4" aria-hidden /> Delete
-          </button>
         </span>
       </div>
 

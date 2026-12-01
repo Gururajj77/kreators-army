@@ -2,10 +2,10 @@ import type { PostMeta } from '../types';
 
 const meta: PostMeta = {
   slug: 'vox-pop-glossary',
-  title: 'Vox pop glossary: 70 street interview terms explained',
-  metaTitle: 'Vox pop glossary: 70 terms explained | Kreators.Army',
+  title: 'A vox pop glossary of 70 street interview terms',
+  metaTitle: 'Vox pop glossary: 70 street interview terms | Kreators.Army',
   description:
-    'Seventy vox pop and street interview terms in plain English: b-roll, lav mic, cold open, MoFu, release form, the two-answer rule, ECHO, FAULT line and more.',
+    'Seventy vox pop and street interview terms you\'ll hear on a shoot, from b-roll, the lav mic and the cold open to MoFu, release forms and the two-answer rule.',
   primaryQuery: 'vox pop glossary',
   secondaryQueries: [
     'vox pop terms',

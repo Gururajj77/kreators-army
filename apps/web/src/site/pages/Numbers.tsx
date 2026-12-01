@@ -178,7 +178,7 @@ export default function Numbers() {
               </>
             }
           />
-          <p className="lead nb-top-lead">The reach behind our past work{named ? ', and our top videos, ranked by views' : ''}.</p>
+          <p className="lead nb-top-lead">These figures come from our past work{named ? ', and our top videos are ranked by views below' : ''}.</p>
         </div>
       </section>
 
@@ -253,7 +253,7 @@ export default function Numbers() {
       {ranked.length > 0 && (
         <section className="section">
           <div className="wrap nb-rank-in">
-            <SectionHead center={false} title="Video by video" lead={`A selection of our videos, ranked by views. A sample of the work, not the whole ${views ? `${views.end}${views.suffix}` : '100M+'}.`} />
+            <SectionHead center={false} title="Video by video" lead={`A selection of our videos, ranked by views. It's only a sample of the work behind the ${views ? `${views.end}${views.suffix}` : '100M+'} figure.`} />
             <Ranking ranked={ranked} />
           </div>
         </section>

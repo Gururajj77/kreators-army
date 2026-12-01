@@ -12,7 +12,7 @@ import { RETAIL_CASES, RETAIL_LINES, RETAIL_MEASURE, RETAIL_STEPS, type FormatCa
 
 // A real shelf: three bays, with reels of different heights standing on one plank, and a label hanging off the edge of each bay.
 // (growth3 B-FMT, 2026-12-01) Their retail page's order, our facts: the shelf now carries the three jobs of a retail video (know it on sight, the
-// first try, where to buy it), then why, from brief to shelf in four steps, three case-study cards, how to tell if it's working, ideas and six
+// first try, where to buy it), then why, how a retail shoot works in four steps, three case-study cards, how to tell if it's working, ideas and six
 // questions. Copy: lib/content.ts FORMATS and FAQS, and formatCopy.ts for this page's blocks. No retailer names, no sales figures, none of
 // their numbers.
 
@@ -23,7 +23,7 @@ const content = FORMATS.retail;
 const NEXT = [
   { to: '/pricing', label: 'See packages and pricing' },
   { to: '/trial', label: 'How the trial works' },
-  { to: '/blog/street-interview-marketing-playbooks', label: 'Guide: 10 street interview playbooks' },
+  { to: '/blog/street-interview-marketing-playbooks', label: '10 street interview playbooks' },
 ];
 
 /** (founder answer 17; growth3 FMT-R6) The product brands' case studies (lib/caseStudies.ts) as cards: "What we filmed" is each one's own summary,

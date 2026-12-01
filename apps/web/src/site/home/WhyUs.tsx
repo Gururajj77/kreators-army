@@ -5,7 +5,6 @@ import { Character, type CastId, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { Reveal, RollNumber, SectionHead, Tile } from '../../components/ui';
 import { ARMY_SENTENCE, AUDIENCE_STAGES, CAST, SITE, SOURCES, TEAM, castById, type CastLineKey } from '../../lib/content';
-import { useVideos } from '../../lib/queries';
 import { ArmySentence } from './ArmySentence';
 import { railStop, usePhone } from './phone';
 
@@ -13,8 +12,8 @@ import { railStop, usePhone } from './phone';
 // sentence stage (M2) when ARMY_SENTENCE is set, then the Meet the Army bento (id="features"): the copy tile, four army tiles (pointer toys, out of
 // the tab order: A11Y-03), the team figures, and the mascots note under it.
 
-const LEDE_INK = 'We build videos around real reactions.';
-const LEDE_REST = 'Real strangers, never AI or paid actors. Natural chats, made for the feed. Planned to grab attention and hold it, never scripted.';
+const LEDE_INK = 'People trust other people, so we film real strangers, never AI or paid actors.';
+const LEDE_REST = 'We plan each chat to grab attention, but nobody gets a script.';
 
 /** The statement's words for the scrub, numbered across both tones so the whole sentence brightens in one reading order. */
 function Lede() {
@@ -149,16 +148,14 @@ const MASCOTS = CAST.map((c) => c.name)
   .replace(/, ([^,]*)$/, ' and $1');
 
 export function WhyUs() {
-  // (KA-38) A checkable line instead of a vague one: the live count, or no number while the library loads.
-  const { data: videos } = useVideos();
-  const count = videos?.length;
+  // (founder 2026-12-01) No live video count on Home: the count belongs only in the library.
   return (
     <section id="about" className="band-alt why-section">
       <div className="section">
         <div className="wrap">
           {/* (KA-38) The statement is the paragraph under the H2, set as before (home.css .why-head). (growth3 CORE-04) The H2 is the band's line,
               and the section's old name is its eyebrow. The title is not a string, so the scrub leaves it whole. */}
-          <SectionHead className="why-head" center={false} eyebrow={<>Why vox pop with {SITE.name}</>} title={<>People trust people. So we film people.</>} lead={<Lede />} scrub />
+          <SectionHead className="why-head" center={false} eyebrow={<>Why vox pop with {SITE.name}</>} title={<>Why we film strangers</>} lead={<Lede />} scrub />
           <Stages />
         </div>
 
@@ -171,14 +168,13 @@ export function WhyUs() {
               <Tile className="h-full">
                 <div className="why-copy">
                   <span className="eyebrow">Meet the Army</span>
-                  <h3 className="why-copy-title">One team, from the question to the final cut</h3>
+                  <h3 className="why-copy-title">The same team from question to final cut</h3>
                   <p className="why-copy-body">
-                    Scripted creator videos are starting to look the same. No two street answers are the same. We take your question to real people and film how they react to
-                    what you sell.
+                    Scripted creator videos all start to look alike. No two strangers answer the same way, so we film how they react to what you sell.
                   </p>
                   <p className="why-copy-foot">
                     <Link to="/video-library" className="why-copy-foot-link">
-                      {count ? `See ${count} of our videos in the library.` : 'See our videos in the library.'}
+                      See our videos in the library.
                     </Link>
                   </p>
                   <Link to="/careers" className="why-copy-link">

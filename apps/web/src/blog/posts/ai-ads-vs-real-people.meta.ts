@@ -2,10 +2,10 @@ import type { PostMeta } from '../types';
 
 const meta: PostMeta = {
   slug: 'ai-ads-vs-real-people',
-  title: 'AI-made ads vs real people: what viewers notice',
+  title: 'What viewers notice in AI-made ads vs real people',
   metaTitle: 'AI-made ads vs real people | Kreators.Army',
   description:
-    "AI can make an ad in minutes. What research says viewers notice, why real faces still matter, where AI helps a vox pop team, and India's disclosure rules.",
+    "AI can make an ad in minutes, but viewers often notice. See what research says about AI ads vs real people, where AI helps and what India's rules expect.",
   primaryQuery: 'ai generated ads vs real people',
   secondaryQueries: [
     'do people trust ai ads',

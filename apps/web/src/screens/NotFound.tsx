@@ -82,7 +82,7 @@ export function NotFound() {
 
   return (
     <section className="nf">
-      <Seo title="Page not found" description="This page could not be found." noindex />
+      <Seo title="Page not found" description="We couldn't find this page." noindex />
       <div className="wrap">
         <div ref={card} className="nf-card band-dark" data-bubble-bounds="">
           <Street variant="band" time="night" className="nf-street">

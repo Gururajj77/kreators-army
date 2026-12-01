@@ -55,8 +55,8 @@ export default function FaqPage() {
   return (
     <div className="faq">
       <Seo
-        title="Vox pop FAQ: trial, pricing, rights"
-        description="Straight answers about vox pop with Kreators.Army: the free trial, prices, what isn't included, consent, where we shoot, usage rights and results."
+        title="Vox pop FAQ on the trial, pricing and rights"
+        description="Answers to common questions about vox pop with Kreators.Army: the free trial, prices, what isn't included, consent, where we shoot, usage rights and results."
       />
       <div className="ground" aria-hidden />
       <div className="wrap faq-in">
@@ -67,10 +67,10 @@ export default function FaqPage() {
               titleClass="display-md"
               title={
                 <>
-                  Your questions, our <span className="g-word">answers</span>
+                  What brands <span className="g-word">ask us</span>
                 </>
               }
-              lead="Straight answers about the format, the trial, pricing, production, working together, and rights and results."
+              lead="Find answers on the format, the trial, pricing, production, working together, and rights and results."
             />
             <div className="faq-rail" data-bubble-bounds="">
               <IndexRail

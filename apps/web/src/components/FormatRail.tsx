@@ -6,6 +6,8 @@ import { Reveal, Tile } from './ui';
 // (after the process). Four across on wide screens, a sideways snap rail on phones (the cards are links, so the rail needs no Tab stop of its own).
 
 const GLYPHS: LucideIcon[] = [Mic, UserRound, Ticket, ShoppingBag];
+/** Each card's way in names its own page (FORMAT_CARDS order), so four links on one screen never share a label. */
+const GO: string[] = ['How street interviews work', 'How founder videos work', 'How event videos work', 'How retail videos work'];
 
 export function FormatRail({ className }: { className?: string }) {
   return (
@@ -21,7 +23,7 @@ export function FormatRail({ className }: { className?: string }) {
               <span className="h4">{f.name}</span>
               <span className="fmr-line">{f.line}</span>
               <span className="fmr-go">
-                See how it works
+                {GO[i] ?? 'See how it works'}
                 <ArrowRight className="size-4" aria-hidden />
               </span>
             </Tile>

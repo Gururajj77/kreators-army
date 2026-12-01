@@ -9,7 +9,7 @@ export function Faq() {
   return (
     <section id="faq" className="section band-alt faq-section">
       <div className="wrap">
-        <SectionHead center={false} eyebrow="FAQ" title="Your questions, our answers" className="faq-head" />
+        <SectionHead center={false} eyebrow="FAQ" title="Questions brands ask us" className="faq-head" />
         <FaqChat slugs={HOME_FAQ_SLUGS} className="home-faqchat" />
       </div>
     </section>

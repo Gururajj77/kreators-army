@@ -26,14 +26,14 @@ export function Interaction({ videos, onOpen }: { videos: Video[] | undefined; o
           className="ix-head"
           center={false}
           eyebrow="The interaction"
-          title="Every video starts with a question"
-          lead="Ask a good question and viewers answer it in their heads, then stay to hear what a stranger said. But a question alone isn't enough: the setup, the person, the follow-up and the edit all count."
+          title="Each video starts with a question"
+          lead="Ask a good question and viewers answer it in their heads, then stay to hear what a stranger said. The setup, the person, the follow-up and the edit matter just as much."
         />
         <InteractionChain ref={chain} mode={thread ? 'controlled' : 'auto'} className="ix-chain" label="The interaction, in order" />
-        {pairs && pairs.length > 0 && <ChatThread pairs={pairs} chain={chain} onOpen={onOpen} label="Real questions we've filmed" className="ix-thread" />}
+        {pairs && pairs.length > 0 && <ChatThread pairs={pairs} chain={chain} onOpen={onOpen} label="Questions we've filmed" className="ix-thread" />}
         {pairs === null && <ChatThreadSkeleton askers={THREAD_CAST} className="ix-thread" />}
         <div className="ix-foot">
-          <p className="ix-caption">Real questions we've filmed. The answers are in the videos.</p>
+          <p className="ix-caption">We asked these on the street. The answers are in the videos.</p>
           <Link to="/how-we-work" className="ix-link">
             How we work<TextArrow />
           </Link>

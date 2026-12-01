@@ -195,7 +195,7 @@ export function Process() {
 
         <p className="how-links">
           <Link to="/trial#after" className="how-link">
-            Every step after the trial<TextArrow />
+            What happens after the trial<TextArrow />
           </Link>
           <Link to="/how-we-work" className="how-link">
             How we work<TextArrow />

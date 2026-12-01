@@ -113,7 +113,7 @@ function Study({ c }: { c: Case }) {
                 </dd>
               </div>
             </dl>
-            <p className="caption cs-note">Dates are the upload dates in our video library.</p>
+            <p className="caption cs-note">The dates are upload dates from the video library.</p>
           </aside>
         </div>
       </section>
@@ -167,7 +167,7 @@ function Study({ c }: { c: Case }) {
           </ul>
           <p className="small cs-muted">
             <Link to="/how-we-work" className="ab-inline">
-              How we mix mechanisms in a batch
+              See how we mix mechanisms in a batch
             </Link>
           </p>
         </Reveal>
@@ -185,7 +185,7 @@ function Study({ c }: { c: Case }) {
           <ul className="cs-list">
             <li>{c.videos} finished videos, edited for Reels and ready to post.</li>
           </ul>
-          <p className="small cs-muted">We don't show views or sales here. Those numbers belong to the brand.</p>
+          <p className="small cs-muted">You won't see views or sales here, because those numbers belong to the brand.</p>
         </Reveal>
       </div>
 

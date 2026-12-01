@@ -16,22 +16,22 @@ const post: Post = {
   meta,
 
   answer:
-    'This vox pop glossary defines 70 terms for planning, shooting, editing and publishing street interviews: short videos where strangers answer one question on camera. It runs from film words like b-roll and the lav mic to interview techniques like the two-answer rule. Each definition stands alone, and the index links every term to a Kreators.Army guide that goes deeper.',
+    'This vox pop glossary defines 70 terms you\'ll meet when you plan, shoot, edit and post street interviews, where strangers answer one question on camera. It runs from b-roll and the lav mic to interview moves like the two-answer rule. Each entry stands alone, and the index links it to a guide that goes deeper.',
 
   takeaways: [
-    'Seventy terms in eight groups, ordered the way a video gets made, from planning the question to signing the paperwork.',
+    'You get seventy terms in eight groups, in the order a video gets made, from planning the question to signing the paperwork.',
     'Search the index, filter it by group, and follow the last column to the guide that explains each term in depth.',
-    'Capitalised names such as GRAVEL, PACE and FLIP are memory aids from this blog, not industry standards. Offer, status and blocking come from Keith Johnstone’s 1979 book _Impro_.',
+    'Capitalised names such as GRAVEL, PACE and FLIP are this blog\'s memory aids, so other crews won\'t know them. Offer, status and blocking come from Keith Johnstone’s 1979 book _Impro_.',
     'If you learn one idea, make it the two-answer rule: the first answer is usually polite, and the second, after one gentle follow-up, is usually honest.',
-    'The legal entries are general information, not legal advice. Get a signed release from everyone you feature, and have a lawyer check your forms.',
+    'The legal entries are a starting point. Get a signed release from everyone you feature, and have a lawyer check your forms.',
   ],
 
   body: [
-    `Picture the review call after a street shoot. The editor wants b-roll under the second answer. The host says the person in the red scarf gave a gift and nobody followed it. The founder asks whether the price guess should be the cold open or the payoff. Half the call goes on agreeing what the words mean.`,
+    `Say you're on the review call after a street shoot. The editor wants b-roll under the second answer, and the host says the person in the red scarf gave a gift that nobody followed. Then your founder asks whether the price guess should be the cold open or the payoff. Half the call goes on agreeing what the words mean.`,
 
     `Street interviews borrow words from film sets (b-roll, the jump cut), from marketing (TOFU, MoFu) and from the improv stage (offer, status). Our guides add their own shorthand on top: the warm-up question, the two-answer rule, the FAULT line.`,
 
-    `This page defines 70 of those terms in eight groups. Every definition runs under 60 words and makes sense on its own, so you can send one to a colleague without the rest.`,
+    `This page defines 70 of those terms in eight groups. Each definition makes sense on its own, so you can send one to a colleague without the rest.`,
 
     'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands.',
 
@@ -40,7 +40,7 @@ const post: Post = {
 
     `Search the index for a term, or tap a group to narrow it down. Each term in the index jumps to its full entry, and the last column links to the guide that covers it in depth.`,
 
-    `A word on the capital letters. GRAVEL, PACE, DROP, FLIP and the other acronyms are memory aids written for this blog, not industry standards. Another crew won't know them by name. The moves behind them are much older than the names.`,
+    `A word on the capital letters. GRAVEL, PACE, DROP, FLIP and the other acronyms are memory aids written for this blog, so another crew won't know them by name. But the moves behind them are much older than the names.`,
 
     {
       type: 'table',
@@ -96,8 +96,8 @@ const post: Post = {
         ['[Reaction](#reaction)', 'Editing', '[The middle of a vox pop](/blog/how-to-edit-vox-pop-videos#the-reaction)'],
         ['[Release form](#release-form)', 'Legal', '[What a release should cover](/blog/street-interview-consent-india#release-form)'],
         ['[Retention curve](#retention-curve)', 'Distribution', '[Reading the retention curve](/blog/how-to-edit-vox-pop-videos#retention-curve)'],
-        ['[Revisions](#revisions)', 'Crew', '[Can I request revisions?](/faq/can-i-request-revisions)'],
-        ['[Room tone](#room-tone)', 'Production', '[Sound that does not jump](/blog/how-to-edit-vox-pop-videos#street-sound)'],
+        ['[Revisions](#revisions)', 'Crew', '[What revisions a package includes](/faq/can-i-request-revisions)'],
+        ['[Room tone](#room-tone)', 'Production', '[Sound that doesn\'t jump](/blog/how-to-edit-vox-pop-videos#street-sound)'],
         ['[S.T.A.C.K.](#s-t-a-c-k)', 'Interview', '[The five-beat S.T.A.C.K.](/blog/vox-pop-funnel#the-stack-interview)'],
         ['[Safe zone](#safe-zone)', 'Editing', '[Caption placement](/blog/how-to-edit-vox-pop-videos#placement-and-animation)'],
         ['[Second question rule](#second-question-rule)', 'Interview', '[The second question rule](/blog/street-interview-techniques#second-question-rule)'],
@@ -108,16 +108,16 @@ const post: Post = {
         ['[Status](#status)', 'Improv', '[Improv guide: STATUS](/blog/improv-for-street-interviews#status)'],
         ['[Stayed to watch](#stayed-to-watch)', 'Distribution', '[Posting to YouTube Shorts](/blog/where-to-post-vox-pop-videos#youtube-shorts)'],
         ['[Teacher frame](#teacher-frame)', 'Interview', '[Improv guide: STATUS](/blog/improv-for-street-interviews#status)'],
-        ['[Testimonial](#testimonial)', 'Format', '[What is a testimonial video?](/blog/vox-pop-vs-ugc#what-is-a-testimonial)'],
+        ['[Testimonial](#testimonial)', 'Format', '[Testimonial videos, explained](/blog/vox-pop-vs-ugc#what-is-a-testimonial)'],
         ['[TOFU](#tofu)', 'Distribution', '[The vox pop stack](/blog/vox-pop-funnel#stack-belonging)'],
         ['[Trial](#trial)', 'Crew', '[How the trial works](/trial)'],
         ['[Trial Reels](#trial-reels)', 'Distribution', '[Test two openings](/blog/where-to-post-vox-pop-videos#trial-reels)'],
         ['[Two-answer rule](#two-answer-rule)', 'Interview', '[The two-answer rule](/blog/vox-pop-mofu-content-strategy#the-two-answer-rule)'],
-        ['[Usage rights](#usage-rights)', 'Legal', '[Where can I use the videos?](/faq/where-can-i-use-the-videos)'],
-        ['[User-generated content (UGC)](#ugc)', 'Format', '[What is UGC?](/blog/vox-pop-vs-ugc#what-is-ugc)'],
-        ['[Vox pop](#vox-pop)', 'Format', '[What is vox pop content?](/blog/what-is-vox-pop-content)'],
+        ['[Usage rights](#usage-rights)', 'Legal', '[Where you can use the final videos](/faq/where-can-i-use-the-videos)'],
+        ['[User-generated content (UGC)](#ugc)', 'Format', '[UGC and vox pop compared](/blog/vox-pop-vs-ugc#what-is-ugc)'],
+        ['[Vox pop](#vox-pop)', 'Format', '[Our full guide to vox pop content](/blog/what-is-vox-pop-content)'],
         ['[Vox pop brief](#brief)', 'Crew', '[What goes in a vox pop brief](/blog/what-goes-in-a-vox-pop-brief)'],
-        ['[Vox populi](#vox-populi)', 'Format', '[What does vox pop mean?](/blog/what-is-vox-pop-content#what-does-vox-pop-mean)'],
+        ['[Vox populi](#vox-populi)', 'Format', '[Where the name comes from](/blog/what-is-vox-pop-content#what-does-vox-pop-mean)'],
         ['[Warm-up question](#warm-up-question)', 'Interview', '[Start with a warm-up](/blog/how-a-vox-pop-shoot-works#warm-up-question)'],
         ['[Wide, medium and tight shots](#shot-sizes)', 'Production', '[Three shots are enough](/blog/how-a-vox-pop-shoot-works#three-shots)'],
       ],
@@ -128,13 +128,13 @@ const post: Post = {
     // ---------------------------------------------------------------- Format and planning
     { type: 'h2', id: 'format-terms', text: 'Which terms describe the vox pop format?', toc: 'Format and planning' },
 
-    `Eleven terms describe the format: what a vox pop is, what it often gets confused with, and the planning decisions made before anyone picks up a mic.`,
+    `Eleven terms describe the format. They cover what a vox pop is, what people confuse it with, and the planning you do before anyone picks up a mic.`,
 
     {
       type: 'definition',
       id: 'vox-pop',
       term: 'Vox pop',
-      text: 'A vox pop video is a [short street interview](/blog/what-is-vox-pop-content). A host takes one question to the street, real people answer on camera without a script, and the best reactions are edited into a video for Reels, Shorts or other short-form feeds. Brands use vox pop to show how real people talk about a product or idea.',
+      text: 'A vox pop video is a [short street interview](/blog/what-is-vox-pop-content). A host takes one question to the street, strangers answer on camera without a script, and the best reactions become a video for Reels, Shorts or other short-form feeds. Use it to show how ordinary people talk about your product or idea.',
     },
     {
       type: 'definition',
@@ -147,33 +147,33 @@ const post: Post = {
       type: 'definition',
       id: 'man-on-the-street',
       term: 'Man-on-the-street interview',
-      text: 'The man-on-the-street interview is an older name for a vox pop: a host stops passers-by in a public place and records their answers to one question. The idea is older than television: radio got there first, with a Houston street-interview show in 1932[^vox-pop-radio]. "Street interview" says the same thing without assuming a man.',
+      text: 'The man-on-the-street interview is an older name for a vox pop, where a host stops passers-by in a public place and records their answers to one question. Radio did it before television, with a Houston street-interview show in 1932[^vox-pop-radio]. You can say "street interview" instead, which doesn\'t assume a man.',
     },
     {
       type: 'definition',
       id: 'ugc',
       term: 'User-generated content (UGC)',
-      text: 'User-generated content (UGC) is content made by customers or creators rather than the brand: reviews, unboxings, routines. In advertising, UGC often means a creator paid and briefed to film themselves with a product. A vox pop differs because the people answering were not recruited or briefed before the shoot.',
+      text: `User-generated content (UGC) is content made by customers or creators instead of the brand, like reviews, unboxings and routines. In advertising, UGC often means a creator paid and briefed to film themselves with a product. Vox pops work differently. Nobody answering was recruited or briefed before the shoot.`,
     },
     {
       type: 'definition',
       id: 'testimonial',
       term: 'Testimonial',
-      text: `A testimonial is a satisfied customer describing their experience with a product, often prompted and edited for praise. It persuades through endorsement rather than surprise. India's advertising code expects factual claims to be substantiated, so neither a testimonial nor a street answer counts as proof that a product works[^asci-code].`,
+      text: `A testimonial is a happy customer describing their experience with your product, often prompted and edited for praise. It persuades through endorsement more than surprise. India's advertising code expects factual claims to be substantiated, so you can't treat a testimonial or a street answer as proof that a product works[^asci-code].`,
     },
 
-    `The difference matters in a brief. Ask a crew for a vox pop when you wanted a testimonial, and you get strangers arguing where you expected praise.`,
+    `The difference matters in your brief. Ask a crew for a vox pop when you wanted a testimonial, and you get strangers arguing where you expected praise.`,
     {
       type: 'definition',
       id: 'mechanism',
       term: 'Mechanism',
-      text: `A mechanism is the device that makes a street interaction worth watching: a guess and a reveal, an A/B comparison, a challenge, a ranking, a debate or an unexpected question. Kreators.Army plans with eleven mechanisms and gives each video in a batch its own, so the batch doesn't repeat itself.`,
+      text: `A mechanism is the device that makes a street interaction worth watching, such as a guess and a reveal, an A/B comparison, a challenge, a ranking, a debate or an unexpected question. Kreators.Army plans with eleven mechanisms and gives each video in a batch its own, so your batch doesn't repeat itself.`,
     },
     {
       type: 'definition',
       id: 'ab-question',
       term: 'A/B question',
-      text: 'An A/B question asks someone to choose between two options, such as salt or sweet, or a new phone or a Goa trip. It takes seconds to answer and reads clearly with the sound off. It also splits people into sides. A handful of answers becomes a debate.',
+      text: 'An A/B question asks someone to choose between two options, such as salt or sweet, or a new phone or a Goa trip. It takes seconds to answer and reads clearly with the sound off. It also splits people into sides, so a handful of answers gives you a debate.',
     },
 
     {
@@ -187,28 +187,28 @@ const post: Post = {
       type: 'definition',
       id: 'batch',
       term: 'Batch',
-      text: 'A batch is a set of vox pop videos for one brand, planned together and shot in one production cycle. A good batch varies the mechanism, the people, the places and the framing, so no two videos repeat the same question. Kreators.Army packages are batches of 5, 10 or 20 videos.',
+      text: 'A batch is a set of vox pop videos for one brand, planned together and shot in one production cycle. A good batch varies the mechanism, the people, the places and the framing, so no two of your videos repeat a question. Kreators.Army packages are batches of 5, 10 or 20 videos.',
     },
     {
       type: 'definition',
       id: 'question-types',
       term: 'Aspiration, taboo and contrast questions',
-      text: 'Aspiration, taboo and contrast questions are three ways to ask about who someone is rather than what they own. An aspiration question asks who they would be without limits. A taboo question touches something people rarely say aloud, such as salary. A contrast question asks what most people get wrong.',
+      text: `Aspiration, taboo and contrast questions are three ways you can ask about who someone is, beyond what they own. An aspiration question asks who they'd be without limits. Taboo questions touch something people rarely say aloud, such as salary. And a contrast question asks what most people get wrong.`,
     },
     {
       type: 'definition',
       id: 'kirana-principle',
       term: 'KIRANA principle',
-      text: 'The KIRANA principle is a playbook for familiar trust, named after the kirana (neighbourhood grocery) store whose owner knows your order. Its six letters: know the person, inhabit their world, reflect their words, anchor to the familiar, narrow the target, and accumulate small moments of recognition across every post.',
+      text: 'The KIRANA principle is a way to build familiar trust, named after the kirana (neighbourhood grocery) store whose owner knows your order. The six letters stand for: know the person, inhabit their world, reflect their words, anchor to the familiar, narrow the target, and accumulate small moments of recognition across every post.',
     },
     {
       type: 'definition',
       id: 'mirror-effect',
       term: 'Mirror effect',
-      text: `The mirror effect is the moment a viewer hears a stranger say something messy and true and thinks "that's me". The viewer recognises themselves before they notice the brand. Brands can then reuse the stranger's exact words in captions, hooks and product copy.`,
+      text: `The mirror effect is the moment a viewer hears a stranger say something messy and true and thinks "that's me". Viewers recognise themselves before they notice your brand. So you can reuse the stranger's exact words in captions, hooks and product copy.`,
     },
 
-    `Ordinary voices carry weight even with people who say they trust experts more. In a 2022 experiment with TV news items, viewers rated vox pops as less trustworthy than an expert quoting a poll. Yet the vox pops moved their personal opinions more[^vox-pop-vs-expert].`,
+    `Ordinary voices carry weight even with people who say they trust experts more. In a 2022 experiment with TV news items, viewers rated vox pops as less trustworthy than an expert quoting a poll. But the vox pops moved their personal opinions more[^vox-pop-vs-expert].`,
 
     // ---------------------------------------------------------------- Interview: opening
     { type: 'h2', id: 'interview-techniques', text: 'Which terms cover the start of a street interview?', toc: 'Interview: the opening' },
@@ -223,80 +223,80 @@ const post: Post = {
       type: 'definition',
       id: 'pressure-test',
       term: 'Pressure test',
-      text: 'A pressure test means saying your headline or hook, word for word, to a few strangers before you film anything, then watching their faces. A squint, a pause or "what does that mean?" shows the message needs fixing before you spend money on production. Nothing is recorded.',
+      text: 'A pressure test means saying your headline or hook, word for word, to a few strangers before you film anything, then watching their faces. A squint, a pause or "what does that mean?" shows the message needs fixing before you spend money on production. Nothing gets recorded.',
     },
     {
       type: 'definition',
       id: 'warm-up-question',
       term: 'Warm-up question',
-      text: 'A warm-up question is an easy, low-stakes question asked before the real one: what someone ate on their last trip home, say. Someone who has already answered one easy question tends to relax into the second. It doubles as a sound check.',
+      text: 'A warm-up question is an easy, low-stakes question you ask before the main one, like what someone ate on their last trip home. After one easy answer, people tend to relax into the second. And it doubles as a sound check.',
     },
     {
       type: 'definition',
       id: 'pace',
       term: 'PACE',
-      text: 'PACE is a four-part opening for a street interview. Permission: a minute of being friendly before filming. Anchoring: naming the topic, never the answer. Catalyst: asking for a moment, not an opinion, such as the last time a snack hit the spot. Extraction: holding still while the answer arrives.',
+      text: 'PACE is a four-part opening for a street interview. It starts with permission, a minute of being friendly before you film, and then anchoring names the topic but leaves the answer to them. The catalyst asks about a specific moment, like the last time a snack hit the spot. Extraction is holding still while the answer arrives.',
     },
     {
       type: 'definition',
       id: 'teacher-frame',
       term: 'Teacher frame',
-      text: `The teacher frame phrases a question so the participant becomes the expert. "Can you help me understand why this matters to you?" works better than "What do you think of this?" because people asked to teach tend to explain. People who feel tested hunt for the right answer.`,
+      text: `The teacher frame phrases a question so the participant becomes the expert. "Can you help me understand why this matters to you?" works better than "What do you think of this?" because people asked to teach tend to explain. Feeling tested makes people hunt for the right answer.`,
     },
 
     { type: 'h3', id: 'whole-interview', text: 'Structures for a whole interview' },
 
-    'Two of these three share a name, which trips people up. The dotted S.T.A.C.K. fits a short chat on a footpath. The STACK protocol needs someone with time to spare, at a pop-up or an event.',
+    'Two of these three share a name, which can trip you up. The dotted S.T.A.C.K. fits a short chat on a footpath. The STACK protocol needs someone with time to spare, at a pop-up or an event.',
 
     {
       type: 'definition',
       id: 'gravel',
       term: 'GRAVEL',
-      text: 'GRAVEL is a six-beat path from small talk to the answer that matters. Ground the person in a memory, raise the temperature with soft follow-ups and ask the real question. Then validate without judging, escalate with a stakes question, and leave the last answer alone in silence.',
+      text: 'GRAVEL is a six-beat path from small talk to the answer that matters. Ground the person in a memory. Raise the temperature with soft follow-ups, then ask the main question. Validate without judging, escalate with a stakes question, and leave the last answer alone in silence.',
     },
     {
       type: 'definition',
       id: 's-t-a-c-k',
       term: 'S.T.A.C.K.',
-      text: 'S.T.A.C.K. is a five-beat structure for one street conversation. Safety makes it easy to leave, territory asks easy preference questions, and anchoring ties the topic to a real memory. Challenge asks for the harder version of their answer. In the conclusion, they land on their own last line. It differs from the STACK protocol.',
+      text: `S.T.A.C.K. is a five-beat structure for one street conversation. Safety makes it easy to leave, territory asks easy preference questions, and anchoring ties the topic to a memory of their own. Challenge asks for the harder version of their answer, and in the conclusion they land on their own last line. Don't confuse it with the STACK protocol.`,
     },
     {
       type: 'definition',
       id: 'stack-protocol',
       term: 'STACK protocol',
-      text: 'The STACK protocol builds one long interview so it gives several usable moments. Set an emotional baseline, test a mild provocation and amplify what surfaces. Then challenge the comfortable version, and keep pulling until the person surprises themselves. It needs time, so it suits events and pop-ups. It differs from S.T.A.C.K.',
+      text: `The STACK protocol builds one long interview so it gives you several usable moments. Set an emotional baseline. Test a mild provocation and amplify what surfaces, then challenge the comfortable version and keep pulling until the person surprises themselves. It needs time, so it suits events and pop-ups.`,
     },
 
     // ---------------------------------------------------------------- Interview: going deeper
     { type: 'h2', id: 'follow-up-techniques', text: 'Which terms help you get past the first answer?', toc: 'Interview: going deeper' },
 
-    `Follow-up techniques get people from the answer they think they should give to the one they actually believe. Most of them work in the few seconds after someone stops talking.`,
+    `Follow-up techniques get people past the answer they think you want, to the one they believe. Most of them work in the few seconds after someone stops talking.`,
 
-    'That gap is where a host either moves on or leans in.',
+    'That gap is where you either move on or lean in.',
 
     {
       type: 'definition',
       id: 'drop',
       term: 'DROP',
-      text: 'DROP gets the real reason by offering a slightly wrong guess that people want to correct. Displace their assumption, restate it a little off, observe the correction, then pull the truth out with one more question. Correcting someone tends to feel safer than explaining yourself.',
+      text: 'DROP gets at the reason behind an answer by offering a slightly wrong guess that people want to correct. Displace their assumption, restate it a little off, observe the correction, then pull the truth out with one more question. Correcting someone tends to feel safer than explaining yourself.',
     },
     {
       type: 'definition',
       id: 'socratic-stack',
       term: 'Socratic stack',
-      text: 'The Socratic stack is three questions, each built on the last answer: a surface question, a gentle challenge to the reason given, then a question about when that belief began. A "when" can only be answered with a memory. By the third layer, people stop reciting.',
+      text: 'The Socratic stack is three questions, each built on the answer you just got: a surface question, a gentle challenge to the reason given, then a question about when that belief began. A "when" can only be answered with a memory, so by the third layer people stop reciting.',
     },
     {
       type: 'definition',
       id: 'fault-line',
       term: 'FAULT line',
-      text: `The FAULT line mines hesitation instead of praise. Find the moment someone almost didn't buy, amplify it without judgement, uncover what changed, let the shift land in silence, then tie it to a feeling. It needs a real buyer. Use it at shop fronts, pop-ups and events.`,
+      text: `The FAULT line mines hesitation instead of praise. Find the moment someone almost didn't buy, amplify it without judgement, uncover what changed, let the shift land in silence, then tie it to a feeling. It needs someone who bought the product, so use it at shop fronts, pop-ups and events.`,
     },
     {
       type: 'definition',
       id: 'mirror-question',
       term: 'Mirror question',
-      text: `The mirror question asks "Does this remind you of anything?" after someone has tried a product. It draws out a memory or a comparison instead of a review, such as a grandparent's kitchen or a train ride home. It is a different thing from the mirror effect and from mirroring.`,
+      text: `The mirror question asks "Does this remind you of anything?" after someone has tried a product. You get a memory or a comparison instead of a review, such as a grandparent's kitchen or a train ride home. It's a different thing from the mirror effect and from mirroring.`,
     },
 
     {
@@ -310,25 +310,25 @@ const post: Post = {
       type: 'definition',
       id: 'stakes-question',
       term: 'Stakes question',
-      text: 'A stakes question asks what someone would lose if a product, a place or a habit stopped existing. It is the escalation beat in GRAVEL, saved until the person is comfortable. Asked cold, it gets a shrug. Asked late, it often gets a reason.',
+      text: `A stakes question asks what someone would lose if a product, a place or a habit stopped existing. It's the escalation beat in GRAVEL. Save it until the person is comfortable, because asked too early it only gets a shrug.`,
     },
     {
       type: 'definition',
       id: 'echo',
       term: 'ECHO technique',
-      text: 'The ECHO technique means repeating the key two or three words of an answer back to the person, then staying quiet. Extract the phrase, confirm it, hold the silence, observe what fills it. Former FBI hostage negotiator Chris Voss calls the move mirroring[^mirroring].',
+      text: 'The ECHO technique means you repeat the key two or three words of an answer back to the person, then stay quiet. Extract the phrase, confirm it, hold the silence and observe what fills it. Former FBI hostage negotiator Chris Voss calls the move mirroring[^mirroring].',
     },
     {
       type: 'definition',
       id: 'second-question-rule',
       term: 'Second question rule',
-      text: `The second question rule says never stop at the first answer. Once someone has committed to a position, a light "Interesting, why though?", or "Achha, kyun?" in Hindi, often brings out the reason they hadn't planned to say. Asked too early, the same question sounds like a challenge.`,
+      text: `The second question rule says you never stop at the first answer. Once someone has committed to a position, a light "Interesting, why though?", or "Achha, kyun?" in Hindi, often brings out the reason they hadn't planned to say. But asked too early, it sounds like a challenge.`,
     },
     {
       type: 'definition',
       id: 'two-answer-rule',
       term: 'Two-answer rule',
-      text: 'The two-answer rule is the pattern behind most follow-ups. The first answer to a street question is usually the polite one. The second, after one gentle follow-up, is usually the honest one. Middle-of-funnel content is built from the second answer, because that is the one viewers recognise.',
+      text: `The two-answer rule is the pattern behind most follow-ups: a street question usually gets you a polite first answer, and after one gentle follow-up, the second is usually the honest one. So middle-of-funnel content is built from that second answer, because it's the one viewers recognise.`,
     },
 
     'Tap each card for the second answer.',
@@ -351,7 +351,7 @@ const post: Post = {
             question: 'Why this bread and not the cheaper one?',
             first: '"It tastes better."',
             second: '"My dad brought this one home every Sunday. I never switched, and now my kids ask for it."',
-            note: 'The second answer gives a caption and a reason. The first gives neither.',
+            note: 'The second answer gives you a caption and a reason, and the first gives you neither.',
           },
         ],
       },
@@ -362,13 +362,13 @@ const post: Post = {
 
     `Improv terms describe how to listen and build on what someone gives you. Offer, status and blocking come from Keith Johnstone's 1979 book _Impro_[^impro-glossary]. A good street interviewer needs the same habits, with strangers who never agreed to be in a scene.`,
 
-    `Our guide to [improv for street interviews](/blog/improv-for-street-interviews) turns each term into a habit a host can practise. Pick one per shoot. Trying all eight at once makes a host stiffer, not looser.`,
+    `Our guide to [improv for street interviews](/blog/improv-for-street-interviews) turns each term into a habit a host can practise. Pick one per shoot, because trying all eight at once makes a host stiff.`,
 
     {
       type: 'callout',
       tone: 'note',
       title: 'Stage words, our acronyms',
-      text: 'The stage terms below are widely used by improvisers. The capitalised versions in our improv guide, such as GIFT and SCENE, are memory aids written for this blog, not improv canon.',
+      text: `Improvisers use the stage terms below widely. The capitalised versions in our improv guide, such as GIFT and SCENE, are memory aids written for this blog.`,
     },
 
     {
@@ -381,44 +381,44 @@ const post: Post = {
       type: 'definition',
       id: 'block',
       term: 'Block',
-      text: `Blocking is refusing or ignoring an offer, which in improv stops a scene dead. Interviewers block when an answer turns awkward and they smile and move to the next planned question. The fix is a "yes, and" habit: build on the offer for two more exchanges before redirecting.`,
+      text: `Blocking is refusing or ignoring an offer, which in improv stops a scene dead. Interviewers block when an answer turns awkward and they smile and move to the next planned question. The fix is a "yes, and" habit, where you build on the offer for two more exchanges before you redirect.`,
     },
     {
       type: 'definition',
       id: 'gift',
       term: 'Gift',
-      text: 'A gift is an unplanned moment in an answer, such as a nervous laugh, a pause or an odd choice of word, that reveals more than anything the host prepared. The GIFT habit: get out of the plan, identify the gift, follow it fully, and trust the viewer to find it real.',
+      text: 'A gift is an unplanned moment in an answer, such as a nervous laugh, a pause or an odd choice of word, that reveals more than anything the host prepared. The GIFT habit means you get out of the plan, identify the gift, follow it fully and trust the viewer to notice it.',
     },
     {
       type: 'definition',
       id: 'status',
       term: 'Status',
-      text: `Status is improv's word for who holds control in an exchange, and a central idea in Johnstone's _Impro_. A host with a camera, a mic and the questions starts high. Participants then play safe. The STATUS shift hands the expert role to them on purpose, often with a teacher-frame question.`,
+      text: `Status is improv's word for who holds control in an exchange, and a central idea in Johnstone's _Impro_. If you hold the camera, the mic and the questions, you start high. So participants play safe. The STATUS shift hands them the expert role on purpose, often with a teacher-frame question.`,
       source: 'impro-glossary',
     },
     {
       type: 'definition',
       id: 'game-of-the-scene',
       term: 'Game of the scene',
-      text: 'The game of the scene is the pattern that makes an improv scene work, found and then played again. In an interview, it is the theme someone keeps returning to. The SCENE habit spots the repeat, names it gently, escalates it, never drops it and builds the edit around it.',
+      text: `The game of the scene is the pattern that makes an improv scene work, found and then played again. In an interview, it's the theme someone keeps returning to. With the SCENE habit, you spot the repeat, name it gently, escalate it, keep it going and build the edit around it.`,
     },
     {
       type: 'definition',
       id: 'heighten',
       term: 'Heighten',
-      text: 'To heighten is to stay inside a moment that is working and raise it instead of moving on. When an answer spikes with energy or honesty, the host asks one more question into the same ground, then another, for as long as the energy holds. Moving on early is the usual mistake.',
+      text: `To heighten is to stay inside a moment that's working and raise it. When an answer spikes with energy or feeling, you ask one more question into the same ground, then another, for as long as the energy holds. Moving on early is the usual mistake.`,
     },
     {
       type: 'definition',
       id: 'callback',
       term: 'Callback',
-      text: 'A callback brings back a specific word or image from earlier so it lands with new meaning. In a vox pop, the host notes one specific word from the first minutes and links back to it later with a single question. The edit can then close on that return. Don’t explain it.',
+      text: 'A callback brings back a specific word or image from earlier so it lands with new meaning. In a vox pop, you note one specific word from the first minutes and link back to it later with a single question. The edit can then close on that return, and you don’t need to explain it.',
     },
     {
       type: 'definition',
       id: 'play-state',
       term: 'Play state',
-      text: 'The play state is the relaxed mood in which a participant stops treating the interview as a test. Hosts reach it with something absurd and low-stakes before recording, such as "If this brand were a film villain, who would it be?", then move to the real question gradually.',
+      text: 'The play state is the relaxed mood in which a participant stops treating the interview as a test. You reach it with something absurd and low-stakes before recording, such as "If this brand were a film villain, who would it be?", then move to the main question slowly.',
     },
 
     // ---------------------------------------------------------------- Production
@@ -430,47 +430,47 @@ const post: Post = {
       type: 'definition',
       id: 'lav-mic',
       term: 'Lav mic',
-      text: 'A lav mic, short for lavalier microphone, is a small clip-on microphone worn on clothing near the chest. It records a voice clearly over street noise. A handheld mic is the visible alternative: it shows viewers who is speaking and passes easily between host and participant.',
+      text: `A lav mic, short for lavalier microphone, is a small microphone you clip to clothing near the chest. It records a voice clearly over street noise. The visible alternative is a handheld mic, which shows viewers who's speaking and passes easily between host and participant.`,
     },
     {
       type: 'definition',
       id: 'room-tone',
       term: 'Room tone',
-      text: 'Room tone is a short recording of a location’s background sound with nobody speaking. Outdoors it is often called ambience. Laid under the cuts, it keeps traffic and chatter continuous when two answers are joined. Record it at every spot, because a busy signal and a café courtyard sound nothing alike.',
+      text: 'Room tone is a short recording of a location’s background sound with nobody speaking. Outdoors it’s often called ambience. Lay it under the cuts and the traffic and chatter stay continuous when two answers are joined. Record it at every spot, because a busy signal and a café courtyard sound nothing alike.',
     },
     {
       type: 'definition',
       id: 'establishing-shot',
       term: 'Establishing shot',
-      text: 'An establishing shot is a wide opening shot that shows where a conversation is happening, such as a market lane or the footpath outside a college gate. In a vox pop it proves the place is real. That is part of why viewers believe the answer.',
+      text: `An establishing shot is a wide opening shot that shows where a conversation is happening, such as a market lane or the footpath outside a college gate. In a vox pop it shows your viewers where the answer happened, and that's part of why they believe it.`,
     },
     {
       type: 'definition',
       id: 'shot-sizes',
       term: 'Wide, medium and tight shots',
-      text: 'Wide, medium and tight shots are the three framing sizes in a simple street setup. The wide shot shows the place. The medium shot frames the participant from the chest up for the conversation. The tight shot catches the face. That is where the reaction lives.',
+      text: `Wide, medium and tight shots are the three framing sizes in a simple street setup. The wide shot shows the place, and the medium shot frames the participant from the chest up for the conversation. Use the tight shot for the face, because that's where the reaction lives.`,
     },
     {
       type: 'definition',
       id: 'b-roll',
       term: 'B-roll',
-      text: 'B-roll is supporting footage cut in over or between the main interview. Think of the product in someone’s hand, a queue at a chai stall or a close-up of packaging. In a vox pop it covers jump cuts, adds context and gives a strong line room to breathe.',
+      text: 'B-roll is supporting footage cut in over or between the main interview. Think of the product in someone’s hand, a queue at a chai stall or a close-up of packaging. In a vox pop it covers your jump cuts, adds context and gives a strong line room to breathe.',
     },
     {
       type: 'definition',
       id: 'semi-public-space',
       term: 'Semi-public space',
-      text: `A semi-public space is a place open to everyone but not a busy thoroughfare, such as a café courtyard, the edge of a market or a park gate. It causes less friction than a narrow footpath, where everyone is in someone's way. Metro premises are different: Bengaluru's Namma Metro needs prior permission for shoots[^namma-metro].`,
+      text: `A semi-public space is a place open to everyone but off the main walkway, such as a café courtyard, the edge of a market or a park gate. It causes less friction than a narrow footpath, where you're always in someone's way. But metro premises are different: Bengaluru's Namma Metro needs prior permission for shoots[^namma-metro].`,
     },
 
-    `Our rule of thumb on a shoot: sound first, then the face, then everything else. A slightly soft frame survives the edit. A line drowned by traffic doesn't.`,
+    `Our rule on a shoot is sound first, then the face, then everything else, because a slightly soft frame survives the edit and a line drowned by traffic won't.`,
 
     'Gear, spots and permissions get the full treatment in [how a vox pop shoot works](/blog/how-a-vox-pop-shoot-works).',
 
     // ---------------------------------------------------------------- Editing
     { type: 'h2', id: 'editing-terms', text: 'Which editing terms shape a vox pop?', toc: 'Editing terms' },
 
-    `Three beat names do most of the work: the hook earns the first seconds, the reaction sets answers against each other, and the payoff closes. The other seven terms are tools that hold those beats together.`,
+    `Three beat names do most of the work in your edit: the hook earns the first seconds, the reaction sets answers against each other, and the payoff closes. The other seven terms are tools that hold those beats together.`,
 
     `[How to edit a vox pop](/blog/how-to-edit-vox-pop-videos) walks through a full cut, from logging the footage to reading the curve after posting.`,
 
@@ -478,49 +478,49 @@ const post: Post = {
       type: 'definition',
       id: 'hook',
       term: 'Hook',
-      text: 'The hook is whatever earns the first seconds of a video: an opening answer, a caption, a visual or the question on screen. In a vox pop, pick the most emotionally charged moment of the session, not the most articulate one. It is the first beat of hook, reaction, payoff.',
+      text: `The hook is whatever earns the first seconds of your video: an opening answer, a caption, a visual or the question on screen. In a vox pop, pick the session's most emotionally charged moment over its most articulate one. It's the first beat of hook, reaction, payoff.`,
     },
     {
       type: 'definition',
       id: 'cold-open',
       term: 'Cold open',
-      text: 'A cold open starts a video on its sharpest answer, with no logo, intro or setup. The viewer lands mid-moment, sometimes mid-sentence, and decides whether to stay, so that first answer has to earn the next few seconds. It is the most direct way to deliver the hook.',
+      text: `A cold open starts your video on its sharpest answer, with no logo, intro or setup. The viewer lands mid-moment, even mid-sentence, and decides whether to stay, so that first answer has to earn the next few seconds. It's the most direct way to deliver the hook.`,
     },
     {
       type: 'definition',
       id: 'reaction',
       term: 'Reaction',
-      text: 'The reaction is the middle beat of a vox pop edit: two or three contrasting answers cut back to back, so the viewer starts comparing and asks where they stand. Similar answers side by side give viewers nothing to compare.',
+      text: 'The reaction is the middle beat of a vox pop edit: two or three contrasting answers cut back to back, so your viewer starts comparing and asks where they stand. Put similar answers side by side and viewers have nothing to compare.',
     },
     {
       type: 'definition',
       id: 'payoff',
       term: 'Payoff',
-      text: 'The payoff is the closing beat of a vox pop edit: either the most surprising answer, which reframes the question, or the brand moment. A brand moment works only once viewers feel understood. Too early, and it’s an ad.',
+      text: 'The payoff is the closing beat of a vox pop edit: either the most surprising answer, which reframes the question, or the brand moment. A brand moment works only once viewers feel understood. Put it in too early and it’s an ad.',
     },
     {
       type: 'definition',
       id: 'jump-cut',
       term: 'Jump cut',
-      text: 'A jump cut is a cut within the same shot that skips a moment of time, so the person seems to jump forward. Use them to clear pauses from energetic answers. Use fewer on emotional ones, so those lines have room to land.',
+      text: 'A jump cut is a cut within the same shot that skips a moment of time, so the person seems to jump forward. Use them to clear pauses from energetic answers. But use fewer on emotional ones, so those lines have room to land.',
     },
     {
       type: 'definition',
       id: 'peak-valley',
       term: 'Peak and valley',
-      text: 'Peaks are the high-energy moments in raw footage: laughs, strong opinions, quick answers. Valleys are the quiet ones: a pause, a restarted sentence, a puzzled face. The PEAK-VALLEY approach keeps at least two valleys in the final cut, because a pause shows the question was real.',
+      text: 'Peaks are the high-energy moments in your raw footage: laughs, strong opinions, quick answers. Valleys are the quiet ones, like a pause, a restarted sentence or a puzzled face. With the PEAK-VALLEY approach, you keep at least two valleys in the final cut, because a pause shows nobody was reading a script.',
     },
     {
       type: 'definition',
       id: 'open-loop',
       term: 'Open loop',
-      text: 'An open loop is a tension a video raises and holds back from resolving, which gives viewers a reason to keep watching. The idea is often traced to Bluma Zeigarnik, but a 2025 meta-analysis found no memory advantage for unfinished tasks[^zeigarnik-meta]. Treat it as editing craft, not a law of the brain.',
+      text: 'An open loop is a tension a video raises and holds back from resolving, which gives viewers a reason to keep watching. The idea is often traced to Bluma Zeigarnik, but a 2025 meta-analysis found no memory advantage for unfinished tasks[^zeigarnik-meta]. So treat it as editing craft.',
     },
     {
       type: 'definition',
       id: 'caption-tease',
       term: 'Caption tease',
-      text: 'A caption tease is on-screen text that hints at what is coming instead of describing what viewers can already see. "Wait for the answer in the blue cap" gives a muted viewer a reason to stay. "People share their views" gives them none.',
+      text: `A caption tease is on-screen text that hints at what's coming instead of describing what viewers can already see. "Wait for the answer in the blue cap" gives a muted viewer a reason to stay. "People share their views" gives them none.`,
     },
 
     {
@@ -537,9 +537,9 @@ const post: Post = {
         after: {
           label: 'Teases',
           text: 'On screen: "Wait for the answer in the blue cap."',
-          points: ['Points to a beat that has not happened yet', 'Only works if the video then delivers it'],
+          points: [`Points to a beat that hasn't happened yet`, 'Only works if the video then delivers it'],
         },
-        note: 'Write the tease after the edit is locked, so the caption never promises a moment the cut does not have.',
+        note: `Write the tease after the edit is locked, so the caption never promises a moment the cut doesn't have.`,
       },
     },
 
@@ -547,13 +547,13 @@ const post: Post = {
       type: 'definition',
       id: 'safe-zone',
       term: 'Safe zone',
-      text: `The safe zone is the part of a vertical frame that the app's own buttons, captions and account name don't cover. The edges and the bottom of a Reel or Short are usually overlaid, so faces, question cards and captions belong nearer the centre. Check each app's current layout before export.`,
+      text: `The safe zone is the part of a vertical frame that the app's own buttons, captions and account name don't cover. The edges and the bottom of a Reel or Short are usually overlaid, so keep faces, question cards and captions nearer the centre. Check each app's current layout before you export.`,
     },
     {
       type: 'definition',
       id: 'code-switching-subtitles',
       term: 'Code-switching subtitles',
-      text: `Code-switching subtitles keep a participant's mix of languages, such as Hindi and English, or Kannada and English, instead of forcing one. People often switch mid-sentence, and that switch can be the most natural part of the clip. Subtitle what was said rather than asking for an English-only retake.`,
+      text: `Code-switching subtitles keep a participant's mix of languages, such as Hindi and English, or Kannada and English, instead of forcing one. Many people switch mid-sentence, and that switch can be the most natural part of the clip. Subtitle what was said, and don't ask for an English-only retake.`,
     },
 
     { type: 'cta', text: 'See the format on your own brand first. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
@@ -561,9 +561,9 @@ const post: Post = {
     // ---------------------------------------------------------------- Distribution and analytics
     { type: 'h2', id: 'distribution-terms', text: 'What do TOFU, MoFu and the analytics terms mean?', toc: 'Distribution and analytics' },
 
-    `TOFU, MoFu and BOFU name the top, middle and bottom of the marketing funnel, which tells you who a clip is for. The analytics terms describe what viewers did once they saw it.`,
+    `TOFU, MoFu and BOFU name the top, middle and bottom of the marketing funnel, which tells you who a clip is for, and the analytics terms describe what viewers did once they saw it.`,
 
-    `Our advice: read where people left before you count views. [Where to post vox pop videos](/blog/where-to-post-vox-pop-videos) covers each platform in turn.`,
+    `Before you count views, read where people left. [Where to post vox pop videos](/blog/where-to-post-vox-pop-videos) covers each platform in turn.`,
 
     'The three funnel stages are easiest to see side by side.',
 
@@ -573,9 +573,9 @@ const post: Post = {
       head: ['Stage', 'Who is watching', 'A vox pop that fits'],
       rowHeaders: true,
       rows: [
-        ['TOFU (top)', 'People who have never heard of you', 'A broad, easy question about a shared habit'],
+        ['TOFU (top)', 'People who don\'t know you yet', 'A broad, easy question about a shared habit'],
         ['MoFu (middle)', 'People who know you and are weighing it up', 'The honest second answer to a common objection'],
-        ['BOFU (bottom)', 'People close to buying', 'A blind test, a price guess or the product in real hands'],
+        ['BOFU (bottom)', 'People close to buying', 'A blind test, a price guess or the product in a stranger\'s hands'],
       ],
     },
 
@@ -583,19 +583,19 @@ const post: Post = {
       type: 'definition',
       id: 'tofu',
       term: 'TOFU',
-      text: `TOFU, the top of the funnel, is content for people who don't know your brand yet. Its job is attention and recognition, not selling. In vox pop terms, it is the broad, easy question about a shared habit that a stranger will happily stop for.`,
+      text: `TOFU, the top of the funnel, is content for people who don't know your brand yet. Its job is to win attention and recognition, and selling comes later. In vox pop terms, it's the broad, easy question about a shared habit that a stranger will happily stop for.`,
     },
     {
       type: 'definition',
       id: 'mofu',
       term: 'MoFu',
-      text: `MoFu, the middle of the funnel, is content for people who have noticed a brand but haven't decided. Its job is trust and consideration: objections, comparisons and real reasons. Street interviews suit the middle because an honest second answer sounds like a peer talking, not a brand selling.`,
+      text: `MoFu, the middle of the funnel, is content for people who have noticed your brand but haven't decided. Its job is trust and consideration, through objections, comparisons and the reasons people give. Street interviews suit the middle because a stranger's second answer sounds like a peer talking.`,
     },
     {
       type: 'definition',
       id: 'bofu',
       term: 'BOFU',
-      text: 'BOFU, the bottom of the funnel, is content for people close to buying. Its job is to answer the last doubts: price, fit, what it is like to use and where to buy. A vox pop here might show a blind test, a price guess or a product in real hands.',
+      text: `BOFU, the bottom of the funnel, is content for people close to buying. Its job is to answer the last doubts: price, fit, what it's like to use and where to buy. A vox pop here might show a blind test, a price guess or the product in a stranger's hands.`,
     },
 
     {
@@ -610,25 +610,25 @@ const post: Post = {
       type: 'definition',
       id: 'retention-curve',
       term: 'Retention curve',
-      text: 'A retention curve is the graph in a platform’s analytics that shows how many viewers are still watching at each moment. A steep early drop points to a weak hook. A dip in the middle points to a flat reaction section, and a drop before the end to a brand moment that came too early.',
+      text: 'A retention curve is the graph in a platform’s analytics that shows how many viewers are still watching at each moment. If it drops steeply early, your hook is weak. A dip in the middle points to a flat reaction section, and a drop before the end to a brand moment that came too early.',
     },
     {
       type: 'definition',
       id: 'stayed-to-watch',
       term: 'Stayed to watch',
-      text: '"Stayed to watch" is a YouTube Shorts analytics measure: the share of times viewers kept watching past the first seconds of a Short instead of swiping away[^yt-stayed-to-watch]. It was formerly labelled "viewed vs swiped away", and it is a quick read on whether an opening worked.',
+      text: '"Stayed to watch" is a YouTube Shorts analytics measure: the share of times viewers kept watching past the first seconds of a Short instead of swiping away[^yt-stayed-to-watch]. It used to be labelled "viewed vs swiped away", and it gives you a quick read on whether an opening worked.',
     },
     {
       type: 'definition',
       id: 'trial-reels',
       term: 'Trial Reels',
-      text: 'Trial Reels is an Instagram feature that shows a Reel to non-followers first, after which the creator decides whether to share it with followers[^trial-reels]. For street interviews, it is a low-risk way to test two hooks cut from the same footage before committing to one.',
+      text: `Trial Reels is an Instagram feature that shows a Reel to non-followers first, after which the creator decides whether to share it with followers[^trial-reels]. For street interviews, it's a low-risk way to test two hooks cut from the same footage before you commit to one.`,
     },
     {
       type: 'definition',
       id: 'boosting',
       term: 'Boosting',
-      text: 'Boosting means paying a platform to show an existing post to more people. Our rule: boost only clips that already held attention without paid help. Your audience has already run the test. Money rarely rescues a clip that nobody watched.',
+      text: `Boosting means paying a platform to show an existing post to more people. We'd boost only clips that already held attention without paid help, because your audience has already run the test. Money rarely rescues a clip that nobody watched.`,
     },
     {
       type: 'definition',
@@ -640,50 +640,50 @@ const post: Post = {
       type: 'definition',
       id: 'exposure-ladder',
       term: 'Exposure ladder',
-      text: 'An exposure ladder plans several meetings with one idea, each in a different format: a vox pop, a carousel, a talking head, a case study and a comment prompt. It draws on the mere-exposure effect, which research finds real but modest, and which fades with too much repetition[^mere-exposure].',
+      text: 'An exposure ladder plans how your audience meets one idea several times, each in a different format: a vox pop, a carousel, a talking head, a case study and a comment prompt. It draws on the mere-exposure effect, which research finds reliable but modest, and which fades with too much repetition[^mere-exposure].',
     },
 
     // ---------------------------------------------------------------- Legal and ethics
     { type: 'h2', id: 'legal-terms', text: 'Which legal terms apply to filming people in India?', toc: 'Legal and ethics' },
 
-    `Five terms cover the permission to film someone, the permission to use what they said, and the duty to say who paid for what.`,
+    `Five terms cover your permission to film someone, the permission to use what they said, and the duty to say who paid for what.`,
 
     {
       type: 'callout',
       tone: 'warning',
-      title: 'Not legal advice',
-      text: 'Get a signed release from everyone you feature, tell them where the video will appear, and have a lawyer check your forms. Our [guide to street interview consent in India](/blog/street-interview-consent-india) goes further.',
+      title: 'Check your forms with a lawyer',
+      text: `Get a signed release from everyone you feature and tell them where the video will appear. This isn't legal advice, so have a lawyer check your forms. Our [guide to street interview consent in India](/blog/street-interview-consent-india) goes further.`,
     },
 
     {
       type: 'definition',
       id: 'consent',
       term: 'Consent',
-      text: 'Consent, in a street interview, is a participant’s clear agreement to be filmed and for the footage to be used. They should know who is filming and where the video will appear. Good practice: say both on camera, get a signed release, and never feature anyone under 18 without a parent’s written consent.',
+      text: `Consent, in a street interview, is a participant’s clear agreement to be filmed and for the footage to be used. They should know who's filming and where the video will appear. Say both on camera and get a signed release. Never feature anyone under 18 without a parent’s written consent.`,
     },
     {
       type: 'definition',
       id: 'release-form',
       term: 'Release form',
-      text: 'A release form is a signed document in which a participant allows footage of them to be used, usually naming the brand, the purposes and the places it may appear. Get one from everyone you feature, keep it with the footage, and have a lawyer check the template.',
+      text: 'A release form is a signed document in which a participant allows footage of them to be used, usually naming the brand, the purposes and the places it will appear. Get one from everyone you feature, keep it with the footage, and have a lawyer check the template.',
     },
     {
       type: 'definition',
       id: 'dpdp-act',
       term: 'DPDP Act',
-      text: `The DPDP Act is India's Digital Personal Data Protection Act, 2023. The government notified its rules in November 2025, and they come into force in phases, with the consent and notice duties due around May 2027[^dpdp-rules]. A video of an identifiable person is personal data.`,
+      text: `The DPDP Act is India's Digital Personal Data Protection Act, 2023. The government notified its rules in November 2025, and they come into force in phases, with the consent and notice duties due around May 2027[^dpdp-rules]. If you film an identifiable person, the video is personal data.`,
     },
     {
       type: 'definition',
       id: 'disclosure',
       term: 'Disclosure',
-      text: `Disclosure means clearly labelling a material connection between a brand and the people promoting it. India's endorsement guidelines expect terms such as "advertisement", "sponsored" or "paid promotion"[^endorsement-know-hows]. In a vox pop, it applies when anyone featured is paid, works for the brand or was cast.`,
+      text: `Disclosure means clearly labelling a material connection between a brand and the people promoting it. India's endorsement guidelines expect terms such as "advertisement", "sponsored" or "paid promotion"[^endorsement-know-hows]. In a vox pop, you need it when anyone featured is paid, works for the brand or was cast.`,
     },
     {
       type: 'definition',
       id: 'usage-rights',
       term: 'Usage rights',
-      text: 'Usage rights set where and how a brand may use the final videos, such as its own channels and ads. Kreators.Army transfers usage rights for final videos on full payment, on the terms of your signed agreement. Trial videos are for review only. They can\'t be posted or used in ads unless you buy a package.',
+      text: `Usage rights set where and how you may use the final videos. With Kreators.Army, they pass to you on full payment, including ads, and your signed agreement sets the terms. Trial videos are for review only, so you can't post them or use them in ads unless you buy a package.`,
     },
 
     `One ethical line sits under all five. A staged vox pop passed off as spontaneous misleads the viewer, so if anyone on screen was cast, paid or works for the brand, say so.`,
@@ -691,43 +691,43 @@ const post: Post = {
     // ---------------------------------------------------------------- Working with a crew
     { type: 'h2', id: 'crew-terms', text: 'Which terms come up when you hire a vox pop crew?', toc: 'Working with a crew' },
 
-    `Six terms come up as soon as you talk to a crew: the brief, the trial, the pilot, the package, the lock list and revisions. They're defined here as Kreators.Army uses them. If another studio uses the same word, ask what theirs includes.`,
+    `Six terms come up as soon as you talk to a crew: the brief, the trial, the pilot, the package, the lock list and revisions. They're defined here as Kreators.Army uses them. So if another studio uses the same word, ask what theirs includes.`,
 
     {
       type: 'definition',
       id: 'brief',
       term: 'Vox pop brief',
-      text: 'A vox pop brief is a short document that tells a street-interview crew what a batch is for, before filming. It covers the objective, how prominent the brand should be, the response you want, the must-haves, a simple brand guide and 3 to 5 reference videos. It briefs the interaction, not the lines.',
+      text: 'A vox pop brief is a short document that tells a street-interview crew what your batch is for, before filming. It covers the objective, how prominent the brand should be, the response you want, the must-haves, a simple brand guide and 3 to 5 reference videos. It briefs the interaction and leaves out lines.',
     },
     {
       type: 'definition',
       id: 'trial',
       term: 'Trial',
-      text: `A trial is a short piece of work on your own brand that lets you see the format before you commit. At Kreators.Army, most trials are 1 to 3 videos. They're free unless we agree otherwise in writing before they start. We also confirm the scope in writing. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.`,
+      text: `A trial lets you see the format on your own brand before you commit. At Kreators.Army, most trials are 1 to 3 videos. They're free unless we agree otherwise in writing before they start. We confirm the scope in writing too. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.`,
     },
     {
       type: 'definition',
       id: 'pilot',
       term: 'Pilot',
-      text: 'A pilot is the first paid engagement after a trial: a month to check we\'re a good fit. It isn\'t a retainer contract. You give consolidated feedback, choose a package for one brand, sign a pilot agreement and pay in advance. A batch usually takes 14 to 21 days, and the exact delivery dates are confirmed in that agreement once pre-production alignment is complete. If we carry on after the pilot, it\'s on a retainer: 3 months minimum, paid monthly at the prices on our pricing page. Taxes are extra.',
+      text: `A pilot is the paid month after a trial that checks we're a good fit, and it isn't a retainer. Choose a package for one brand, sign the pilot agreement and pay in advance. The agreement confirms exact delivery dates once planning is done. If we carry on after the pilot, it's on a retainer: 3 months minimum, paid monthly at the prices on our pricing page. Taxes are extra.`,
     },
     {
       type: 'definition',
       id: 'package',
       term: 'Package',
-      text: `A package is a fixed batch of videos for one brand, paid in full in advance. At Kreators.Army, 5 videos cost ₹50,000 and 10 cost ₹85,000. Twenty cost ₹1,50,000 and blocks of 5 beyond that cost ₹35,000 each. GST is extra where applicable. Packages can't be split across brands.`,
+      text: `A package is a fixed batch of videos for one brand, and you pay for it in full in advance. At Kreators.Army, 5 videos cost ₹50,000 and 10 cost ₹85,000. Twenty cost ₹1,50,000 and blocks of 5 beyond that cost ₹35,000 each. GST is extra where applicable. You can't split a package across brands.`,
     },
     {
       type: 'definition',
       id: 'lock-list',
       term: 'Lock list',
-      text: 'The lock list is the nine points Kreators.Army fixes before each shoot. They are the objective, the products, the audience, the core message, the response you want, required brand information, must-haves, things to avoid and special production needs. Changing them after filming can mean extra editing or a reshoot.',
+      text: `The lock list is the nine points Kreators.Army fixes before each shoot. They're the objective, the products, the audience, the core message, the response you want, required brand information, must-haves, things to avoid and special production needs. Changing them after filming can mean extra editing or a reshoot.`,
     },
     {
       type: 'definition',
       id: 'revisions',
       term: 'Revisions',
-      text: 'Revisions are changes requested after the edit. Minor, edit-level ones, such as text, trims, order and captions, are included in Kreators.Army packages. A different concept, new footage or a reshoot is discussed separately first, and feedback works best through one point of contact.',
+      text: 'Revisions are changes you ask for after the edit. Minor, edit-level ones, such as text, trims, order and captions, are included in Kreators.Army packages. A different concept, new footage or a reshoot is discussed separately first, and feedback works best through one point of contact.',
     },
 
     {
@@ -737,21 +737,21 @@ const post: Post = {
       intro: 'The crew terms above, in the order you meet them.',
       steps: [
         { name: 'Send the brief', text: 'Tell us the objective, how your brand should show up and what every video must include.' },
-        { name: 'Review the trial', text: 'See the format on your own brand. Most trials are 1 to 3 videos, usually ready 7 to 14 days after the scope is agreed in writing.' },
-        { name: 'Send consolidated feedback', text: 'Share feedback through one point of contact, then choose a package.' },
-        { name: 'Sign and prepay', text: 'Sign the pilot agreement and pay in advance. Production starts when payment arrives.' },
+        { name: 'Review the trial', text: 'See the format on your own brand. Most trials are 1 to 3 videos, usually ready 7 to 14 days after we confirm the scope.' },
+        { name: 'Send your feedback', text: 'Share feedback through one point of contact, then choose a package.' },
+        { name: 'Sign and prepay', text: 'Sign the pilot agreement and pay in advance. Work starts when your payment arrives.' },
         { name: 'Lock the list', text: 'Before each shoot, fix the nine points of the [lock list](#lock-list) with us.' },
-        { name: 'Shoot, edit and review', text: 'We produce the batch in one planned cycle, usually 14 to 21 days, with review checkpoints where useful.' },
-        { name: 'Receive the rights', text: 'Usage rights for the final videos transfer on full payment.' },
+        { name: 'Shoot, edit and review', text: 'We make the batch in one planned cycle, usually 14 to 21 days, with check-ins where useful.' },
+        { name: 'Get the usage rights', text: 'Usage rights for the final videos pass to you on full payment, including ads.' },
       ],
     },
 
-    'Short answers on price, payment and timing are on our [FAQ page](/faq).',
+    `Short answers on price, payment and timing are on our [FAQ page](/faq).`,
 
     // ---------------------------------------------------------------- Practice
     { type: 'h2', id: 'test-yourself', text: 'How well do you know the terms?', toc: 'Test yourself' },
 
-    `Three ways to check: a table of the pairs people mix up, a deck of flashcards and a six-question quiz. Use them before a shoot, or with someone new to the team.`,
+    `You can test yourself three ways, with a table of the pairs people mix up, a deck of flashcards and a six-question quiz. Use them before a shoot, or with someone new to the team.`,
 
     {
       type: 'table',
@@ -764,7 +764,7 @@ const post: Post = {
         ['Hook and cold open', 'Any opening that earns attention, against one way to deliver it'],
         ['Second question rule and two-answer rule', 'The move ("why, though?") and the pattern it relies on'],
         ['Consent and release form', 'The agreement itself, and the signed record of it'],
-        ['Trial and pilot', 'A look at the format on your brand, then a first package: a month to check the fit, before any retainer'],
+        ['Trial and pilot', 'A look at the format on your brand, then a first paid month to check the fit'],
       ],
     },
 
@@ -773,15 +773,15 @@ const post: Post = {
       widget: 'flipCards',
       id: 'glossary-flashcards',
       props: {
-        title: 'Flashcards: name the term',
+        title: 'Name the term on each card',
         cards: [
-          { front: 'Repeat their last two or three words, then say nothing.', back: '**ECHO technique.** Extract, confirm, hold, observe. Negotiators call it mirroring.', tag: 'Interview' },
-          { front: 'Ask about the moment they almost did not buy.', back: '**FAULT line.** Doubt first, then what changed, then the feeling.', tag: 'Interview' },
+          { front: 'Repeat their last two or three words, then say nothing.', back: '**ECHO technique.** You extract, confirm, hold and observe. Negotiators call it mirroring.', tag: 'Interview' },
+          { front: `Ask about the moment they almost didn't buy.`, back: '**FAULT line.** Doubt first, then what changed, then the feeling.', tag: 'Interview' },
           { front: 'Offer a slightly wrong guess and let them correct you.', back: '**DROP.** Displace, restate, observe, pull.', tag: 'Interview' },
           { front: 'Ground, raise, ask, validate, escalate, leave.', back: '**GRAVEL.** Small talk to the stakes question, ending in silence.', tag: 'Interview' },
           { front: 'Permission, anchoring, catalyst, extraction.', back: '**PACE.** The four-part opening of a street interview.', tag: 'Interview' },
-          { front: 'Safety, territory, anchoring, challenge, conclusion.', back: '**S.T.A.C.K.** Five beats for one short conversation. Not the STACK protocol.', tag: 'Interview' },
-          { front: 'The first answer is polite. The second is honest.', back: '**Two-answer rule.** Middle-of-funnel content is built from the second one.', tag: 'Interview' },
+          { front: 'Safety, territory, anchoring, challenge, conclusion.', back: '**S.T.A.C.K.** Five beats for one short conversation, separate from the STACK protocol.', tag: 'Interview' },
+          { front: 'Plan for the answer that comes after the polite one.', back: '**Two-answer rule.** Middle-of-funnel content is built from the second one.', tag: 'Interview' },
           { front: 'Anything a person gives you to work with: a line, a pause, a look.', back: '**Offer.** A stage term. Ignoring one is called blocking.', tag: 'Improv' },
           { front: 'The video starts on the sharpest answer, with no intro.', back: '**Cold open.** One way to deliver the hook.', tag: 'Editing' },
           { front: 'Supporting footage cut over the interview: hands, product, street.', back: '**B-roll.** It hides jump cuts and gives a line room to land.', tag: 'Production' },
@@ -820,9 +820,9 @@ const post: Post = {
           {
             q: 'Before booking a shoot, you read your ad headline to three strangers and watch their faces.',
             options: [
-              { text: 'Warm-up question', points: 0, why: 'A warm-up happens on camera, before the real question.' },
+              { text: 'Warm-up question', points: 0, why: 'A warm-up happens on camera, before the main question.' },
               { text: 'Trial', points: 0 },
-              { text: 'Pressure test', points: 1, why: 'Right. Nothing is filmed; you are testing the message.' },
+              { text: 'Pressure test', points: 1, why: `Right. Nothing is filmed, because you're testing the message.` },
             ],
             explain: 'Fix the message before you spend on production.',
           },
@@ -830,15 +830,15 @@ const post: Post = {
             q: 'One person in the final edit works at the brand’s own office.',
             options: [
               { text: 'Disclosure', points: 1, why: 'Right. The connection needs a clear label.' },
-              { text: 'Release form', points: 0, why: 'They still need to sign one, but the issue here is the label.' },
+              { text: 'Release form', points: 0, why: 'They still need to sign one, but this question is about the label.' },
               { text: 'Usage rights', points: 0 },
             ],
             explain: 'Anyone paid, cast or employed by the brand should be disclosed.',
           },
           {
-            q: 'You want to test two openings on people who do not follow you before your followers see either.',
+            q: `You want to test two openings on people who don't follow you before your followers see either.`,
             options: [
-              { text: 'Boosting', points: 0, why: 'Boosting pays for reach. It does not hold a Reel back from followers.' },
+              { text: 'Boosting', points: 0, why: `Boosting pays for reach. It doesn't hold a Reel back from followers.` },
               { text: 'Trial Reels', points: 1, why: 'Right. Non-followers see it first, and you decide what happens next.' },
               { text: 'Exposure ladder', points: 0 },
             ],
@@ -848,7 +848,7 @@ const post: Post = {
             q: 'A participant keeps returning to what their mother thinks, and the host builds the next questions around it.',
             options: [
               { text: 'Heighten', points: 0, why: 'Close. Heightening raises one moment; here the repeat itself is the point.' },
-              { text: 'Gift', points: 0, why: 'A gift is one unplanned moment, not a pattern.' },
+              { text: 'Gift', points: 0, why: 'A gift is one unplanned moment, and this is a pattern.' },
               { text: 'Game of the scene', points: 1, why: 'Right. Spot the repeat, then play it.' },
             ],
             explain: 'The repeat can become the through-line of the edit.',
@@ -865,25 +865,25 @@ const post: Post = {
     // ---------------------------------------------------------------- Close
     { type: 'h2', id: 'learn-first', text: 'Which five terms should you learn first?', toc: 'Five to learn first' },
 
-    `For a first street interview, start with these five. In our view, the question, the follow-up and the paperwork are where first shoots slip.`,
+    `For a first street interview, start with these five. We think first shoots slip on the question, the follow-up and the paperwork.`,
 
     {
       type: 'list',
       ordered: true,
       items: [
-        '[Warm-up question](#warm-up-question): One easy question before the real one changes the answer you get.',
+        '[Warm-up question](#warm-up-question): One easy question before the main one changes the answer you get.',
         '[A/B question](#ab-question): The simplest question to answer while walking, and it starts a debate on its own.',
         '[ECHO technique](#echo): Two or three words back, then silence. It costs nothing, and you can practise it on a friend tonight.',
-        '[Two-answer rule](#two-answer-rule): Plan for the second answer, not the first.',
-        '[Release form](#release-form): No signed release, no clip. Sort the paperwork before the camera rolls.',
+        '[Two-answer rule](#two-answer-rule): Plan for the second answer, which comes after one gentle follow-up.',
+        `[Release form](#release-form): If someone hasn't signed a release, you can't use the clip, so sort the paperwork before the camera rolls.`,
       ],
     },
 
-    `Each of these is easier to spot on screen than on the page. Watch three videos from [our library of real street interviews](/video-library) with the list beside you.`,
+    `Each of these is easier to spot on screen than on the page. So watch three videos from [our library of street interviews](/video-library) with the list beside you.`,
 
-    `We control the question, the setup, who we approach, the follow-up and the edit. We can't control exactly how a stranger will respond in the moment. These words help you plan for that. They don't remove it.`,
+    `These terms help you plan the parts a crew controls, from the question and the setup to who you approach, the follow-up and the edit. But nobody can control exactly how a stranger will respond in the moment.`,
 
-    `To watch these terms at work on your own product, start with a trial. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. [Request a trial video](/contact).`,
+    `To watch these terms at work on your own product, start with a trial. [Request a trial video](/contact).`,
   ],
 
   faqs: [
@@ -893,23 +893,23 @@ const post: Post = {
     },
     {
       q: "What's the difference between vox pop and man-on-the-street?",
-      a: 'There is no real difference in format. Both describe a host stopping passers-by in a public place to answer one question on camera. "Vox pop" comes from the Latin phrase, "man-on-the-street" is an older and gendered name, and "street interview" is the plain, neutral one. Kreators.Army uses vox pop and street interview interchangeably.',
+      a: `There's no difference in format. Both describe a host stopping passers-by in a public place to answer one question on camera. "Vox pop" comes from the Latin phrase, "man-on-the-street" is an older name that assumes a man, and "street interview" is the neutral one. Kreators.Army uses vox pop and street interview to mean the same thing.`,
     },
     {
       q: 'What is b-roll?',
-      a: 'B-roll is the supporting footage cut over or between the main interview: the product in someone’s hand, the street, a queue, a close-up of packaging. In a vox pop, b-roll hides jump cuts and shows where the conversation happened. Shoot a little at every spot. Never cover a face with it during the line that matters.',
+      a: 'B-roll is the supporting footage cut over or between the main interview: the product in someone’s hand, the street, a queue, a close-up of packaging. In a vox pop, b-roll hides jump cuts and shows where the conversation happened. Shoot a little at every spot. Don’t cover a face with it during the line that matters.',
     },
     {
       q: 'What is a lav mic?',
-      a: 'A lav mic, or lavalier microphone, is a small microphone clipped to clothing near the chest. It picks up a speaker’s voice clearly even on a noisy street. A handheld mic is the visible alternative: strangers can see who is asking, and it passes easily from person to person. Pick by the shot, not by habit.',
+      a: `A lav mic, or lavalier microphone, is a small microphone clipped to clothing near the chest. It picks up a speaker’s voice clearly even on a noisy street. A handheld mic is the visible alternative: strangers can see who's asking, and it passes easily from person to person. Pick the mic to suit the shot.`,
     },
     {
       q: 'What does MoFu mean?',
-      a: 'MoFu means middle of the funnel: content for people who already know a brand exists but have not decided whether it is for them. MoFu content answers objections and comparisons. Street interviews suit it because a stranger’s honest second answer sounds like a peer talking, not a brand selling.',
+      a: `MoFu means middle of the funnel: content for people who already know a brand exists but haven't decided whether it's for them. MoFu content answers objections and comparisons. Street interviews suit it because a stranger’s second answer sounds like advice from a peer.`,
     },
     {
       q: 'What is a release form?',
-      a: 'A release form is a signed document in which a person agrees that footage of them can be used, usually naming the brand, the purpose and where it will appear. Get one from everyone you feature in a vox pop, and have a lawyer check the template. This is general information, not legal advice.',
+      a: 'A release form is a signed document in which a person agrees to the use of footage of them. It usually names the brand, the purpose and where the footage will appear. Get one from everyone you feature in a vox pop, and have a lawyer check the template.',
     },
     {
       q: 'Are GRAVEL, PACE and FLIP standard industry terms?',

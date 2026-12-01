@@ -28,7 +28,7 @@ export function Pricing() {
   return (
     <section id="pricing" className="section price-section">
       <div className="wrap">
-        <SectionHead eyebrow="Pricing" title="Priced per batch, paid up front" lead="Every package is for one brand and paid in full before production. The bigger the batch, the lower the rate per video. Usage rights, including ads, come with full payment." />
+        <SectionHead eyebrow="Pricing" title="You pay per batch, up front" lead="Each package covers one brand and is paid in full before production. The bigger the batch, the less each video costs." />
         <PackageCards compact className="price-cards" />
 
         <Reveal className="price-row">

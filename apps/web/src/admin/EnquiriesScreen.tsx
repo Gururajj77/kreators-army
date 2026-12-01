@@ -4,7 +4,8 @@
 // pipeline summary (open enquiries, Won and the deal values added up) and "Add enquiry" for WhatsApp, phone and email leads (AddEnquiryDialog).
 // Two panes on desktop; on phones the list, then the detail on its own page (/admin/enquiries/:id). (form7) A second Segment, All · Complete ·
 // Partial: partial leads are briefs the visitor stopped before sending, saved step by step, each with "Stopped at step N: <title>".
-// (alerts) A small "Email alerts" disclosure under the summary: On / Paused / Not set up, and "Send test" (one fake OpnForm submission).
+// (alerts) A small "Email alerts" disclosure: On / Paused / Not set up, and "Send test" (one fake OpnForm submission). (founder 2026-12-01)
+// It sits in the header left of Export CSV. The filter line: Select, All · Complete · Partial, the search, then All · Trial briefs · Questions.
 // (enq, 2026-12-01) "All" is every stage except Archived (the list, its CSV); Archived is its own tab, last, while any archived row exists.
 // "Select" turns on a check per row, "Select all shown", and a bar: Archive (Unarchive on the Archived tab), Delete (with a confirm) and
 // Cancel, over POST /leads/bulk in parts of LEAD_BULK_MAX. The selection clears after an action and when the tab or a filter changes.
@@ -256,12 +257,6 @@ export function EnquiriesScreen() {
         </button>
       </div>
     </div>
-  ) : leads.length > 0 ? (
-    <div className="adm-enq-listbar">
-      <button ref={selectBtn} type="button" className="btn btn-sm btn-ghost" onClick={startSelecting} data-enq-select>
-        <ListChecks className="size-4" aria-hidden /> Select
-      </button>
-    </div>
   ) : null;
 
   let listBody;
@@ -333,6 +328,7 @@ export function EnquiriesScreen() {
           Enquiries
         </h1>
         <div className="adm-head-actions">
+          <AlertsPanel />
           <a className="btn btn-sm btn-ghost" href={csv} download data-csv>
             <Download className="size-4" aria-hidden /> Export CSV
           </a>
@@ -357,8 +353,6 @@ export function EnquiriesScreen() {
           </span>
         </p>
       )}
-
-      <AlertsPanel />
 
       <div className="adm-enq-tools">
         <TabBar
@@ -387,35 +381,49 @@ export function EnquiriesScreen() {
             count: t.id === 'new' ? stages?.new : undefined,
           }))}
         />
-        <Segment
-          label="Kind"
-          size="sm"
-          className="adm-kind"
-          value={kind}
-          onChange={(v) => setParam('kind', v === 'all' ? null : v)}
-          options={[
-            { value: 'all', label: 'All' },
-            { value: 'trial', label: 'Trial briefs' },
-            { value: 'question', label: 'Questions' },
-          ]}
-        />
-        <Segment
-          label="Sent or partial"
-          size="sm"
-          className="adm-done"
-          value={done}
-          onChange={(v) => setParam('completion', v === 'all' ? null : v)}
-          options={[
-            { value: 'all', label: 'All' },
-            { value: 'complete', label: 'Complete' },
-            { value: 'partial', label: stage !== 'all' && partialStages?.[stage] ? `Partial (${partialStages[stage]})` : 'Partial' },
-          ]}
-        />
-        <label className="adm-search adm-search-sm">
-          <Search className="size-4" aria-hidden />
-          <span className="sr-only">Search enquiries by name, email, brand or phone</span>
-          <input type="search" placeholder="Search name, email, brand" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} />
-        </label>
+        {/* (founder 2026-12-01) One line: Select, All · Complete · Partial, the search, then All · Trial briefs · Questions at the right. */}
+        <div className="adm-enq-filters">
+          <button
+            ref={selectBtn}
+            type="button"
+            className="btn btn-sm btn-ghost adm-enq-select"
+            aria-pressed={showBar}
+            disabled={!!bulkBusy || (!showBar && !leads.length)}
+            onClick={showBar ? stopSelecting : startSelecting}
+            data-enq-select
+          >
+            <ListChecks className="size-4" aria-hidden /> Select
+          </button>
+          <Segment
+            label="Sent or partial"
+            size="sm"
+            className="adm-done"
+            value={done}
+            onChange={(v) => setParam('completion', v === 'all' ? null : v)}
+            options={[
+              { value: 'all', label: 'All' },
+              { value: 'complete', label: 'Complete' },
+              { value: 'partial', label: stage !== 'all' && partialStages?.[stage] ? `Partial (${partialStages[stage]})` : 'Partial' },
+            ]}
+          />
+          <label className="adm-search adm-search-sm">
+            <Search className="size-4" aria-hidden />
+            <span className="sr-only">Search enquiries by name, email, brand or phone</span>
+            <input type="search" placeholder="Search name, email, brand" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <Segment
+            label="Kind"
+            size="sm"
+            className="adm-kind"
+            value={kind}
+            onChange={(v) => setParam('kind', v === 'all' ? null : v)}
+            options={[
+              { value: 'all', label: 'All' },
+              { value: 'trial', label: 'Trial briefs' },
+              { value: 'question', label: 'Questions' },
+            ]}
+          />
+        </div>
       </div>
 
       <div className="adm-enq-panes">
@@ -572,16 +580,39 @@ function testLines(r: AdminAlertsTest): { ok: boolean; head: string; matched: st
 }
 
 /**
- * (alerts) Email alerts: each sent enquiry is relayed to a private OpnForm form that emails the founder (apps/api src/alerts.ts). Closed by
- * default, one line tall; on a phone it shows above the list and is hidden while an enquiry is open on its own page.
+ * (alerts) Email alerts: each sent enquiry is relayed to a private OpnForm form that emails the founder (apps/api src/alerts.ts). (founder
+ * 2026-12-01) A button in the header, left of Export CSV, that opens a small panel; on a phone the panel opens in place, and it is hidden
+ * while an enquiry is open on its own page.
  */
 function AlertsPanel() {
   const q = useQuery({ queryKey: keys.alerts, queryFn: adminApi.alerts, staleTime: 60_000, retry: retryOnce });
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<AdminAlertsTest | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  const box = useRef<HTMLDetailsElement>(null);
   const s = q.data;
   const ready = !!s && s.formSet && s.tokenSet;
+
+  // (founder 2026-12-01) It sits in the header now, so it opens as a small panel: a press outside or Esc closes it.
+  useEffect(() => {
+    const d = box.current;
+    if (!d) return;
+    const onDown = (e: PointerEvent) => {
+      if (d.open && !d.contains(e.target as Node)) d.open = false;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || !d.open) return;
+      e.preventDefault();
+      d.open = false;
+      d.querySelector('summary')?.focus();
+    };
+    document.addEventListener('pointerdown', onDown);
+    d.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      d.removeEventListener('keydown', onKey);
+    };
+  }, []);
   const state: { label: string; tone: ChipTone } = !s
     ? { label: q.isError ? 'Unknown' : '…', tone: 'grey' }
     : s.on
@@ -606,7 +637,7 @@ function AlertsPanel() {
   const lines = result ? testLines(result) : null;
 
   return (
-    <details className="adm-alerts" data-alerts>
+    <details ref={box} className="adm-alerts" data-alerts>
       <summary>
         <span className="adm-alerts-title">Email alerts</span>
         <StatusChip tone={state.tone}>{state.label}</StatusChip>

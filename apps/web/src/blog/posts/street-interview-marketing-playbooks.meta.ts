@@ -2,9 +2,9 @@ import type { PostMeta } from '../types';
 
 const meta: PostMeta = {
   slug: 'street-interview-marketing-playbooks',
-  title: 'Street interview marketing: 10 playbooks for D2C brands',
+  title: '10 street interview marketing playbooks for D2C brands',
   metaTitle: 'Street interview marketing for D2C brands | Kreators.Army',
-  description: 'Ten street interview playbooks for D2C brands: build familiar trust, design for sharing, keep the pauses, own a question, lead with doubt, log what people say.',
+  description: 'Ten street interview marketing playbooks for D2C brands, from asking about habits and keeping the pauses to leading with doubt and logging what buyers say.',
   primaryQuery: 'street interview marketing',
   secondaryQueries: [
     'street interview ads',
@@ -14,8 +14,8 @@ const meta: PostMeta = {
     'street interview ads india',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
-  readingMinutes: 31,
+  dateModified: '2026-12-01',
+  readingMinutes: 30,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

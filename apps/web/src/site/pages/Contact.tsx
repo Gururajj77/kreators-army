@@ -12,12 +12,13 @@ import { SITE, SOCIALS, TRIAL_DAYS, TRIAL_FROM, whatsappHref, whatsappPhone } fr
 // direct contacts and what happens next, so the first field is in a phone's first screen.
 // /contact-us is an alias that must keep working; search engines index the one address.
 
-/** content §3.5, "What happens next", trial mode. (Founder answers 2026-12-01) The trial's days count from the scope confirmation (step 2). */
+/** content §3.5, "What happens next", trial mode. (Founder answers 2026-12-01) The trial's days count from the scope confirmation (step 2).
+ *  (voice round) The trial's cost is said once, in full, in the lead above; the steps say what happens and when. */
 const NEXT_STEPS = [
   'We read your brief and usually reply within 48 to 72 hours.',
-  "We confirm the trial's scope in writing. The trial is free unless we agree otherwise.",
-  `We make the trial on your brand, usually 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}.`,
-  'You review it and decide whether to continue.',
+  "Next, we confirm the trial's scope with you in writing.",
+  `Most trials are 1 to 3 videos on your brand, usually ready ${TRIAL_DAYS} ${TRIAL_FROM}.`,
+  'You review them and decide whether to continue.',
 ];
 
 /** The brand marks in one weight, on a 24 px grid (lucide has no brand icons). The same drawings as the footer's. */
@@ -128,7 +129,7 @@ export default function Contact() {
     <section className="contact">
       <Seo
         title="Request a trial video"
-        description="Request a free vox pop trial video, or ask a question. Fill in the guided brief, email us, or WhatsApp or call. We usually reply within 48 to 72 hours."
+        description="Request a free vox pop trial video or ask us a question. Fill in the guided brief, or email, WhatsApp or call us. We usually reply within 48 to 72 hours."
         canonical="/contact"
       />
       <div className="ground" aria-hidden />
@@ -142,7 +143,7 @@ export default function Contact() {
                 Tell us about your <span className="g-word">brand</span>
               </>
             }
-            lead="Tell us what you sell and who it's for. Send the trial brief, or as much of it as you have now. The trial is free unless we agree otherwise, and we usually reply within 48 to 72 hours."
+            lead="Tell us what you sell and who it's for. Send the trial brief, or as much of it as you have now. The trial is free unless we agree otherwise in writing before it starts."
           />
         </div>
 
@@ -170,7 +171,7 @@ export default function Contact() {
                 ))}
               </ol>
               <Link to="/trial#after" className="contact-after">
-                Every step after the trial
+                What happens after the trial
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </>

@@ -2,14 +2,14 @@ import type { PostMeta } from '../types';
 
 const meta: PostMeta = {
   slug: 'vox-pop-funnel',
-  title: 'The vox pop stack: a plan for every funnel stage',
-  metaTitle: 'The vox pop stack for every funnel stage | Kreators.Army',
-  description: 'One five-beat interview and three question families: belonging for reach, career for trust, money and identity for the decision. A full-funnel vox pop plan.',
+  title: 'The vox pop stack, a street interview plan for every funnel stage',
+  metaTitle: 'A vox pop funnel plan for every stage | Kreators.Army',
+  description: 'Plan a vox pop funnel with one five-beat street interview and three question families: belonging for reach, career for trust, and money for the decision.',
   primaryQuery: 'vox pop funnel',
   secondaryQueries: ['full funnel video content', 'street interview funnel', 'tofu mofu bofu video', 'full funnel video strategy', 'five beat interview'],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
-  readingMinutes: 29,
+  dateModified: '2026-12-01',
+  readingMinutes: 30,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

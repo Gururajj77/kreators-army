@@ -2,10 +2,10 @@ import type { PostMeta } from '../types';
 
 const meta: PostMeta = {
   slug: 'psychology-of-vox-pop',
-  title: 'Why vox pops work: 7 psychology effects explained',
-  metaTitle: 'Why vox pops work: 7 psychology effects | Kreators.Army',
+  title: 'Why vox pops work, and the 7 psychology effects behind them',
+  metaTitle: 'Why vox pops work, in 7 psychology effects | Kreators.Army',
   description:
-    'Open loops, the pratfall effect, loss aversion, in-group signals, the IKEA effect, dissonance and mere exposure: what research says and how vox pops use it.',
+    "Seven psychology effects help explain why people keep watching vox pops. See what the studies found, which claims don't hold up, and how to use each one.",
   primaryQuery: 'why vox pops work',
   secondaryQueries: [
     'psychology of street interviews',
@@ -17,8 +17,8 @@ const meta: PostMeta = {
     'cognitive dissonance marketing',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
-  readingMinutes: 30,
+  dateModified: '2026-12-01',
+  readingMinutes: 31,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

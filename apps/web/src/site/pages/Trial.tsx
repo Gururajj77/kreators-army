@@ -54,7 +54,7 @@ function Hero() {
               See it on your <span className="g-word">own</span> brand, free
             </>
           }
-          lead={`A short trial on your own brand, so you can judge the format before you buy a package. Most trials are 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}. It's free, and it doesn't commit you to anything.`}
+          lead={`Send us a brief, and we'll make a trial so you can judge the format before you buy. Most trials are 1 to 3 videos, usually ready ${TRIAL_DAYS} ${TRIAL_FROM}.`}
         >
           <PrimaryCta size="lg" />
           <Cta to="#brief" kind="ghost" size="lg">
@@ -86,12 +86,12 @@ function QuietLine() {
 
 // ---------- What the trial is ----------
 
-/** (founder answers 2026-12-01) The trial's days count from the scope confirmation ("when scope is confirmed"), said in the first tile. */
+/** (founder answers 2026-12-01) The trial's days count from the scope confirmation ("when scope is confirmed"), said once, in the hero's lead. */
 const WHAT: { Glyph: LucideIcon; title: string; body: string }[] = [
-  { Glyph: Frame, title: 'Free, and short', body: `Most trials are 1 to 3 videos on your own brand, usually ready ${TRIAL_DAYS} ${TRIAL_FROM}. The trial is free unless we agree otherwise in writing before it starts.` },
+  { Glyph: Frame, title: 'Free to try', body: 'The trial is free unless we agree otherwise in writing before it starts.' },
   // (v-site) "the scope", not "that scope": each tile is read on its own (a rail on phones), and the tile before it ends on the trial being free.
-  { Glyph: FileSignature, title: 'Agreed in writing', body: "We confirm the scope in writing, so you know what you'll get and when the days start." },
-  { Glyph: DoorOpen, title: 'No obligation either way', body: 'Nothing in the trial commits you, or us, to a package.' },
+  { Glyph: FileSignature, title: "You'll know what you're getting", body: "We confirm the scope with you first, so you know what we'll make and when the days start." },
+  { Glyph: DoorOpen, title: 'Neither side has to go ahead', body: 'Nothing in the trial commits you, or us, to a package.' },
 ];
 
 function WhatItIs() {
@@ -129,12 +129,12 @@ interface BriefCard {
 }
 
 const BRIEF_CARDS: BriefCard[] = [
-  { title: 'Objective', question: 'What are these videos mainly for?', options: OBJECTIVE_OPTIONS },
-  { title: 'Brand integration', question: 'How much should the brand show?', options: INTEGRATION_OPTIONS },
-  { title: 'Desired viewer response', question: 'After watching, what should people think, feel or do? (In your words.)', drawn: 'write' },
-  { title: 'Non-negotiables', question: 'What must every video include?', options: MUST_HAVE_OPTIONS },
-  { title: 'Brand guide', question: 'A simple guide to your brand, linked or attached.', guide: true },
-  { title: 'References', question: '3 to 5 videos that best show the direction you want.', drawn: 'refs' },
+  { title: 'Your goal', question: 'What are these videos mainly for?', options: OBJECTIVE_OPTIONS },
+  { title: 'Your brand on screen', question: 'How much should the brand show?', options: INTEGRATION_OPTIONS },
+  { title: 'How viewers should react', question: 'After watching, what should people think, feel or do? (In your words.)', drawn: 'write' },
+  { title: 'Must-haves', question: 'What must every video include?', options: MUST_HAVE_OPTIONS },
+  { title: 'Your brand guide', question: 'A simple guide to your brand, linked or attached.', guide: true },
+  { title: 'Reference videos', question: '3 to 5 videos that best show the direction you want.', drawn: 'refs' },
 ];
 
 function Brief() {
@@ -150,8 +150,8 @@ function Brief() {
     <section id="brief" className="section band-alt tr-brief">
       <div className="wrap">
         <SectionHead
-          title="The brief steers everything"
-          lead="Please fill in the brief before the shoot. Every creative choice on the trial starts there. The request form walks you through it."
+          title="Your brief shapes the trial"
+          lead="Fill in the brief before the shoot, because each creative choice on the trial starts there. The request form walks you through it."
         />
         <div ref={grid} className="tr-brief-stage" data-bubble-bounds="">
           <span className="tr-sochu" aria-hidden>
@@ -215,8 +215,8 @@ function Brief() {
             <div className="tr-note-copy">
               <h3 className="h3">Lock it before we film</h3>
               <p>
-                Lock the creative direction, branding and must-haves before the shoot. New asks or changes after filming may need extra editing, changed
-                deliverables, or a reshoot if they need footage we didn't film.
+                Settle the creative direction, branding and must-haves before the shoot. A new ask or change after filming may need extra editing or
+                changed deliverables, or a reshoot if it needs footage we didn't film.
               </p>
             </div>
             <span className="tr-note-gola" aria-hidden>
@@ -264,7 +264,7 @@ const SAMPLE = {
 } as Video;
 
 /** (founder answer 3) The short version; Terms section 4 keeps the full one, linked under the list. */
-const RULES = ['Trial videos are for review only.', "They can't be posted or used in ads unless you buy a package.", "If we don't go ahead, they stay unused."];
+const RULES = ['Trial videos are for review only.', "They can't be posted or used in ads unless you buy a package.", "If we don't go ahead, nobody uses them."];
 
 /**
  * (hover7) The phone plays on hover like every video on the site: the poster's own reel (heroVideo, by HERO.brand), its stored clip only (pub8: a MEGA reel never
@@ -287,7 +287,7 @@ function TrialContent() {
     <section id="trial-content" className="section tr-content">
       <div className="wrap tr-content-in">
         <div className="tr-content-copy">
-          <SectionHead center={false} title="Trial videos are for a look, not a post" />
+          <SectionHead center={false} title="What you can do with trial videos" />
           <Reveal as="ul" className="tr-rules">
             {RULES.map((r, i) => (
               <li key={r} style={{ '--i': i } as CSSProperties}>
@@ -356,7 +356,7 @@ function After() {
   return (
     <section id="after" className="section band-dark tr-after">
       <div className="wrap">
-        <SectionHead title="If you want to continue" lead="This is how a package runs, from your feedback to your batch." />
+        <SectionHead title="What happens after the trial" lead="If you go ahead, a package runs like this, from your feedback to your finished batch." />
         <div ref={box} className="tr-after-tl">
           <EditTimeline
             mode="reveal"
@@ -391,7 +391,7 @@ export default function Trial() {
     <div className="tr">
       <Seo
         title="Free vox pop trial video for your brand"
-        description={`See vox pop on your own brand before you buy. The trial is free unless agreed otherwise in writing. Most are 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}.`}
+        description={`Try vox pop on your brand before you buy. Most trials are 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}, free unless agreed otherwise in writing.`}
       />
       <Hero />
       <WhatItIs />

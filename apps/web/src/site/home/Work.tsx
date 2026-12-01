@@ -143,7 +143,7 @@ function WorkEmpty({ failed, onRetry, shown }: { failed: boolean; onRetry: () =>
       <Character ref={tiko} who="tiko" size={104} expression="confused">
         <CastBubble {...cast.bubble(key)} />
       </Character>
-      <p className="h4 m-0">{failed ? 'The reels did not load this time.' : 'New reels are on their way.'}</p>
+      <p className="h4 m-0">{failed ? "The reels didn't load this time." : 'New reels are on their way.'}</p>
       {failed ? (
         <Cta kind="ghost" size="sm" onClick={onRetry}>
           Try again
@@ -203,8 +203,8 @@ export function Work({ videos, loading, failed, onRetry, onOpen }: { videos: Vid
           <SectionHead
             center={false}
             eyebrow="Work"
-            title="Content people actually watch"
-            lead={'Vox pop means "voice of the people": real people answering one good question, cut into short videos for Reels, Shorts and every short-form feed.'}
+            title="Videos people stop to watch"
+            lead={'Vox pop, or "voice of the people", is strangers answering one good question, cut into short videos for Reels, Shorts and other short-form feeds.'}
             action={
               // Phones hide this one (home.css): the hero's "Browse video library" is a screen above and the rail ends on "View more work".
               // (growth3 CORE-03) The one label for every link to the library.

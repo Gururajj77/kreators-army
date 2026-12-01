@@ -3,9 +3,9 @@ import type { PostMeta } from '../types';
 const meta: PostMeta = {
   slug: 'creative-testing-with-vox-pop',
   title: 'Creative testing: why variety beats one perfect ad',
-  metaTitle: 'Why variety beats one perfect ad | Kreators.Army',
+  metaTitle: 'Creative testing: why variety beats one ad | Kreators.Army',
   description:
-    'Most ads never take off, so one polished ad is a single bet. What creative-testing data says, why distinct ideas beat small edits, and how a vox pop batch fits.',
+    'Most ads never take off, so one polished ad is a single bet. See what creative testing data says, why new ideas beat small edits and where a vox pop batch fits.',
   primaryQuery: 'creative testing',
   secondaryQueries: [
     'how many ad creatives to test',

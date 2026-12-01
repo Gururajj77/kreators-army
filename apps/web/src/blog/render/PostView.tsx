@@ -298,7 +298,7 @@ export function PostView({ post, mode, liveSlugs, related, summaries, tileMedia,
                 </span>
                 <span className="post-end-lib-body">
                   <span className="post-end-lib-title">{CLOSING.secondary}</span>
-                  <span className="post-end-lib-line">Finished vox pops, by brand.</span>
+                  <span className="post-end-lib-line">Watch finished vox pops, sorted by brand.</span>
                 </span>
                 <ArrowRight className="bb-go size-5" aria-hidden />
               </a>

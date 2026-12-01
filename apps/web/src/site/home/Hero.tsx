@@ -157,11 +157,11 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
             Vox pop street interviews for D2C brands
           </span>
           <h1 className="display-md" style={rise(1)}>
-            Turning real <span className="g-word">reactions</span> into brand content
+            Strangers answer your <span className="g-word">question</span> on camera
           </h1>
           {/* (founder answer 9) The price anchor and the free trial in the lead; no city in the hero. */}
           <p className="lead hero-lead" style={rise(2)}>
-            We take your question to the street, real people answer on camera, and we cut the best moments into short videos. Packages start at{' '}
+            We take it to the street and cut the best moments into short videos. Packages start at{' '}
             {formatInr(FROM.fee)} for {FROM.videos} videos, after a free trial on your own brand.
           </p>
           <div className="hero-actions" style={rise(3)} onPointerOver={onAction}>

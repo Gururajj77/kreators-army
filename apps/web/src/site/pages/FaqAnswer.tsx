@@ -31,8 +31,8 @@ function excerptOf(answer: string): string {
 
 /** (growth3 CORE-28) Where every answer leads on, after its related questions: the case for the format and the case for us. */
 const ONWARD_CARDS = [
-  { to: '/why-voxpop', title: 'Why vox pop works', line: 'Real people, honest answers, and what research says about trust and attention.' },
-  { to: '/why-kreators', title: 'Why brands pick Kreators.Army', line: 'Prices on the website, the trial first, and one team from the question to the final cut.' },
+  { to: '/why-voxpop', title: 'Why vox pop works', line: 'Why strangers on camera hold attention, and what research says about trust.' },
+  { to: '/why-kreators', title: 'Why brands pick Kreators.Army', line: 'Prices you can see, a trial first, and the same team from the question to the final cut.' },
 ];
 
 export default function FaqAnswer() {
@@ -73,7 +73,7 @@ export default function FaqAnswer() {
         </li>
         <li>
           <Link to={guide.to} className="read-onward-link">
-            <span>Guide: {guide.title}</span>
+            <span>{guide.title}</span>
             <ArrowRight className="size-4 flex-none" aria-hidden />
           </Link>
         </li>

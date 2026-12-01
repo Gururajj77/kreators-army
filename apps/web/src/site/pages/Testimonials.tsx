@@ -37,7 +37,7 @@ export default function Testimonials() {
   }, [data]);
   return (
     <>
-      <Seo title="Testimonials" description="What founders and marketing teams told us after their vox pop videos with Kreators.Army went live, in their own words." />
+      <Seo title="Testimonials" description="Read what founders and marketing teams told us after their vox pop videos with Kreators.Army went live, in their own words." />
       <section className="tm-page">
         <div className="ground" aria-hidden />
         <div className="wrap tm-wall">
@@ -50,7 +50,7 @@ export default function Testimonials() {
                   What <span className="g-word">clients</span> told us
                 </>
               }
-              lead="From founders and marketing teams, after their vox pop videos went live."
+              lead="Founders and marketing teams shared these after their vox pop videos went live."
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function Testimonials() {
           {/* (founder answer 17) The detail behind the quotes: what we made for each brand. */}
           <p className="tr-links mt-6">
             <Link to="/case-studies" className="tr-link">
-              Read the case studies: what we made for each brand
+              See what we made for each brand
               <TextArrow />
             </Link>
           </p>

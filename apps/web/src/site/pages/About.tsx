@@ -11,10 +11,10 @@ import '../../styles/pages-e.css';
 // /about (founder answers 14 and 15, 2026-11-30). Every line comes from the verified facts in .work/growth2/research/r2-brandingbum.txt (our Terms,
 // brandingbum.com, BrandingBum's own Contra and SlideShare pages, kreators.app), the blog's approved author bio, or the founder's answers 2, 3, 5,
 // 6, 8, 10 and 15. No founding year, no years of experience, no client results: the public sources disagree on the years, and results are not
-// ours to print. "Managed and owned by BrandingBum" is the one parent line; "formerly Kreators.Agency" is said here once, and nowhere else.
+// ours to print. "Owned and run by BrandingBum" is the one parent line (SITE.operatorLine says it the same way); "formerly Kreators.Agency" is said here once, and nowhere else.
 
 export const ABOUT_DESCRIPTION =
-  'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands. Managed and owned by BrandingBum, founded by Shubham Aggarwal.';
+  'Kreators.Army is a Bengaluru studio that makes vox pop street-interview videos for D2C brands. BrandingBum owns and runs it, and Shubham Aggarwal founded it.';
 
 const FOUNDER = 'Shubham Aggarwal';
 const KREATORS_APP = 'https://kreators.app/';
@@ -38,24 +38,25 @@ const STEPS: { name: string; body: ReactNode }[] = [
   { name: 'Send the brief', body: JOURNEY[0]?.body ?? '' },
   {
     name: 'See a trial on your brand',
-    // (founder answers 2026-12-01) The trial's days count from the scope confirmation. (v-site) "in writing" joined to it, so the scope is not
-    // confirmed twice in two sentences.
+    // (founder answers 2026-12-01) The trial's days count from the scope confirmation. (voice round) The closing band on this page says the scope
+    // is confirmed in writing, so this step doesn't repeat it.
     body: (
       <>
-        Most trials are 1 to 3 videos, ready {TRIAL_DAYS} {TRIAL_FROM} in writing. The trial is free unless we agree otherwise in writing before it
-        starts. Trial videos are for review only. They can't be posted or used in ads unless you buy a package (see our <Link to={TRIAL_TERMS_HREF} className="ab-inline">Terms</Link>).
+        The trial is free unless we agree otherwise in writing before it starts. Most trials are 1 to 3 videos, usually ready {TRIAL_DAYS}{' '}
+        {TRIAL_FROM}. Trial videos are for review only. They can't be posted or used in ads unless you buy a package (see our <Link to={TRIAL_TERMS_HREF} className="ab-inline">Terms</Link>).
       </>
     ),
   },
   {
     name: 'Pick a package',
     body: linkFacts(
-      `Choose ${packages}, for one brand. You sign the pilot agreement and pay in full up front. The pilot is a month to check we're a good fit. It isn't a retainer contract. ${SITE_FACTS.retainer}`,
+      `Choose ${packages}, for one brand. You sign the pilot agreement and pay the whole fee up front. The pilot is a month to check we're a good fit, and it isn't a retainer contract. ${SITE_FACTS.retainer}`,
       'ab-inline',
     ),
   },
-  // (founder answers 2026-12-01) BATCH_DAYS, and the hand-over: your team or agency runs any ads.
-  { name: 'Shoot, edit, deliver', body: `We make your batch in one planned cycle, usually ${BATCH_DAYS}. Usage rights, including ads, pass to you on full payment. ${SITE_FACTS.whoRunsAds}` },
+  // (founder answers 2026-12-01) BATCH_DAYS. (voice round) The rights line and who runs the ads are said once on this page, in the list under "Who
+  // we are" (SITE_FACTS.rights, SITE_FACTS.media).
+  { name: 'Get your batch', body: `We shoot, edit and deliver your batch in one planned cycle, usually ${BATCH_DAYS}.` },
 ];
 
 /** The facts card beside the hero: the answers a visitor (or an answer engine) looks for first. */
@@ -109,7 +110,7 @@ export default function About() {
                 We take your question to the <span className="g-word">street</span>
               </>
             }
-            lead="Kreators.Army is a Bengaluru studio that makes vox pop videos for D2C brands. A host asks real people one question on the street. We cut the best answers into short videos for Reels and Shorts."
+            lead="Kreators.Army is a Bengaluru studio that makes vox pop videos for D2C brands. Our host asks strangers one question on the street, and we cut the best answers into short videos for your Reels and Shorts."
           >
             <PrimaryCta size="lg" />
             <Cta to="/case-studies" kind="ghost" size="lg" arrow>
@@ -137,10 +138,10 @@ export default function About() {
       <div className="wrap ab-body">
         <Section id="who-we-are" title="Who we are">
           <p className="ab-p">
-            We make vox pop videos: short street interviews built around your product or your category. People answer in their own words, on camera, with no
-            script. Real reactions make strong openings, and they feel more honest than an ad.
+            We make vox pop videos, which are short street interviews built around your product or your category. People answer in their own words, on
+            camera, with no script. A stranger's first reaction makes a strong opening and feels more honest than an ad.
           </p>
-          <p className="ab-p">Our team plans the questions, runs the interviews, films the shoot and edits each video for short-form feeds.</p>
+          <p className="ab-p">Our team plans the questions, runs the interviews, films the shoot and edits each video for your short-form feeds.</p>
           <ul className="ab-promises">
             {PROMISES.map((p) => (
               <li key={p.text}>
@@ -163,21 +164,21 @@ export default function About() {
           </ul>
         </Section>
 
-        <Section id="brandingbum" title="Managed and owned by BrandingBum">
+        <Section id="brandingbum" title="Owned and run by BrandingBum">
           <p className="ab-p">
-            Kreators.Army is managed and owned by{' '}
+            Kreators.Army is owned and run by{' '}
             <a href={SITE.owner.url} target="_blank" rel="noreferrer" className="ab-inline">
               BrandingBum
             </a>
-            , a Bengaluru studio run by {FOUNDER}. BrandingBum began with brand design: brand identities, brand strategy and websites for startups. Today it also
-            helps founders and creators with personal branding and content. Kreators.Army is the part of BrandingBum that makes videos for brands.
+            , a Bengaluru studio led by {FOUNDER}. BrandingBum started in brand design, making brand identities, brand strategy and websites for startups. Today it
+            also helps founders and creators with personal branding and content. Kreators.Army is the part that makes videos for brands.
           </p>
           <p className="ab-p">
-            Our sister brand,{' '}
+            Kreators.Army is part of{' '}
             <a href={KREATORS_APP} target="_blank" rel="noreferrer" className="ab-inline">
               Kreators.App
             </a>
-            , is a daily planner app for creators, freelancers, founders and students. BrandingBum builds it too.
+            , the daily planner app for creators, freelancers, founders and students. BrandingBum builds it too.
           </p>
         </Section>
 
@@ -194,8 +195,8 @@ export default function About() {
             </div>
             {/* (growth3 CORE-30) No pronouns for the founder (house style). */}
             <p className="ab-p">
-              {FOUNDER} founded Kreators.Army and BrandingBum. At BrandingBum, the work is brand strategy, personal branding and content for founders and
-              creators. The guides on our blog are written by {FOUNDER}, and they share the methods our team uses on its shoots.
+              {FOUNDER} founded Kreators.Army and BrandingBum. At BrandingBum, that means brand strategy, personal branding and content for founders and
+              creators. {FOUNDER} also writes the guides on our blog, which share the methods our team uses on its shoots.
             </p>
             <p className="tr-links ab-links">
               <Link to="/blog" className="tr-link">
@@ -238,10 +239,10 @@ export default function About() {
           </p>
         </Section>
 
-        <Section id="where-we-shoot" title="Where we shoot">
+        <Section id="where-we-shoot" title="Where do you shoot?">
           <p className="ab-p">
-            We shoot in Bengaluru. Soon we'll also shoot in other major Indian cities, at an additional cost. We interview in English, Hindi or Hinglish. Hindi
-            is optional, so pick what suits your audience.
+            We shoot in Bengaluru, and soon in other major Indian cities too, at an additional cost. Interviews can be in English, Hindi or Hinglish, so
+            pick what suits your audience.
           </p>
         </Section>
 

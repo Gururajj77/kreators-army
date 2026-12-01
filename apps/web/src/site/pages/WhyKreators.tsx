@@ -12,7 +12,7 @@ import { FormatRail } from '../../components/FormatRail';
 import { PackageIncludes } from '../../components/Packages';
 import { HeroCopy, PrimaryCta, Reveal, RollNumber, SectionHead, Segment, Seo, Tile, whenSeen } from '../../components/ui';
 import { EditTimeline, type TimelineStep } from '../../components/visuals';
-import { BATCH_DAYS, FACTS, HERO, IMPACT, JOURNEY, OUTPUT, PACKAGES, RESULTS_NOTE, SITE, STILLS, TEAM, TRIAL_DAYS, TRIAL_FROM, type Stat } from '../../lib/content';
+import { FACTS, HERO, IMPACT, JOURNEY, OUTPUT, PACKAGES, RESULTS_NOTE, SITE, STILLS, TEAM, type Stat } from '../../lib/content';
 import { railStop, usePhone } from '../home/phone';
 import { motionOk, useMotionOk, useRunning } from '../../lib/motionOk';
 import { useVideos } from '../../lib/queries';
@@ -23,7 +23,7 @@ import { TextArrow } from '../../components/TextArrow';
 // ---------- Scripted vs Vox pop: one stage, two worlds, a divider you can drag. ----------
 
 const SCRIPTED = ['Feels scripted', 'Reads as an ad', 'Gets scrolled past'];
-const VOXPOP = ['Real strangers, never AI or paid actors', 'Feels like a conversation', 'Built to stop the scroll'];
+const VOXPOP = ['Real strangers, never AI or paid actors', 'Feels like a conversation', 'Planned to hold attention'];
 
 /** The real reels on the vox pop side. The middle one, cut in half by the divider at rest, is the one that comes alive: the hero's own video, from the library. */
 const REACTIONS = [
@@ -372,13 +372,13 @@ const PRICE_PARTS = PACKAGES.map((p, i) => `${i === 0 ? `${p.videos} videos` : p
 const PRICE_LINE = `${PRICE_PARTS.slice(0, -1).join(', ')} or ${PRICE_PARTS[PRICE_PARTS.length - 1]}`;
 
 const REASONS: { Glyph: LucideIcon; title: string; body: string; link?: { label: string; to: string } }[] = [
-  { Glyph: IndianRupee, title: 'Prices on the website', body: `${PRICE_LINE}. GST extra.`, link: { label: 'See pricing', to: '/pricing' } },
-  // (founder answers 2026-12-01) The trial's days count from the scope confirmation; a batch is BATCH_DAYS.
-  { Glyph: Eye, title: 'A free trial first', body: `A free trial on your own brand before you buy a package: usually 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}.`, link: { label: 'How the trial works', to: '/trial' } },
-  { Glyph: Users, title: 'One team does it all', body: 'We plan the questions, pick and approach the people, run the interviews, film with pro framing and sound, and edit for the feed.' },
-  { Glyph: CalendarClock, title: 'One planned batch', body: `We make your videos in one planned cycle, usually ${BATCH_DAYS}, with check-ins where useful.` },
-  { Glyph: Shuffle, title: 'Variety by design', body: 'Eleven ways to set up a moment, and we take care not to repeat a question in a batch.', link: { label: 'How we work', to: '/how-we-work' } },
-  { Glyph: BadgeCheck, title: 'Yours to post', body: `${FACTS.rightsPass} Use the videos on your own brand channels, on the terms of your signed agreement.` },
+  { Glyph: IndianRupee, title: 'You can see our prices', body: `${PRICE_LINE}, with GST extra.`, link: { label: 'See pricing', to: '/pricing' } },
+  // (voice round) The trial's days and the batch's BATCH_DAYS are said once on this page, in the journey's steps (TIMELINE), so these tiles don't repeat them.
+  { Glyph: Eye, title: 'A free trial first', body: 'Try the format on your own brand before you buy a package. Nothing in the trial commits you to one.', link: { label: 'How the trial works', to: '/trial' } },
+  { Glyph: Users, title: 'We handle the whole job', body: 'We plan the questions, pick and approach the people, run the interviews, film with pro framing and sound, and edit for the feed.' },
+  { Glyph: CalendarClock, title: 'One planned batch', body: 'We make your whole batch in one planned cycle, with check-ins where useful.' },
+  { Glyph: Shuffle, title: 'A different idea in each video', body: 'We take care not to repeat a question or setup in a batch.', link: { label: 'How we work', to: '/how-we-work' } },
+  { Glyph: BadgeCheck, title: 'Post them or run them as ads', body: `${FACTS.rightsPass} Use the videos on your own brand channels. Your signed agreement sets the terms.` },
 ];
 
 function Reasons() {
@@ -389,7 +389,7 @@ function Reasons() {
           <h2 id="wk-why-h" className="h2">
             Why brands pick {SITE.name}
           </h2>
-          <p className="lead">Prices on the website, a free trial on your brand first, and one team from the question to the final cut.</p>
+          <p className="lead">Our prices are on the website, and you start with a free trial. The same team takes it from the question to the final cut.</p>
         </Reveal>
         <ol className="wk-why-grid">
           {REASONS.map(({ Glyph, title, body, link }, i) => (
@@ -426,16 +426,16 @@ const FAILS: { title: string; body: string }[] = [
   {
     // (founder answers 2026-12-01) FACTS.consent now says the consent covers use in ads, which is this card's point; the rights line follows it.
     title: "Footage you can't use",
-    body: `If people didn't agree to be filmed, you can't use the video with confidence, least of all in an ad. With us, ${FACTS.consent.charAt(0).toLowerCase()}${FACTS.consent.slice(1)} ${FACTS.rightsPass}`,
+    body: `If people didn't agree to be filmed, you can't use the video with confidence, least of all in an ad. With us, ${FACTS.consent.charAt(0).toLowerCase()}${FACTS.consent.slice(1)}`,
   },
   { title: 'Answers that sound planted', body: 'People notice when an answer was set up. We plan the questions and never script the answers.' },
   {
     title: 'One lucky video',
-    body: 'One good video can be luck. A good batch needs a plan. Every video starts from your brief and one of eleven ways to set up a moment, so each one tries a different idea.',
+    body: 'A single good video can be luck. Getting a whole batch right takes a plan, so each video starts from your brief and one of eleven ways to set up a moment.',
   },
   {
     title: 'The in-house saving',
-    body: 'Doing it yourself looks cheap: a phone and a free afternoon. Then come questions that fall flat, dozens of people who say no, and hours of footage to cut. Our team does all of it, at a price per video shown on our pricing page.',
+    body: 'Doing it yourself looks cheap: a phone and a free afternoon. Then come questions that fall flat, dozens of people who say no and hours of footage to cut. Our team does all of it, at a price per video you can see on our pricing page.',
   },
 ];
 
@@ -480,7 +480,7 @@ export default function WhyKreators() {
     <>
       <Seo
         title="Why brands pick us for vox pop"
-        description="Real strangers, never AI or paid actors. Prices on the website, a free trial on your brand first, and one team from the question to the final cut."
+        description="We film real strangers, never AI or paid actors. Our prices are on the website, you start with a free trial on your brand, and the same team does the whole job."
       />
 
       <section className="wk-top">
@@ -494,7 +494,7 @@ export default function WhyKreators() {
                 We take it to the <span className="g-word">street</span>
               </>
             }
-            lead="Scripted creator videos are starting to look the same. So we go the other way: real strangers, real answers, and nothing read from a script."
+            lead="Scripted creator videos are starting to look the same, so we film strangers answering in their own words, with nothing read from a script."
           />
           <Compare />
         </div>
@@ -508,9 +508,9 @@ export default function WhyKreators() {
         <div className="wrap wk-case-in">
           <SectionHead
             center={false}
-            eyebrow="Not another editing agency"
-            title="Easy to copy the look. Hard to copy the work."
-            lead="Street interviews are everywhere now. Agencies sell them, creator shops sell them, and anyone with a phone and a mic can shoot one. Look past the mic, though, and four things decide whether a vox pop works: the question, the people you pick, whether they agreed to be filmed, and the edit."
+            eyebrow="The work behind it"
+            title="What decides whether a vox pop works?"
+            lead="Street interviews are everywhere now. Agencies sell them, creator shops sell them, and anyone with a phone and a mic can shoot one. But four things decide whether yours works: the question, the people you pick, whether they agreed to be filmed, and the edit."
           />
           <Reveal className="wk-case-side">
             <div className="wk-figs">
@@ -526,7 +526,7 @@ export default function WhyKreators() {
 
       <section className="band-alt section wk-process">
         <div className="wrap">
-          <SectionHead center={false} title="One team, from brief to batch" lead="Our team handles the whole process, from the questions to the edit." />
+          <SectionHead center={false} title="From your brief to the finished batch" lead="Our team handles the whole process, from the questions to the edit." />
         </div>
         <div className="wrap wk-timeline">
           <EditTimeline mode="reveal" tone="plate" steps={TIMELINE} label="From brief to batch, in five steps" scene={() => <StepCast />} />
@@ -559,11 +559,11 @@ export default function WhyKreators() {
             <h2 className="eyebrow wk-quote-eyebrow">What we've learned</h2>
             <blockquote className="wk-quote-text">
               <p>
-                Great vox pop doesn't come from asking more questions, or from making every video look totally different. It comes from a clear goal, the right mechanism, good chats with
-                real people, enough variety on the street and the best moments built into the&nbsp;edit.
+                Great vox pop comes from a clear goal, the right mechanism, good chats with strangers, enough variety on the street and the best moments built into the edit.
+                Asking more questions won't get you there, and neither will making each video look totally&nbsp;different.
               </p>
             </blockquote>
-            <p className="wk-quote-who">From working with brands such as Hackdaily, CircleStore and others across consumer categories.</p>
+            <p className="wk-quote-who">From our work with Hackdaily, CircleStore and other consumer brands.</p>
             </Tile>
           </Reveal>
           {/* (growth3 CORE-15b) The craft behind the format, as a general truth of it: no counts. */}
@@ -587,7 +587,7 @@ export default function WhyKreators() {
       <section className="section wk-inc-section">
         <div className="wrap wk-inc">
           <div className="wk-inc-head">
-            <SectionHead center={false} title="Every package&nbsp;includes" lead="The same people and production in every package, whatever its size." />
+            <SectionHead center={false} title="Every package&nbsp;includes" lead="You get the same people and production whatever the package size." />
             <Reveal>
               <Link to="/pricing" className="wk-inc-link">
                 See pricing<TextArrow />
