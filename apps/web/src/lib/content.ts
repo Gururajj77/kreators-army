@@ -1414,9 +1414,9 @@ export const HERO_COPY = {
   /** The small cards around the hero's phone. Research cards cite SOURCES; the library card reads the live list. */
   cards: {
     trust: { label: 'Word of mouth', caption: 'trust recommendations from people they know most' },
-    attention: { label: 'Time with a post', mobile: 'Mobile', desktop: 'Desktop' },
+    attention: { label: 'Time your post gets', mobile: 'Mobile', desktop: 'Desktop' },
     proof: { label: 'Track record', brands: 'Trusted by' },
-    library: 'From our video library',
+    library: 'From the video library',
   },
 } as const;
 
