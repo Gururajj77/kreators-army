@@ -578,7 +578,7 @@ const post: Post = {
             text: 'Release forms, printed or on a tablet, checked by a lawyer',
             detail: 'Tell each person where the video will appear before they sign.',
           },
-          { id: 'minors', text: "A crew rule: no one under 18 on camera without a parent's written consent" },
+          { id: 'minors', text: "No one under 18 on camera without a parent's written consent" },
           { id: 'log', text: 'A log for the strongest moments and second answers, kept as you go' },
         ],
         done: 'Packed and planned. The rest happens on the footpath.',
@@ -662,7 +662,7 @@ const post: Post = {
       ordered: true,
       items: [
         '**Send the brief.** The objective, how your brand should show up and what every video must include.',
-        '**The trial.** We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
+        '**The trial.** We make a short trial on your brand, so you can see the format before you commit. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start. The trial is usually ready 7 to 14 days after the scope is confirmed.',
         '**Feedback and a package.** Consolidated feedback through one point of contact, then a 5, 10 or 20 video package for one brand.',
         '**Prepay and plan.** Sign the pilot agreement and pay the package in advance. The pilot is a month to check we\'re a good fit. It isn\'t a retainer contract. If we carry on after the pilot, it\'s on a retainer: 3 months minimum, paid monthly at the prices on our [pricing page](/pricing). Taxes are extra. Before each shoot we lock the objective, products, audience and must-haves.',
         '**Shoot, edit, deliver.** We produce the batch in one planned cycle, usually 14 to 21 days, with review checkpoints where useful and minor revisions included. Usage rights transfer on full payment.',
@@ -670,7 +670,7 @@ const post: Post = {
 
     },
 
-    "On the ground, we handle everything this guide covers, from the questions and who we approach to the interviewer, the follow-ups and the edit. What a stranger says back stays theirs.",
+    "On the ground, we handle everything this guide covers, from the questions and who we approach to the interviewer, the follow-ups and the edit. Street shoots are run by our crew only, and clients don't come along. A [founder video](/founders) is different: your founder is on camera, asking the questions. What a stranger says back stays theirs.",
 
     'We batch-shoot, so variety comes from different people, backgrounds, framing and places, and from a different mechanism in each video. If a concept needs a special location or a large prop, we agree it in pre-production. [How we work](/how-we-work) sets out the full split, and [how the trial works](/trial) explains the first step.',
 

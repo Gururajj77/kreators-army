@@ -543,7 +543,7 @@ Sources are listed in section 6.4.
 
 ### 5.1 Lead stages (answer 24)
 
-- **Stages:** New, Contacted, Qualified, Trial, Won, Lost, Spam and Test. Old "Archived" rows keep an extra tab while any exist. You can move them on, but you can't pick Archived again.
+- **Stages:** New, Contacted, Qualified, Trial, Won, Lost, Spam and Test. Old "Archived" rows keep an extra tab while any exist. You can move them on, but you can't pick Archived again. (Changed on 1 December: see "Archive and delete" below.)
   - Why Archived isn't mapped to Lost: Archived meant "done with it". It could have been a client, a no or spam, so calling it Lost would invent an outcome.
 - **Enquiries screen:**
   - stage tabs with counts (they scroll sideways on phones);
@@ -553,10 +553,15 @@ Sources are listed in section 6.4.
   - a stage menu that saves on change; "Mark as contacted" is kept for New;
   - "First contacted …" is set once, the first time a lead reaches Contacted, Qualified, Trial, Won or Lost (never for Spam or Test);
   - **deal value** (whole rupees, typed as "1,50,000" or "150000"), shown only for Won and saved on Enter or when you click away. Only Won leads count in the total.
-- **Delete for good:** only from Lost, Spam, Test or Archived.
+- **Delete for good:** only from Lost, Spam, Test or Archived. (Changed on 1 December: now from any stage, see below.)
 - **A sent brief comes back:** if you closed a half-finished brief as Lost or Archived and the person then sends it, it returns to New.
 - **CSV export:** "stage" replaces "status", and source, contacted_at and won_inr are added at the end.
 - **Older tools still work:** \`pnpm leads --status\` and an older admin tab keep working, because the old status is written in step with the stage.
+- **Archive and delete (added 1 December, after your message):**
+  - **Archive** works from any stage and keeps the first-contacted date, the deal value and the note. **Unarchive** moves an enquiry back to Contacted if it was ever contacted, otherwise to New. "All" now leaves archived enquiries out, and Archived has its own tab.
+  - **Delete** works from any stage, after a confirm. It can't be undone, and it doesn't delete a copy already emailed to you through OpnForm.
+  - **Select** above the list adds a checkbox to each row. Archive (Unarchive on the Archived tab), Delete and Cancel then act on the ones you picked.
+  - **The Stage menu's arrow** now has clear space: it sits 12 px in from the edge, and the longest stage name never runs under it.
 
 ### 5.2 Add enquiry (answer 24)
 

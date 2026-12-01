@@ -6,8 +6,9 @@ import { FasterReply } from '../../components/FactText';
 import { AddOnRow, BatchStrip, PackageCards, PackageIncludes, PricingRules } from '../../components/Packages';
 import { ChipRail } from '../../components/tabs';
 import { PageHero, PrimaryCta, Reveal, RollNumber, SectionHead, Seo } from '../../components/ui';
-import { ADD_ON, FACTS, LATE_PAYMENT, NOT_INCLUDED, PACKAGES, PAYMENT_STEPS, PRICING_FAQ_SLUGS, faqBySlug, quote } from '../../lib/content';
+import { ADD_ON, FACTS, LATE_PAYMENT, NOT_INCLUDED, PACKAGES, PACKAGE_SIZES, PAYMENT_STEPS, PILOT_FOOTNOTE, PRICING_FAQ_SLUGS, faqBySlug, quote } from '../../lib/content';
 import '../../styles/pages-f.css';
+import { railStop, usePhone } from '../home/phone';
 
 // content §3.4 and §4; layout visual §2.4. (KA-32) The three packages come first; the calculator follows them, for any other number.
 // Calm: no characters, no bubbles, no street (a price needs credibility, not company). The calculator follows
@@ -270,6 +271,46 @@ function PricingQuietLine() {
   );
 }
 
+/**
+ * (growth3 CORE-23) What you get, stated plainly before the full list: finished videos, not footage. Only what PACKAGES, PACKAGE_INCLUDES and
+ * FACTS.rights already say. (gate) "Usage rights", not "Yours": the fact is the right to use the videos, not ownership. (Founder answers 2026-12-01,
+ * "primary is vertical") The size tile names 9:16 as the main format; other sizes are asked about when we confirm the scope (FACTS.sizes, in the
+ * line under the tiles). No other size or length is listed.
+ */
+const GET: { figure: string; line: string }[] = [
+  { figure: PACKAGE_SIZES, line: 'finished videos for one brand, each with its own idea' },
+  { figure: 'Vertical 9:16', line: 'our main format, with captions, made for Reels, Shorts and other short-form feeds' },
+  { figure: 'Usage rights', line: 'to post and to run as ads, once paid in full' },
+];
+
+/** FACTS.otherSizes (FACTS.sizes' second sentence, "Need another size? Ask when we confirm the scope."), under the tiles, so the size fact is said
+ *  once. (v-site) Read from its own key, not sliced out of FACTS.sizes by a search string that a rewording would silently break. */
+const OTHER_SIZES = FACTS.otherSizes;
+
+function WhatYouGet() {
+  const phone = usePhone();
+  return (
+    <section id="what-you-get" className="section pr-get" aria-labelledby="pr-get-h">
+      <div className="wrap">
+        {/* (founder answers 2026-12-01) The consent covers use in ads, so the lead says the footage is cleared for it (FACTS.consent; no release or
+            minors detail, which is still unconfirmed). */}
+        <SectionHead title={<span id="pr-get-h">What you get</span>} lead={`Every video arrives edited and ready to post. ${FACTS.consent}`} />
+        <ul className="pr-get-tiles" aria-label="What you get" {...railStop(phone)}>
+          {GET.map((g, i) => (
+            <Reveal key={g.figure} as="li" i={i} className="plate pr-get-tile">
+              <p className="pr-get-figure">{g.figure}</p>
+              <p className="pr-get-line">{g.line}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="pr-get-foot">
+          {OTHER_SIZES} Raw footage isn't included. <a href="#not-included">What isn't included</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /** (founder answers 7 and 8) What no package includes, beside what every package does. */
 function NotIncluded() {
   return (
@@ -371,7 +412,8 @@ function Payment() {
             <p>{FACTS.refunds}</p>
             <p>{FACTS.pilot}</p>
             <p>{FACTS.retainerOnPricing}</p>
-            <p>{keepPre('A batch usually takes 14 to 21 days. We confirm the exact delivery dates in the pilot agreement, once planning for the shoot is done.')}</p>
+            {/* (founder answers 2026-12-01) PILOT_FOOTNOTE, built from BATCH_DAYS, instead of the same sentence typed again here. */}
+            <p>{keepPre(PILOT_FOOTNOTE)}</p>
           </div>
         </div>
       </div>
@@ -428,6 +470,8 @@ export default function Pricing() {
           </Reveal>
         </div>
       </section>
+
+      <WhatYouGet />
 
       <section className="section band-alt pr-includes">
         <div className="wrap">

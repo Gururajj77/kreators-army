@@ -76,7 +76,7 @@ const post: Post = {
         intro: 'Eight pieces of content a D2C brand might post. Pick the stage each one mainly serves.',
         questions: [
           {
-            q: 'A street clip asking strangers "salt or sweet?", posted to reach people who have never heard of you.',
+            q: 'A street clip asking strangers "salt or sweet?", posted for people who don\'t know the brand yet.',
             options: [
               { text: 'Top (TOFU)', points: 1 },
               { text: 'Middle (MoFu)', points: 0 },

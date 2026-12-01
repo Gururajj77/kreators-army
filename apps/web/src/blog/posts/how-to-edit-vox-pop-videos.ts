@@ -294,6 +294,14 @@ const post: Post = {
 
     'Clean endings matter as much as clean openings. End on a line. A fade, a summary caption or the host saying thanks all tell the viewer they can leave. Reels and Shorts replay on their own, so a last frame that leads back into the first makes the loop feel intended.',
 
+    { type: 'h3', id: 'for-ads-add-the-ask', text: 'For ads, add the ask' },
+
+    "An organic post can end on the surprise. A paid ad needs one more beat.",
+
+    "One useful way to split an ad is four beats: hook, hold, proof and ask. Hook, reaction and payoff cover the first three. The ad cut adds the ask: one next step, such as where to buy, on screen and on the ad's button.",
+
+    'One ask per video, never shouted over the last answer. [How to use vox pop videos in Meta ads](/blog/vox-pop-videos-in-meta-ads) covers the rest of the ad cut.',
+
     // ---------------------------------------------------------------- 6. Keep the valleys
     { type: 'h2', id: 'keep-the-valleys', text: 'Should you cut the pauses out of a vox pop?', toc: 'Keep the valleys' },
 

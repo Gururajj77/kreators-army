@@ -5,29 +5,38 @@
 // Two panes on desktop; on phones the list, then the detail on its own page (/admin/enquiries/:id). (form7) A second Segment, All · Complete ·
 // Partial: partial leads are briefs the visitor stopped before sending, saved step by step, each with "Stopped at step N: <title>".
 // (alerts) A small "Email alerts" disclosure under the summary: On / Paused / Not set up, and "Send test" (one fake OpnForm submission).
+// (enq, 2026-12-01) "All" is every stage except Archived (the list, its CSV); Archived is its own tab, last, while any archived row exists.
+// "Select" turns on a check per row, "Select all shown", and a bar: Archive (Unarchive on the Archived tab), Delete (with a confirm) and
+// Cancel, over POST /leads/bulk in parts of LEAD_BULK_MAX. The selection clears after an action and when the tab or a filter changes.
 import {
   ALL_LEAD_STAGES,
+  LEAD_BULK_MAX,
   LEAD_SOURCE_LABELS,
   LEAD_STAGE_LABELS,
+  LEAD_STAGE_UNARCHIVED,
   LEAD_STAGES,
+  unarchiveStageFor,
   type AdminAlertsTest,
   type AdminLead,
   type AdminLeadList,
+  type LeadBulkAction,
   type LeadCompletion,
   type LeadKind,
   type LeadStage,
+  type LeadStageFilter,
   type LeadStatus,
 } from '@kreators/shared';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronDown, Download, FileText, MessageCircle, Plus, Search } from 'lucide-react';
-import { useDeferredValue, useEffect, useState } from 'react';
+import { Archive, ArchiveRestore, ChevronDown, Download, FileText, ListChecks, MessageCircle, Plus, Search, Trash2, X } from 'lucide-react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link, useMatch, useNavigate, useSearchParams } from 'react-router';
 import { Segment, TabBar, TabPanel } from '../components/tabs';
 import { Seo } from '../components/ui';
 import { AddEnquiryDialog } from './AddEnquiryDialog';
 import { adminApi, keys, retryOnce, AdminApiError } from './api';
-import { EmptyState, StatusChip, When, type ChipTone } from './bits';
-import { LeadDetail, stageTone, stopLabel } from './LeadDetail';
+import { ConfirmDialog, EmptyState, Spinner, StatusChip, When, type ChipTone } from './bits';
+import { SelectBox, useSelection } from './bulk';
+import { DELETE_FOREVER_BODY, LeadDetail, stageTone, stopLabel } from './LeadDetail';
 import { toast } from './Toasts';
 
 type StageFilter = LeadStage | 'all';
@@ -37,6 +46,7 @@ type DoneFilter = 'all' | LeadCompletion;
 /** Old links (?status=contacted) still open the matching stage. */
 const LEGACY_STATUS: Record<LeadStatus, StageFilter> = { new: 'new', contacted: 'contacted', archived: 'archived' };
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+const enquiries = (n: number) => `${n} ${n === 1 ? 'enquiry' : 'enquiries'}`;
 
 export function EnquiriesScreen() {
   const qc = useQueryClient();
@@ -59,7 +69,9 @@ export function EnquiriesScreen() {
     setParams(p, { replace: true });
   };
 
-  const filters = { stage: stage === 'all' ? undefined : stage, kind: kind === 'all' ? undefined : kind, completion: done === 'all' ? undefined : done, q: query || undefined };
+  // (enq) The "All" tab asks for every stage except Archived.
+  const apiStage: LeadStageFilter = stage === 'all' ? LEAD_STAGE_UNARCHIVED : stage;
+  const filters = { stage: apiStage, kind: kind === 'all' ? undefined : kind, completion: done === 'all' ? undefined : done, q: query || undefined };
   const list = useInfiniteQuery({
     queryKey: keys.leads(filters),
     queryFn: ({ pageParam }) => adminApi.leads({ ...filters, cursor: pageParam ?? undefined, limit: 50 }),
@@ -67,7 +79,8 @@ export function EnquiriesScreen() {
     getNextPageParam: (last: AdminLeadList) => last.nextCursor,
     retry: retryOnce,
   });
-  const leads = list.data?.pages.flatMap((p) => p.leads) ?? [];
+  const leads = useMemo(() => list.data?.pages.flatMap((p) => p.leads) ?? [], [list.data]);
+  const leadIds = useMemo(() => leads.map((l) => l.id), [leads]);
   const first = list.data?.pages[0];
   const stages = first?.stages;
   const partialStages = first?.partialStages;
@@ -77,11 +90,11 @@ export function EnquiriesScreen() {
     if (first) qc.setQueryData<AdminLeadList>(keys.leads({ counts: true }), { ...first, leads: [], nextCursor: null });
   }, [first, qc]);
 
-  // The tabs: every pipeline stage, then All. Archived shows only while rows from before the pipeline are in it (or it is the open tab).
+  // The tabs: every pipeline stage, then All (every stage but Archived), then Archived while any row is in it (or it is the open tab).
   const tabs: { id: StageFilter; label: string }[] = [
     ...LEAD_STAGES.map((s) => ({ id: s as StageFilter, label: LEAD_STAGE_LABELS[s] })),
-    ...((stages?.archived ?? 0) + (partialStages?.archived ?? 0) > 0 || stage === 'archived' ? [{ id: 'archived' as StageFilter, label: LEAD_STAGE_LABELS.archived }] : []),
     { id: 'all', label: 'All' },
+    ...((stages?.archived ?? 0) + (partialStages?.archived ?? 0) > 0 || stage === 'archived' ? [{ id: 'archived' as StageFilter, label: LEAD_STAGE_LABELS.archived }] : []),
   ];
   const order = Math.max(
     0,
@@ -90,8 +103,166 @@ export function EnquiriesScreen() {
   const stageLabel = stage === 'all' ? 'All' : LEAD_STAGE_LABELS[stage];
   const open = stages ? stages.new + stages.contacted + stages.qualified + stages.trial : 0;
 
-  const csv = adminApi.leadsCsvUrl({ stage, kind: kind === 'all' ? undefined : kind, completion: done === 'all' ? undefined : done });
+  const csv = adminApi.leadsCsvUrl({ stage: apiStage, kind: kind === 'all' ? undefined : kind, completion: done === 'all' ? undefined : done });
   const search = params.toString() ? `?${params.toString()}` : '';
+
+  // ---- (enq) Several at once
+  const [selecting, setSelecting] = useState(false);
+  const sel = useSelection(leadIds, `${stage}|${kind}|${done}|${query}`);
+  const [bulkBusy, setBulkBusy] = useState<LeadBulkAction | null>(null);
+  const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
+  const selectBtn = useRef<HTMLButtonElement>(null);
+  const selectAllBox = useRef<HTMLInputElement>(null);
+  const focusAfter = useRef<'all' | 'select' | null>(null);
+  const showBar = selecting && leads.length > 0;
+  const allShown = sel.count > 0 && sel.count === sel.total;
+
+  useEffect(() => {
+    if (focusAfter.current === 'all') selectAllBox.current?.focus();
+    else if (focusAfter.current === 'select') selectBtn.current?.focus();
+    focusAfter.current = null;
+  }, [selecting]);
+
+  // The bulk delete confirm never outlives its selection: a refetch that empties it (rows deleted in another tab) closes the confirm for
+  // good, so the next tick of a row can't bring "Delete 1 enquiry for good?" back by itself.
+  useEffect(() => {
+    if (!sel.count) setConfirmBulkDelete(false);
+  }, [sel.count]);
+
+  /** After an action the bar's buttons are disabled, or gone with an emptied tab: focus goes to "Select all shown", else the open tab. */
+  const restoreFocus = () => {
+    const a = document.activeElement as HTMLElement | null;
+    if (a && a !== document.body && a.isConnected && !(a as HTMLButtonElement).disabled) return;
+    if (selectAllBox.current?.isConnected) selectAllBox.current.focus();
+    else document.querySelector<HTMLElement>('.adm-stage-tabs [role="tab"][aria-selected="true"]')?.focus();
+  };
+
+  const startSelecting = () => {
+    focusAfter.current = 'all';
+    setSelecting(true);
+  };
+  const stopSelecting = () => {
+    focusAfter.current = 'select';
+    sel.clear();
+    setSelecting(false);
+    setConfirmBulkDelete(false);
+  };
+
+  const runBulk = async (action: LeadBulkAction) => {
+    const chosen = leads.filter((l) => sel.has(l.id));
+    if (!chosen.length || bulkBusy) return;
+    setBulkBusy(action);
+    let changed = 0;
+    let sent = 0;
+    const missing: string[] = [];
+    let failed: unknown = null;
+    try {
+      // In parts of LEAD_BULK_MAX (after "Show more" the list can hold more than one request takes).
+      for (let i = 0; i < chosen.length; i += LEAD_BULK_MAX) {
+        const part = chosen.slice(i, i + LEAD_BULK_MAX);
+        const r = await adminApi.bulkLeads({ action, ids: part.map((l) => l.id) });
+        changed += r.done;
+        sent += part.length;
+        missing.push(...r.missing);
+      }
+    } catch (e) {
+      failed = e;
+    }
+    setBulkBusy(null);
+    setConfirmBulkDelete(false);
+    const wasWere = (n: number) => `${n} ${n === 1 ? 'was' : 'were'}`;
+    if (failed) {
+      // The selection stays, so the same press can be tried again. A 5xx already has the shared "Something broke on our side" toast.
+      const said = failed instanceof AdminApiError && failed.code !== 'server' ? failed.message : null;
+      if (sent) toast(`Only the first ${enquiries(sent)} went through. ${said ?? 'Try the rest again.'}`, { tone: 'error' });
+      else if (said) toast(said, { tone: 'error' });
+      else if (!(failed instanceof AdminApiError)) toast("Couldn't do that. Nothing changed.", { tone: 'error' });
+    } else {
+      sel.clear();
+      const gone = new Set(missing);
+      // `done` counts only the rows the write changed: one already archived (or already out of Archived) is neither done nor missing.
+      const already = action === 'delete' ? 0 : sent - changed - missing.length;
+      const more =
+        (missing.length ? ` ${wasWere(missing.length)} already gone.` : '') +
+        (already > 0 ? ` ${wasWere(already)} already ${action === 'archive' ? 'archived' : 'out of Archived'}.` : '');
+      if (action === 'archive') toast(`Archived ${enquiries(changed)}.${more}`);
+      else if (action === 'delete') toast(`Deleted ${enquiries(changed)} for good.${more}`);
+      else {
+        const back = chosen.filter((l) => !gone.has(l.id) && l.stage === 'archived').map(unarchiveStageFor);
+        const toNew = back.filter((s) => s === 'new').length;
+        const toContacted = back.length - toNew;
+        // Where each went is told only when the list's view of them was right (a stale row may have left Archived meanwhile).
+        const where = back.length === changed ? [toNew ? `${toNew} to New` : '', toContacted ? `${toContacted} to Contacted` : ''].filter(Boolean).join(', ') : '';
+        toast(`Moved ${enquiries(changed)} back${where ? `: ${where}` : ''}. Change the stage if needed.${more}`);
+      }
+    }
+    // An open enquiry that is gone (deleted now, or already) closes; one that moved takes its new stage when its query refetches.
+    const closes = action === 'delete' && !failed ? chosen.map((l) => l.id) : missing;
+    if (openId && closes.includes(openId)) navigate(`/admin/enquiries${search}`, { replace: true });
+    if (closes.length) window.setTimeout(() => closes.forEach((id) => qc.removeQueries({ queryKey: keys.lead(id) })), 0);
+    if (action !== 'delete' || failed) void qc.invalidateQueries({ queryKey: ['admin', 'lead'] });
+    await qc.invalidateQueries({ queryKey: ['admin', 'leads'] }).catch(() => undefined);
+    window.setTimeout(restoreFocus, 0);
+  };
+
+  /** Esc leaves Select mode; the arrow keys, Home and End move between the bar's controls (Tab still reaches each), as the Videos bar. */
+  const onBarKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape' && !bulkBusy) {
+      e.preventDefault();
+      stopSelecting();
+      return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>('input:not([disabled]), button:not([disabled])')];
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
+    items[next]?.focus();
+  };
+
+  const bulkBar = showBar ? (
+    <div className="adm-bulk adm-enq-bulk" role="toolbar" aria-label="Select enquiries" aria-busy={bulkBusy ? true : undefined} onKeyDown={onBarKey} data-enq-bulk>
+      <div className="adm-bulk-sel">
+        <SelectBox
+          checked={allShown}
+          indeterminate={sel.count > 0 && !allShown}
+          label="Select all shown"
+          inputRef={selectAllBox}
+          className="adm-enq-all"
+          onPick={() => (allShown ? sel.clear() : sel.selectAll())}
+        >
+          Select all shown
+        </SelectBox>
+        <span className="adm-bulk-count" aria-live="polite" data-enq-count>
+          {sel.count} selected
+        </span>
+      </div>
+      <div className="adm-bulk-actions">
+        {stage === 'archived' ? (
+          <button type="button" className="btn btn-sm btn-ghost adm-bulk-btn" data-bulk="unarchive" disabled={!sel.count || !!bulkBusy} onClick={() => void runBulk('unarchive')}>
+            {bulkBusy === 'unarchive' ? <Spinner className="adm-spin-sm" /> : <ArchiveRestore className="size-4" aria-hidden />} Unarchive
+          </button>
+        ) : (
+          <button type="button" className="btn btn-sm btn-ghost adm-bulk-btn" data-bulk="archive" disabled={!sel.count || !!bulkBusy} onClick={() => void runBulk('archive')}>
+            {bulkBusy === 'archive' ? <Spinner className="adm-spin-sm" /> : <Archive className="size-4" aria-hidden />} Archive
+          </button>
+        )}
+        <button type="button" className="btn btn-sm btn-ghost adm-bulk-btn" data-intent="danger" data-bulk="delete" disabled={!sel.count || !!bulkBusy} onClick={() => setConfirmBulkDelete(true)}>
+          {bulkBusy === 'delete' ? <Spinner className="adm-spin-sm" /> : <Trash2 className="size-4" aria-hidden />} Delete
+        </button>
+        <button type="button" className="btn btn-sm btn-ghost adm-bulk-btn" data-intent="neutral" data-bulk="cancel" disabled={!!bulkBusy} onClick={stopSelecting}>
+          <X className="size-4" aria-hidden /> Cancel
+        </button>
+      </div>
+    </div>
+  ) : leads.length > 0 ? (
+    <div className="adm-enq-listbar">
+      <button ref={selectBtn} type="button" className="btn btn-sm btn-ghost" onClick={startSelecting} data-enq-select>
+        <ListChecks className="size-4" aria-hidden /> Select
+      </button>
+    </div>
+  ) : null;
 
   let listBody;
   if (list.isPending) {
@@ -125,15 +296,24 @@ export function EnquiriesScreen() {
         <EmptyState who="bolu" size={96} title="No new enquiries. Briefs land here as soon as someone sends one." />
       ) : (
         <div className="adm-state">
-          <p className="adm-state-title">{stage === 'all' ? 'No enquiries yet.' : `Nothing in ${stageLabel}.`}</p>
+          <p className="adm-state-title">
+            {stage !== 'all' ? `Nothing in ${stageLabel}.` : stages?.archived || partialStages?.archived ? 'Nothing here. Archived enquiries are in the Archived tab.' : 'No enquiries yet.'}
+          </p>
         </div>
       );
   } else {
     listBody = (
       <>
-        <ul className="adm-leads" aria-label={`${stageLabel} enquiries`}>
+        <ul className="adm-leads" aria-label={`${stageLabel} enquiries`} data-selecting={showBar ? '' : undefined}>
           {leads.map((l) => (
-            <LeadRow key={l.id} lead={l} current={l.id === openId} showStage={stage === 'all'} to={`/admin/enquiries/${encodeURIComponent(l.id)}${search}`} />
+            <LeadRow
+              key={l.id}
+              lead={l}
+              current={l.id === openId}
+              showStage={stage === 'all'}
+              to={`/admin/enquiries/${encodeURIComponent(l.id)}${search}`}
+              pick={showBar ? { checked: sel.has(l.id), onPick: (how) => sel.pick(l.id, how) } : undefined}
+            />
           ))}
         </ul>
         {list.hasNextPage && (
@@ -146,7 +326,7 @@ export function EnquiriesScreen() {
   }
 
   return (
-    <section className="adm-screen adm-enq" data-open={openId ? '' : undefined} aria-labelledby="adm-enq-title">
+    <section className="adm-screen adm-enq" data-open={openId ? '' : undefined} data-selecting={showBar ? '' : undefined} aria-labelledby="adm-enq-title">
       <Seo title="Enquiries · Library admin" description="Library admin" noindex />
       <div className="adm-head">
         <h1 id="adm-enq-title" className="adm-title">
@@ -240,6 +420,7 @@ export function EnquiriesScreen() {
 
       <div className="adm-enq-panes">
         <TabPanel idBase="adm-enq" id={stage} order={order} className="adm-enq-list">
+          {!list.isPending && !list.isError && bulkBar}
           {listBody}
         </TabPanel>
         <div className="adm-enq-detail">
@@ -257,6 +438,19 @@ export function EnquiriesScreen() {
           )}
         </div>
       </div>
+
+      {confirmBulkDelete && sel.count > 0 && (
+        <ConfirmDialog
+          title={`Delete ${enquiries(sel.count)} for good?`}
+          body={DELETE_FOREVER_BODY}
+          confirmLabel="Delete permanently"
+          danger
+          icon={<Trash2 className="size-4" aria-hidden />}
+          busy={bulkBusy === 'delete'}
+          onConfirm={() => void runBulk('delete')}
+          onCancel={() => setConfirmBulkDelete(false)}
+        />
+      )}
 
       {adding && (
         <AddEnquiryDialog
@@ -279,12 +473,26 @@ export function EnquiriesScreen() {
   );
 }
 
-function LeadRow({ lead, current, to, showStage }: { lead: AdminLead; current: boolean; to: string; showStage: boolean }) {
+function LeadRow({
+  lead,
+  current,
+  to,
+  showStage,
+  pick,
+}: {
+  lead: AdminLead;
+  current: boolean;
+  to: string;
+  showStage: boolean;
+  /** (enq) In Select mode: the row's check. */
+  pick?: { checked: boolean; onPick: (how: { shift: boolean }) => void };
+}) {
   const pkg = lead.service || (lead.brief?.package ? '' : '');
   const partial = lead.completion === 'partial';
   const byHand = lead.source !== 'form';
   return (
-    <li>
+    <li data-selected={pick?.checked ? '' : undefined}>
+      {pick && <SelectBox checked={pick.checked} label={`Select ${lead.name || 'No name'}`} onPick={pick.onPick} className="adm-lead-pick" />}
       <Link
         to={to}
         className="adm-lead-row"

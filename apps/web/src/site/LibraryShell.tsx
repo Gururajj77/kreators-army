@@ -2,6 +2,11 @@
 // reserved place, the bar and two rows of skeleton tiles, so the page is as tall as it will be and the footer never jumps when the chunk lands.
 // The header copy lives here once and the library renders it too.
 
+import { FACTS, OUTPUT } from '../lib/content';
+
+/** (growth3 FMT-L1) How many we've made, then a selection: the count is OUTPUT[0] (the founder's "more than 500 short videos"), never retyped. */
+const MADE = OUTPUT[0];
+
 /** The grid first shows this many full rows; the rest come as the visitor nears the end, or with "View more". */
 export const FIRST_ROWS = 2;
 
@@ -22,7 +27,10 @@ export function LibraryIntro() {
           Watch the <span className="g-word">work</span>
         </h1>
         {/* (KA-34) No "open it where it was posted" until the library's rows carry their posted links (KA-50). */}
-        <p className="lead">Real street interviews for real brands, with real strangers, never AI or paid actors. Play any video right here.</p>
+        <p className="lead">
+          {MADE && `We've made ${MADE.end}${MADE.suffix} short videos for brands. Here's a selection. `}
+          {FACTS.realPeople} Play any video right here.
+        </p>
       </div>
     </div>
   );

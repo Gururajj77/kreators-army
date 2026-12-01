@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { PackageCards, PackageIncludes } from '../../components/Packages';
 import { Reveal, SectionHead } from '../../components/ui';
-import { ADD_ON, FACTS, FOUNDER_QUOTE, NOT_INCLUDED, OBJECTION_SLUGS } from '../../lib/content';
+import { ADD_ON, FOUNDER_QUOTE, NOT_INCLUDED, OBJECTION_SLUGS } from '../../lib/content';
 import { TextArrow } from '../../components/TextArrow';
 import { PhoneMore } from './phone';
 
@@ -43,18 +43,18 @@ export function Pricing() {
 
         <div className="price-more">
           <Reveal className="price-includes">
-            {/* (growth round 2, founder answer 13) On phones the list is one closed row (PhoneMore); the two lines under it stay in view. */}
+            {/* (growth round 2, founder answer 13) On phones the list is one closed row (PhoneMore); the line under it stays in view. */}
             <PhoneMore title="Every package includes" titleClass="eyebrow">
               <PackageIncludes phoneLimit={5} />
             </PhoneMore>
-            {/* (founder answers 7 and 10) What no package includes, in one line (the full list is on /pricing), and who is on camera. */}
+            {/* (founder answer 7) What no package includes, in one line (the full list is on /pricing). (growth3 gate) Who is on camera (answer 10) is
+                said once on Home, in the Why us statement, so it is not repeated here. */}
             <p className="mt-6 mb-0 small text-muted">
               <strong>Not included:</strong> {NOT_INCLUDED_LINE}.{' '}
               <Link to="/pricing#not-included" className="text-ink underline underline-offset-4">
                 Details<span className="sr-only">: what isn't included</span>
               </Link>
             </p>
-            <p className="mt-2 mb-0 small text-muted">{FACTS.realPeople}</p>
           </Reveal>
           <div className="price-side">
             <Reveal className="price-quote">

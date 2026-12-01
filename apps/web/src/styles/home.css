@@ -80,6 +80,19 @@
     margin-top: 44px;
   }
 
+  /* (growth3 CORE-02) The trial's speed, one quiet line under the buttons. */
+  .hero-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+    letter-spacing: var(--t-footnote-track);
+  }
+
+  .hero-note + .hero-proof {
+    margin-top: 32px;
+  }
+
   /* The proof row (follow-up 2, 2026-11-30): three figures on one line (views, short videos made, hours of footage shot), and the brands on a line of
      their own under them, the rings first and "Trusted by brands" after them. Plain figures, painted with the first frame. */
   .proof {
@@ -363,6 +376,18 @@
     .hero-actions {
       order: 5;
       width: 100%;
+      margin-top: 20px;
+    }
+
+    /* Under the buttons here too (the proof row moves above them on phones). */
+    .hero-note {
+      order: 5;
+      width: 100%;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .hero-note + .hero-proof {
       margin-top: 20px;
     }
 
@@ -1168,14 +1193,11 @@
   }
 
   /* ---------- Why us: the statement, the Army sentence, then the bento (v1, above). ---------- */
-  /* (KA-38) The H2 is the section's short name, set as its eyebrow; the two-tone statement under it is a paragraph, set as it always was. */
+  /* (KA-38) The section's short name is the eyebrow. (growth3 CORE-04) The H2 is the band's line again ("People trust people. So we film people."),
+     a section H2 in ink; the two-tone statement under it is a paragraph, set as it always was. */
   .why-head h2 {
-    color: var(--muted);
-    font-size: var(--t-eyebrow-size);
-    font-weight: var(--t-eyebrow-weight);
-    line-height: var(--t-eyebrow-lh);
-    letter-spacing: var(--t-eyebrow-track);
-    text-transform: uppercase;
+    max-width: 860px;
+    color: var(--ink);
   }
 
   .why-head .lead {
@@ -2178,7 +2200,7 @@
   /* Home on phones: a shorter rhythm between sections (one section's padding was 112 px a side), the bento's reels moved into the rail (Work.tsx),
      a compact Army row, the feeds and the packages as snap rails, the four filmed questions two by two, and the two links on one line. */
   @media (max-width: 734px) {
-    :is(#work, #about, #how-it-works, #interaction, .t-section, #pricing, #faq) {
+    :is(#work, #about, #how-it-works, #interaction, #case-studies, .t-section, #formats, #pricing, #faq) {
       --section-y: 56px;
     }
 

@@ -4,7 +4,9 @@ import { useLocation } from 'react-router';
 import { Seo } from '../components/ui';
 import { useVideoPlayer } from '../components/video';
 import { useVideos } from '../lib/queries';
+import { CaseStudies } from './home/CaseStudies';
 import { Faq } from './home/Faq';
+import { Formats } from './home/Formats';
 import { Hero } from './home/Hero';
 import { Interaction } from './home/Interaction';
 import { Pricing } from './home/Pricing';
@@ -13,7 +15,9 @@ import { Testimonials } from './home/Testimonials';
 import { WhyUs } from './home/WhyUs';
 import { Work } from './home/Work';
 
-// Home (V2-SPEC 5.2). Bands: page (the street), page, alt, dark, page, alt, page, alt, then the footer. One video plays at a time on the whole page:
+// Home (V2-SPEC 5.2). Bands: page (the street), page, alt, dark, page, page, alt, page, page, alt, then the footer. (growth3 CORE-09) The order follows
+// the category's usual home: hero and proof, the work, the audience band, the process, the interaction, case studies, testimonials, formats,
+// pricing, the FAQ and the closing band with the trial's speed promise. One video plays at a time on the whole page:
 // the deck's front card, else Reel 1, else the newest thread reply (the video token decides; the player takes it by force).
 
 /** True while any <dialog> is open (the player). Only the `open` attribute is watched. */
@@ -49,7 +53,9 @@ export function Home() {
       <WhyUs />
       <Process />
       <Interaction videos={isError ? [] : data} onOpen={open} />
+      <CaseStudies />
       <Testimonials />
+      <Formats />
       <Pricing />
       <Faq />
       {player.dialog}

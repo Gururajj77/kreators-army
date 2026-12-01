@@ -172,6 +172,14 @@ function Study({ c }: { c: Case }) {
           </p>
         </Reveal>
 
+        {/* (growth3 CORE-29) Why the format suits the brand: a reason about the format and the product, never a result. */}
+        <Reveal as="section" className="cs-block" id="why-the-format">
+          <h2 className="h3">Why the format suits {c.brand}</h2>
+          <div className="plate cs-why" data-tone="sochu">
+            <p>{c.why}</p>
+          </div>
+        </Reveal>
+
         <Reveal as="section" className="cs-block" id="what-the-brand-got">
           <h2 className="h3">What {c.brand} got</h2>
           <ul className="cs-list">

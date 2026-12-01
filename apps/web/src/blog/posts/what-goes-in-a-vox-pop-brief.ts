@@ -723,7 +723,7 @@ const post: Post = {
 
     { type: 'h2', id: 'after-you-send-it', text: 'What happens after you send the brief?', toc: 'What happens next' },
 
-    'We plan a short trial on your brand from it, usually 7 to 14 days, so you can see the format before you commit. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.',
+    'We plan a short trial on your brand from it, so you can see the format before you commit. Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start. The trial is usually ready 7 to 14 days after the scope is confirmed.',
 
     {
       type: 'list',

@@ -396,7 +396,8 @@
     text-underline-offset: 3px;
   }
 
-  .hww-source a {
+  .hww-source a,
+  .hww-cite {
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;

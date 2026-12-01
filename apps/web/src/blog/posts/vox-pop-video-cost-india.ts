@@ -80,7 +80,7 @@ const post: Post = {
         ['Pre-production alignment before each shoot', 'Locking the objective, products, audience and must-haves', 'A brief you write for yourself'],
         ['Review checkpoints where useful', 'Chances to correct course before the final cut', 'Your own judgement'],
         ['Minor edit-level revisions', 'Trims, text, sequencing and caption changes', 'More editing hours'],
-        ['Vertical videos ready for Reels, Shorts and other short-form feeds', 'Exports sized and paced for each feed', 'Export settings you learn once'],
+        ['Vertical (9:16) videos ready for Reels, Shorts and other short-form feeds', 'Exports paced for short-form feeds', 'Export settings you learn once'],
         ['Usage rights on full payment', 'Clear terms for where the videos can run', 'Signed releases you collect yourself'],
       ],
       rowHeaders: true,
@@ -522,7 +522,7 @@ const post: Post = {
 
     'Use the checklist on every quote you hold, ours included. Tick what each supplier has confirmed in writing.',
 
-    'Anything left unticked is a question for your next call.',
+    'Anything left unticked is a question for your next call. Before you compare prices at all, ask the [12 questions we\'d ask any vox pop agency](/blog/questions-to-ask-a-vox-pop-agency).',
 
     {
       type: 'widget',

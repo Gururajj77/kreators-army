@@ -5,18 +5,18 @@ import { ContactForm, initialMode } from '../../components/ContactForm';
 import type { Mode } from '../../components/brief/state';
 import { FasterReply } from '../../components/FactText';
 import { CopyButton, HeroCopy, Seo } from '../../components/ui';
-import { SITE, SOCIALS, whatsappHref, whatsappPhone } from '../../lib/content';
+import { SITE, SOCIALS, TRIAL_DAYS, TRIAL_FROM, whatsappHref, whatsappPhone } from '../../lib/content';
 
 // content §3.5 and §5; layout visual §2.5, V2-SPEC 5.6. The page is the form. Left column on desktop: the header, the direct contacts (one tap
 // each), then what happens next (trial mode) or the one line (question mode), and the socials. One column (KA-14): the header, the form, then the
 // direct contacts and what happens next, so the first field is in a phone's first screen.
 // /contact-us is an alias that must keep working; search engines index the one address.
 
-/** content §3.5, "What happens next", trial mode. */
+/** content §3.5, "What happens next", trial mode. (Founder answers 2026-12-01) The trial's days count from the scope confirmation (step 2). */
 const NEXT_STEPS = [
   'We read your brief and usually reply within 48 to 72 hours.',
   "We confirm the trial's scope in writing. The trial is free unless we agree otherwise.",
-  'We make the trial on your brand, usually 1 to 3 videos in 7 to 14 days.',
+  `We make the trial on your brand, usually 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}.`,
   'You review it and decide whether to continue.',
 ];
 
@@ -142,7 +142,7 @@ export default function Contact() {
                 Tell us about your <span className="g-word">brand</span>
               </>
             }
-            lead="Send the trial brief, or as much of it as you have now. The trial is free unless we agree otherwise, and we usually reply within 48 to 72 hours."
+            lead="Tell us what you sell and who it's for. Send the trial brief, or as much of it as you have now. The trial is free unless we agree otherwise, and we usually reply within 48 to 72 hours."
           />
         </div>
 

@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { ANSWER_LINK, FAQ_GROUP_LINK, faqGuide } from '../../components/FaqItem';
 import { linkFacts } from '../../components/FactText';
-import { Seo } from '../../components/ui';
+import { Seo, Tile } from '../../components/ui';
 import { FAQS } from '../../lib/content';
 import { tieLast } from '../../lib/typo';
 import { NotFound } from '../../screens/NotFound';
@@ -22,6 +22,18 @@ function metaOf(answer: string, max = 160): string {
   const cut = answer.slice(0, max - 1);
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '\u2026';
 }
+
+/** (growth3 gate) A related question's excerpt: the start of its answer, with an ellipsis whenever it stops short, so it never reads as the whole answer. */
+function excerptOf(answer: string): string {
+  const out = metaOf(answer, 110);
+  return out.length < answer.length && !out.endsWith('\u2026') ? `${out} \u2026` : out;
+}
+
+/** (growth3 CORE-28) Where every answer leads on, after its related questions: the case for the format and the case for us. */
+const ONWARD_CARDS = [
+  { to: '/why-voxpop', title: 'Why vox pop works', line: 'Real people, honest answers, and what research says about trust and attention.' },
+  { to: '/why-kreators', title: 'Why brands pick Kreators.Army', line: 'Prices on the website, the trial first, and one team from the question to the final cut.' },
+];
 
 export default function FaqAnswer() {
   const { slug } = useParams();
@@ -76,13 +88,27 @@ export default function FaqAnswer() {
           {related.map((f) => (
             <li key={f.slug}>
               <Link to={`/faq/${f.slug}`}>
-                <span>{f.q}</span>
+                {/* (growth3 CORE-28) Each related question with the start of its answer. */}
+                <span className="read-related-text">
+                  <span>{f.q}</span>
+                  <span className="read-excerpt">{excerptOf(f.a)}</span>
+                </span>
                 <ArrowRight className="size-4 flex-none" aria-hidden />
               </Link>
             </li>
           ))}
         </ul>
       </nav>
+      <ul className="faq-cards" aria-label="Read on">
+        {ONWARD_CARDS.map((c) => (
+          <li key={c.to}>
+            <Tile to={c.to} className="faq-card">
+              <span className="h4">{c.title}</span>
+              <span className="faq-card-line">{c.line}</span>
+            </Tile>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

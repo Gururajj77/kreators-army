@@ -12,6 +12,8 @@ export const FAQ_GROUP_LINK: Record<FaqGroup, { to: string; label: string }> = {
   'The trial': { to: '/trial', label: 'How the trial works' },
   'Packages and pricing': { to: '/pricing', label: 'See pricing' },
   Production: { to: '/how-we-work', label: 'How we work' },
+  // (growth3 CORE-25)
+  'Working together': { to: '/how-we-work#before-the-shoot', label: 'How we work with you' },
   'Rights and results': { to: '/pricing', label: 'See pricing and usage rights' },
 };
 
@@ -33,6 +35,7 @@ const GUIDE = {
   where: { slug: 'where-to-post-vox-pop-videos', title: 'Where to post vox pop videos: a platform guide' },
   consent: { slug: 'street-interview-consent-india', title: 'Filming street interviews in India: consent and releases' },
   vsUgc: { slug: 'vox-pop-vs-ugc', title: 'Vox pop vs UGC vs testimonials: which should you use?' },
+  metaAds: { slug: 'vox-pop-videos-in-meta-ads', title: 'How to use vox pop videos in Meta ads' },
 } satisfies Record<string, Guide>;
 
 /** (KA-30) Each group's guide, unless the answer has a closer one below. */
@@ -41,6 +44,7 @@ const GROUP_GUIDE: Record<FaqGroup, Guide> = {
   'The trial': GUIDE.brief,
   'Packages and pricing': GUIDE.cost,
   Production: GUIDE.shoot,
+  'Working together': GUIDE.brief,
   'Rights and results': GUIDE.where,
 };
 
@@ -62,11 +66,43 @@ const ANSWER_GUIDE: Record<string, Guide> = {
   'do-you-work-with-small-brands': GUIDE.cost,
   'how-do-we-keep-control-of-the-message': GUIDE.brief,
   'does-our-founder-need-to-be-good-on-camera': GUIDE.techniques,
+  // (growth3 CORE-24) The seven new answers.
+  'what-else-do-you-film': GUIDE.whatIs,
+  'whats-in-a-package': GUIDE.cost,
+  'is-there-a-minimum-commitment': GUIDE.cost,
+  'how-do-you-work-with-our-team': GUIDE.brief,
+  'why-choose-kreators-army': GUIDE.vsUgc,
+  'how-should-we-judge-the-videos': GUIDE.where,
+  'how-to-get-the-most-from-a-batch': GUIDE.vary,
+  // (growth3 gate) The format pages' eight questions, now in FAQS.
+  'where-do-we-film-a-founder-video': GUIDE.shoot,
+  'who-are-event-videos-for': GUIDE.whatIs,
+  'can-event-videos-run-as-ads': GUIDE.metaAds,
+  'can-each-video-point-to-a-different-store': GUIDE.where,
+  'do-you-have-to-film-in-a-shop': GUIDE.shoot,
+  // (founder answers 2026-12-01) The three new answers: the Meta ads guide is written for whoever runs the client's ads; the platform guide covers the
+  // feeds vertical is made for. can-we-come-to-the-shoot keeps its group's guide (how a shoot works).
+  'do-you-run-our-ads': GUIDE.metaAds,
+  'what-sizes-do-you-deliver': GUIDE.where,
 };
 
 /** (post-gate N5) An answer that points at a page section gets that link beside it (founder answer 3: the trial restriction links to the Terms). */
 export const ANSWER_LINK: Record<string, { to: string; label: string }> = {
   'can-i-post-the-trial-video': { to: TRIAL_TERMS_HREF, label: 'Read section 4 of our Terms' },
+  // (growth3 CORE-24)
+  'what-else-do-you-film': { to: '/founders', label: 'Vox pop for founders' },
+  'whats-in-a-package': { to: '/pricing#not-included', label: "What isn't included" },
+  'how-do-you-work-with-our-team': { to: '/trial#brief', label: 'What goes in the brief' },
+  'why-choose-kreators-army': { to: '/why-kreators', label: 'Why brands pick Kreators.Army' },
+  'how-should-we-judge-the-videos': { to: '/how-we-work#results', label: 'How to judge the videos' },
+  // (growth3 gate) The deeper links the format pages gave these two answers, kept when they moved into FAQS.
+  'how-does-vox-pop-fit-with-other-content': { to: `/blog/${GUIDE.vsUgc.slug}`, label: 'Vox pop vs UGC vs testimonials' },
+  'what-do-you-need-from-us-at-an-event': { to: '/trial#brief', label: 'What goes in the brief' },
+  // (founder answers 2026-12-01) Each where a page section answers the rest: the batch advice (for whoever runs the ads), the pricing tiles (what a
+  // package delivers), and what we lock with you before a shoot.
+  'do-you-run-our-ads': { to: '/faq/how-to-get-the-most-from-a-batch', label: 'How brands get the most from a batch' },
+  'what-sizes-do-you-deliver': { to: '/pricing#what-you-get', label: 'What you get in a package' },
+  'can-we-come-to-the-shoot': { to: '/how-we-work#before-the-shoot', label: 'What we lock before each shoot' },
 };
 
 /** The one blog guide an answer page links to, as its title and href. */

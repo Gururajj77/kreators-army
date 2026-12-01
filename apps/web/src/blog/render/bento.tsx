@@ -347,7 +347,7 @@ export function CtaTile({ spans, heading = 'h2' }: { spans?: SlotSpans; heading?
           <H id="bb-cta-h" className="bb-cta-title">
             Want to see a vox pop made with your product?
           </H>
-          <p className="bb-cta-body">{CLOSING.body}</p>
+          <p className="bb-cta-body">{CLOSING.ask}</p>
         </div>
         <div className="bb-cta-actions">
           <PrimaryAction />

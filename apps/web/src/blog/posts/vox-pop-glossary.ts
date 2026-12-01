@@ -147,7 +147,7 @@ const post: Post = {
       type: 'definition',
       id: 'man-on-the-street',
       term: 'Man-on-the-street interview',
-      text: 'A man-on-the-street interview is another name for a vox pop: a host stops passers-by in a public place and records their answers to one question. The idea is older than television: radio got there first, with a Houston street-interview show in 1932[^vox-pop-radio]. "Street interview" says the same thing without assuming a man.',
+      text: 'The man-on-the-street interview is an older name for a vox pop: a host stops passers-by in a public place and records their answers to one question. The idea is older than television: radio got there first, with a Houston street-interview show in 1932[^vox-pop-radio]. "Street interview" says the same thing without assuming a man.',
     },
     {
       type: 'definition',
@@ -737,7 +737,7 @@ const post: Post = {
       intro: 'The crew terms above, in the order you meet them.',
       steps: [
         { name: 'Send the brief', text: 'Tell us the objective, how your brand should show up and what every video must include.' },
-        { name: 'Review the trial', text: 'See the format on your own brand. Most trials are 1 to 3 videos, on a scope agreed in writing. A trial usually takes 7 to 14 days.' },
+        { name: 'Review the trial', text: 'See the format on your own brand. Most trials are 1 to 3 videos, usually ready 7 to 14 days after the scope is agreed in writing.' },
         { name: 'Send consolidated feedback', text: 'Share feedback through one point of contact, then choose a package.' },
         { name: 'Sign and prepay', text: 'Sign the pilot agreement and pay in advance. Production starts when payment arrives.' },
         { name: 'Lock the list', text: 'Before each shoot, fix the nine points of the [lock list](#lock-list) with us.' },

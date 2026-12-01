@@ -172,7 +172,7 @@ const post: Post = {
       type: 'video',
       brand: 'FyndFlow',
       title: 'Who should Pay',
-      caption: 'FyndFlow, “Who should Pay”. One of the videos on our founders page. The question is in the title: who should pay?',
+      caption: 'FyndFlow, “Who should Pay”. The question is in the title: who should pay?',
     },
 
     'Prepare a founder the way you would for a panel, only shorter. Four things are worth rehearsing before they pick up the mic:',
@@ -509,7 +509,7 @@ const post: Post = {
 
     'Lead with a professional contrast: the honest answer that makes a founder or manager stop and think “nobody in my industry says this”. Post it from a person’s profile, framed around what your company learned.',
 
-    'We cut differently for LinkedIn. People scroll it at work, with their jobs on their minds, so the random reactions that suit Reels can feel out of place. A line that disagrees with how an industry talks about itself fits better.',
+    'LinkedIn needs a different first answer. People scroll it at work, with their jobs on their minds, so the random reactions that suit Reels can feel out of place. A line that disagrees with how an industry talks about itself fits better.',
 
     "On Instagram the clip is about the stranger. On LinkedIn it's about what the company learned from the stranger. A founder's post that says “we expected this, we heard that, and here's what we changed” gives the clip a reason to be on a work feed.",
 

@@ -13,18 +13,15 @@ import { resolveThread } from '../../lib/thread';
 import { useMotionOk } from '../../lib/motionOk';
 import { useVideos } from '../../lib/queries';
 import { spring } from '../../lib/spring';
-import { FormatActions, FormatFaq, FormatIdeas, FormatTitle, formatSlug, useLineOnView } from './FormatPage';
+import { FormatActions, FormatFaq, FormatIdeas, FormatSteps, FormatTitle, formatSlug, useLineOnView } from './FormatPage';
+import { FOUNDER_INCLUDES, FOUNDER_STEPS, FOUNDER_STORY } from './formatCopy';
 
 // (founder answer 18, 2026-11-30: no library video features a founder) The page no longer opens on a library video: a random reel there read as a
 // founder example. The hero holds the story a founder tells, in three parts; the argument sits beside the "not used to being on camera?" block; and
 // the question-of-the-week deck keeps its real filmed questions, now labelled as brand shoots, not founder videos.
-
-/** How a founder-led video runs, in the format's own beats (growth round 2, post-gate fix M1). */
-const STORY = [
-  { title: 'The problem', body: 'Your founder asks strangers about the problem your product solves.' },
-  { title: 'Their answers', body: 'People say how they deal with it today.' },
-  { title: 'The product', body: 'When it fits, they try what you made, in front of the person who made it.' },
-];
+// (growth3 B-FMT, 2026-12-01) Their founder page's order, our facts: the story frame is back in the hero (why you built it, what you do
+// differently, why it matters: formatCopy FOUNDER_STORY), the problem in the argument, then how a founder shoot works in four steps with what every
+// package includes, the question deck, ideas and six questions. Copy: lib/content.ts FORMATS and FAQS, and formatCopy.ts for this page's blocks.
 
 /** For founders who aren't used to a camera. Every line is how the format already works (FORMATS.founders, the FAQ). */
 const CAMERA = ['No script to learn.', 'We plan the questions with you first.', 'Our anchor and crew stand beside you.', 'We agree how you introduce yourself.'];
@@ -46,16 +43,16 @@ function StoryPanel() {
     <div className="fp-frame">
       <Tile tone="bolu" className="h-full">
         <div className="fp-story">
-          <p className="eyebrow m-0">How a founder video runs</p>
+          <p className="eyebrow m-0">{FOUNDER_STORY.eyebrow}</p>
           <ol className="fp-story-list">
-            {STORY.map((s) => (
+            {FOUNDER_STORY.items.map((s) => (
               <li key={s.title}>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
               </li>
             ))}
           </ol>
-          <p className="fp-story-note">We plan it with you before the shoot. The answers on the street stay real.</p>
+          <p className="fp-story-note">{FOUNDER_STORY.note}</p>
         </div>
       </Tile>
     </div>
@@ -283,6 +280,21 @@ export default function Founders() {
           </Reveal>
         </div>
       </section>
+
+      <FormatSteps id="how-it-works" copy={FOUNDER_STEPS}>
+        <Reveal className="plate fmt-includes">
+          <h3 className="h4">{FOUNDER_INCLUDES.title}</h3>
+          <ul className="fmt-includes-list">
+            {FOUNDER_INCLUDES.lines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <p className="fmt-includes-not">
+            {FOUNDER_INCLUDES.notIncluded}{' '}
+            <Link to="/pricing#not-included">See pricing</Link>
+          </p>
+        </Reveal>
+      </FormatSteps>
 
       <section className="fp-deck-section">
         <div className="wrap">

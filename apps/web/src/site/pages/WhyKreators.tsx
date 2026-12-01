@@ -6,10 +6,14 @@ import { Link } from 'react-router';
 import { Character, type CastId, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { usePreview } from '../../components/frames';
+import { CaseStudyRail } from '../../components/CaseStudyRail';
+import { linkFacts } from '../../components/FactText';
+import { FormatRail } from '../../components/FormatRail';
 import { PackageIncludes } from '../../components/Packages';
 import { HeroCopy, PrimaryCta, Reveal, RollNumber, SectionHead, Segment, Seo, Tile, whenSeen } from '../../components/ui';
 import { EditTimeline, type TimelineStep } from '../../components/visuals';
-import { HERO, IMPACT, JOURNEY, PACKAGES, RESULTS_NOTE, SITE, STILLS, TEAM } from '../../lib/content';
+import { BATCH_DAYS, FACTS, HERO, IMPACT, JOURNEY, OUTPUT, PACKAGES, RESULTS_NOTE, SITE, STILLS, TEAM, TRIAL_DAYS, TRIAL_FROM, type Stat } from '../../lib/content';
+import { railStop, usePhone } from '../home/phone';
 import { motionOk, useMotionOk, useRunning } from '../../lib/motionOk';
 import { useVideos } from '../../lib/queries';
 import { spring } from '../../lib/spring';
@@ -369,11 +373,12 @@ const PRICE_LINE = `${PRICE_PARTS.slice(0, -1).join(', ')} or ${PRICE_PARTS[PRIC
 
 const REASONS: { Glyph: LucideIcon; title: string; body: string; link?: { label: string; to: string } }[] = [
   { Glyph: IndianRupee, title: 'Prices on the website', body: `${PRICE_LINE}. GST extra.`, link: { label: 'See pricing', to: '/pricing' } },
-  { Glyph: Eye, title: 'A free trial first', body: 'A free trial on your own brand, usually 1 to 3 videos in 7 to 14 days, before you buy a package.', link: { label: 'How the trial works', to: '/trial' } },
+  // (founder answers 2026-12-01) The trial's days count from the scope confirmation; a batch is BATCH_DAYS.
+  { Glyph: Eye, title: 'A free trial first', body: `A free trial on your own brand before you buy a package: usually 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}.`, link: { label: 'How the trial works', to: '/trial' } },
   { Glyph: Users, title: 'One team does it all', body: 'We plan the questions, pick and approach the people, run the interviews, film with pro framing and sound, and edit for the feed.' },
-  { Glyph: CalendarClock, title: 'One planned batch', body: 'We make your videos in one planned cycle, usually 14 to 21 days, with check-ins where useful.' },
+  { Glyph: CalendarClock, title: 'One planned batch', body: `We make your videos in one planned cycle, usually ${BATCH_DAYS}, with check-ins where useful.` },
   { Glyph: Shuffle, title: 'Variety by design', body: 'Eleven ways to set up a moment, and we take care not to repeat a question in a batch.', link: { label: 'How we work', to: '/how-we-work' } },
-  { Glyph: BadgeCheck, title: 'Yours to post', body: 'Usage rights included on full payment, including ads. Use the videos on your own brand channels, on the terms of your signed agreement.' },
+  { Glyph: BadgeCheck, title: 'Yours to post', body: `${FACTS.rightsPass} Use the videos on your own brand channels, on the terms of your signed agreement.` },
 ];
 
 function Reasons() {
@@ -415,6 +420,59 @@ function Reasons() {
   );
 }
 
+// ---------- (growth3 CORE-14) Where cheap vox pop goes wrong: four failure modes, each answered by a fact the site states elsewhere. ----------
+
+const FAILS: { title: string; body: string }[] = [
+  {
+    // (founder answers 2026-12-01) FACTS.consent now says the consent covers use in ads, which is this card's point; the rights line follows it.
+    title: "Footage you can't use",
+    body: `If people didn't agree to be filmed, you can't use the video with confidence, least of all in an ad. With us, ${FACTS.consent.charAt(0).toLowerCase()}${FACTS.consent.slice(1)} ${FACTS.rightsPass}`,
+  },
+  { title: 'Answers that sound planted', body: 'People notice when an answer was set up. We plan the questions and never script the answers.' },
+  {
+    title: 'One lucky video',
+    body: 'One good video can be luck. A good batch needs a plan. Every video starts from your brief and one of eleven ways to set up a moment, so each one tries a different idea.',
+  },
+  {
+    title: 'The in-house saving',
+    body: 'Doing it yourself looks cheap: a phone and a free afternoon. Then come questions that fall flat, dozens of people who say no, and hours of footage to cut. Our team does all of it, at a price per video shown on our pricing page.',
+  },
+];
+
+function Fails() {
+  const phone = usePhone();
+  return (
+    <div className="wrap wk-fail-block">
+      <Reveal variant="rise">
+        <h3 className="h3">Where cheap vox pop goes wrong</h3>
+      </Reveal>
+      <ul className="wk-fails" aria-label="Where cheap vox pop goes wrong" {...railStop(phone)}>
+        {FAILS.map((f, i) => (
+          <Reveal key={f.title} as="li" i={i % 2} className="plate wk-fail">
+            <h4 className="h4">{f.title}</h4>
+            <p className="wk-fail-body">{linkFacts(f.body)}</p>
+          </Reveal>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Figures({ stats, className }: { stats: Stat[]; className?: string }) {
+  return (
+    <dl className={`wk-figures${className ? ` ${className}` : ''}`}>
+      {stats.map((s) => (
+        <div key={s.label}>
+          <dt>{s.label}</dt>
+          <dd>
+            <RollNumber value={s.end} suffix={s.suffix} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 // ---------- The page ----------
 
 export default function WhyKreators() {
@@ -436,7 +494,7 @@ export default function WhyKreators() {
                 We take it to the <span className="g-word">street</span>
               </>
             }
-            lead="Scripted creator videos are starting to look the same. So we go the other way: strangers on the street, answering in their own words, with nothing read from a script."
+            lead="Scripted creator videos are starting to look the same. So we go the other way: real strangers, real answers, and nothing read from a script."
           />
           <Compare />
         </div>
@@ -444,28 +502,26 @@ export default function WhyKreators() {
 
       <Reasons />
 
+      {/* (growth3 CORE-14) The format got copied: the look is easy, the work is not. Then the four ways it goes wrong. (CORE-15a) What we have
+          made sits under the results, as its own row; IMPACT is unchanged. */}
       <section className="section wk-case">
         <div className="wrap wk-case-in">
           <SectionHead
             center={false}
-            title="Not another editing agency"
-            lead="Anyone can hold a mic on a street corner. The hard part is the question, the people and the edit. We plan all three, then film real reactions to what you sell."
+            eyebrow="Not another editing agency"
+            title="Easy to copy the look. Hard to copy the work."
+            lead="Street interviews are everywhere now. Agencies sell them, creator shops sell them, and anyone with a phone and a mic can shoot one. Look past the mic, though, and four things decide whether a vox pop works: the question, the people you pick, whether they agreed to be filmed, and the edit."
           />
           <Reveal className="wk-case-side">
-            <dl className="wk-figures">
-              {IMPACT.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.label}</dt>
-                  <dd>
-                    <RollNumber value={s.end} suffix={s.suffix} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="wk-note">{RESULTS_NOTE.short}</p>
+            <div className="wk-figs">
+              <Figures stats={IMPACT} />
+              <p className="wk-note">{RESULTS_NOTE.short}</p>
+              <Figures stats={OUTPUT} className="wk-figures-out" />
+            </div>
             <PrimaryCta />
           </Reveal>
         </div>
+        <Fails />
       </section>
 
       <section className="band-alt section wk-process">
@@ -488,8 +544,16 @@ export default function WhyKreators() {
         </div>
       </section>
 
-      <section className="section wk-learned">
+      {/* (growth3 CORE-16) Every setting we film: the format pages, after the process. (gate) Not another "One team" heading. */}
+      <section className="section wk-formats">
         <div className="wrap">
+          <SectionHead center={false} title="Street, founder, event or shop" lead="Wherever the people are, the same team plans, films and edits the videos." />
+          <FormatRail />
+        </div>
+      </section>
+
+      <section className="section wk-learned">
+        <div className="wrap wk-learned-grid">
           <Reveal>
             <Tile tone="tiko" className="wk-quote">
             <h2 className="eyebrow wk-quote-eyebrow">What we've learned</h2>
@@ -499,15 +563,23 @@ export default function WhyKreators() {
                 real people, enough variety on the street and the best moments built into the&nbsp;edit.
               </p>
             </blockquote>
-            <p className="wk-quote-who">
-              From working with brands such as Hackdaily, CircleStore and others across consumer categories.{' '}
-              <Link to="/case-studies" className="wk-why-link">
-                Read the case studies
-                <TextArrow />
-              </Link>
-            </p>
+            <p className="wk-quote-who">From working with brands such as Hackdaily, CircleStore and others across consumer categories.</p>
             </Tile>
           </Reveal>
+          {/* (growth3 CORE-15b) The craft behind the format, as a general truth of it: no counts. */}
+          <Reveal>
+            <Tile tone="bolu" className="wk-street">
+              <h2 className="h3">A lot of a street shoot is hearing no</h2>
+              <p className="wk-street-body">
+                When you stop strangers, you get turned down, often, and in public. Knowing who to ask, how to open and when to move on only comes from doing it
+                again and again. That's our anchors' job, so it never has to be yours.
+              </p>
+            </Tile>
+          </Reveal>
+        </div>
+        {/* (growth3 CORE-16) The case studies themselves, in place of the footnote's link. */}
+        <div className="wrap">
+          <CaseStudyRail compact className="wk-cases" />
         </div>
       </section>
 

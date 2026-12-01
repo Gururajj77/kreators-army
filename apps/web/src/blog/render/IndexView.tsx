@@ -18,7 +18,7 @@ export const CATEGORY_LINES: Record<BlogCategory, string> = {
 export const BLOG_TITLE = 'Blog';
 export const BLOG_DESCRIPTION =
   'Guides to vox pop and street interview videos for brands: strategy, questions, shooting, editing and where to post, from Kreators.Army.';
-export const BLOG_LEAD = 'Notes on vox pop, street interviews and short-form video.';
+export const BLOG_LEAD = 'Guides on vox pop, street interviews and short-form video, from the team that plans, films and edits them.';
 
 export interface BlogFilter {
   q: string;
@@ -147,7 +147,7 @@ export function IndexView({ metas, summaries = NONE, tools, results, empty, medi
           <div className="blog-mast-title">
             <span className="eyebrow">Blog</span>
             <h1 className="display">
-              Word from the <span className="g-word">street</span>
+              Notes from the <span className="g-word">footpath</span>
             </h1>
           </div>
           <p className="lead">{BLOG_LEAD}</p>

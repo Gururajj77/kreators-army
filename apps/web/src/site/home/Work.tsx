@@ -6,7 +6,9 @@ import { CastBubble, useCastLine } from '../../components/chat';
 import { DeckCard, ReelPause, deckOrder, previewAllowed, usePlayback } from '../../components/frames';
 import { Cta, Reveal, RollNumber, SectionHead, Tile, whenSeen } from '../../components/ui';
 import { TileSkeletons, VideoTile } from '../../components/video';
-import { IMPACT, RESULTS_NOTE, type Stat } from '../../lib/content';
+import { Link } from 'react-router';
+import { TextArrow } from '../../components/TextArrow';
+import { CLOSING, IMPACT, RESULTS_NOTE, type Stat } from '../../lib/content';
 import { posterFirst, randomPool, shuffleForLoad } from '../../lib/videoFind';
 import { motionOk } from '../../lib/motionOk';
 
@@ -205,8 +207,9 @@ export function Work({ videos, loading, failed, onRetry, onOpen }: { videos: Vid
             lead={'Vox pop means "voice of the people": real people answering one good question, cut into short videos for Reels, Shorts and every short-form feed.'}
             action={
               // Phones hide this one (home.css): the hero's "Browse video library" is a screen above and the rail ends on "View more work".
+              // (growth3 CORE-03) The one label for every link to the library.
               <Cta to="/video-library" kind="ghost" arrow className="work-head-more">
-                View more work
+                {CLOSING.secondary}
               </Cta>
             }
           />
@@ -241,6 +244,18 @@ export function Work({ videos, loading, failed, onRetry, onOpen }: { videos: Vid
         </div>
 
         {(loading || rail.length > 0) && <Rail videos={rail} all={rest} onOpen={onOpen} loading={loading} />}
+
+        {/* (growth3 CORE-05) The showcase leads on to the why pages, as the library does. */}
+        <div className="wrap">
+          <p className="how-links work-links">
+            <Link to="/why-voxpop" className="how-link">
+              Why vox pop works<TextArrow />
+            </Link>
+            <Link to="/why-kreators" className="how-link">
+              Why brands pick us<TextArrow />
+            </Link>
+          </p>
+        </div>
       </div>
     </section>
   );

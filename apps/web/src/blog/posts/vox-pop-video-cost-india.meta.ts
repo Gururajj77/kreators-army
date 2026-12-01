@@ -15,7 +15,7 @@ const meta: PostMeta = {
     'video production cost india reels',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
+  dateModified: '2026-12-01',
   readingMinutes: 25,
   author: {
     kind: 'person',

@@ -47,6 +47,11 @@ export interface CaseStudy {
   headline: [string, string];
   /** One line for the index card and the meta description's lead. */
   summary: string;
+  /**
+   * (growth3 CORE-29) Why the format suits this brand: a general reason about the format and the product, in our words. Never a result, a metric
+   * or a claim about how the videos did.
+   */
+  why: string;
   /** The page's meta description (under 160 characters). */
   description: string;
   /** What the brand sells, from its own site. */
@@ -74,6 +79,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: '36 to 84 seconds, most about a minute',
     headline: ['66 street videos about ', 'what things are worth'],
     summary: 'Guess the price, sell it to win, money talk and hot takes, for a marketplace of pre-owned things.',
+    why: 'A price guess turns every viewer into a player. They guess along, then stay for the reveal.',
     description: 'CircleStore case study: 66 vox pop street videos for a pre-owned marketplace. Guess the price, sell it to win, money talk and hot takes.',
     brandLine:
       'CircleStore is a Bengaluru marketplace for pre-owned goods. People list things they no longer use, buyers make offers, and Circle picks up, checks and delivers each item.',
@@ -113,6 +119,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: '49 seconds to about two and a half minutes',
     headline: ['12 street videos about energy, focus and ', 'the crash'],
     summary: 'Highs and crashes, tongue twisters in Hindi and English, and bets people win or lose, all from one batch.',
+    why: 'A tongue twister or a bet is a tiny contest, and people watch to see who wins.',
     description: 'Hackdaily case study: 12 vox pop street videos about energy, focus and the crash, with tongue twisters, guesses and bets. Watch them here.',
     brandLine: 'Hackdaily sells single-serve wellness sachets. One of them is a powder that melts on your tongue.',
     topics: ['Energy, focus and the crash after a high', 'Tongue twisters in Hindi and English', 'Guesses and bets'],
@@ -141,6 +148,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: '33 to 75 seconds',
     headline: ['6 street videos about smell, memory and ', 'home'],
     summary: 'Smell it and guess, what a scent reminds you of, and how a home should smell.',
+    why: "You can't smell a video, so a stranger's face does the smelling for you.",
     description: 'Waxys case study: 6 vox pop street videos about smell, memory and home. People smell, guess and remember, on camera. Watch them here.',
     brandLine: 'Waxys makes wax melts for Indian homes. There is no flame: you plug in a warmer, drop in the melts and the room fills with scent.',
     topics: ['Scent and memory', 'Scent and dating', 'How a home should smell', 'Winding down'],
@@ -169,6 +177,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: '48 to 85 seconds',
     headline: ['6 street videos built around a blindfold and ', 'a square slice'],
     summary: 'Blindfold tastings, salt or sweet, and a loaf that comes out square.',
+    why: "A blindfold takes the label away, so all that's left is the taste.",
     description: 'BreadBerry case study: 6 vox pop street videos with blindfold tastings, salt or sweet, and a square slice of bread. Watch them here.',
     brandLine: 'BreadBerry is a Bengaluru bakery. It makes sandwich bread, milk bread, wheat bread and buns. Its loaves bake in closed moulds, so every slice comes out square.',
     topics: ['Tasting bread blind: a bun, milk bread and wheat bread', 'Salt or sweet', 'The square slice', 'What goes into bread'],
@@ -195,6 +204,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     lengths: 'About a minute each',
     headline: ['7 street videos about what makes clothes ', 'comfortable'],
     summary: 'The waistband, the tag you cut off, and a blind pick: small annoyances, asked out loud.',
+    why: 'Everyone has cut off an itchy tag. A shared annoyance gets people nodding before the product shows up.',
     description: 'Clotrio case study: 7 vox pop street videos about the small things that make clothes comfortable, and a blind pick. Watch them here.',
     brandLine: "Clotrio is a casual-wear label. Its own shop sells men's trunks in multipacks.",
     topics: ['The small annoyances of everyday innerwear: waistbands, tags and washes', 'Comfort over a long day', 'A blind pick'],

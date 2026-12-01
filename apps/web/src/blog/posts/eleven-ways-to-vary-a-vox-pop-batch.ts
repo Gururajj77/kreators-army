@@ -765,6 +765,8 @@ const post: Post = {
 
     'At twenty, we would repeat on purpose. A mechanism that comes back with a new product starts to feel like a series.',
 
+    'Why bother with this much variety at all? Most ads never take off, so several clearly different ideas give you more chances than one polished one. We set out the testing case in [why variety beats one perfect ad](/blog/creative-testing-with-vox-pop).',
+
     'Our library already shows it. BreadBerry has three blindfold videos ("Blindfold Bun", "Blindfold Milk" and "Blindfold Wheat"), and CircleStore has seven cuts titled "Guess The Price".',
 
     'Those three sizes match [our 5, 10 and 20 video packages](/pricing). Quantities in between are quoted in writing, and every package is for one brand.',

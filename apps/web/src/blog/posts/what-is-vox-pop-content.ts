@@ -203,6 +203,8 @@ const post: Post = {
       text: 'A study of 2,000 Belgian TV vox pops found that journalists hardly ever told viewers the people interviewed might not represent everyone. Ethnic minorities and people with disabilities were also under-represented.[^beckers-2017] A later study of the same sample found most vox pop news items showed only one point of view.[^opinion-balance-2018] So cast widely on purpose, and keep the answers that disagree.',
     },
 
+    `For the full evidence, and where vox pop falls short, read [does vox pop advertising work?](/blog/does-vox-pop-advertising-work)`,
+
     // ---------------------------------------------------------------- 4
     { type: 'h2', id: 'are-vox-pop-answers-scripted', text: 'Are vox pop answers scripted?', toc: 'Are the answers scripted?' },
 
@@ -696,7 +698,7 @@ const post: Post = {
       ordered: true,
       items: [
         '**Send the brief.** The objective, how your brand should show up and what every video must include.',
-        `**The trial.** We make a short trial on your brand, usually in 7 to 14 days, so you can see the format before you commit. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.`,
+        `**The trial.** We make a short trial on your brand, so you can see the format before you commit. Most trials are 1 to 3 videos. They're free, and we confirm the scope in writing before we start. The trial is usually ready 7 to 14 days after the scope is confirmed. Trial videos are for review only. They can't be posted or used in ads unless you buy a package.`,
         '**Feedback and a package.** Consolidated feedback through one point of contact, then a 5, 10 or 20 video package for one brand.',
         "**Prepay and plan.** Sign the pilot agreement and pay the package in advance. If we carry on after the pilot, it's on a retainer: 3 months minimum, paid monthly at the prices on our [pricing page](/pricing). Taxes are extra. Before each shoot we lock the objective, products, audience and must-haves.",
         '**Shoot, edit, deliver.** One planned production cycle, usually 14 to 21 days, with minor revisions included. Usage rights transfer on full payment.',
@@ -740,6 +742,10 @@ const post: Post = {
     {
       q: 'Is vox pop the same as a man-on-the-street interview?',
       a: `Yes. Vox pop, street interview and man-on-the-street interview all describe the same format: a host asks members of the public one question, usually outdoors, and the answers are edited together. "Vox pop" is the British-leaning newsroom name and "street interview" is the plain description. "Man on the street" assumes everyone stopped is a man, which is why we rarely use it.`,
+    },
+    {
+      q: 'Does vox pop advertising work?',
+      a: `It can, for specific jobs: getting noticed, being believed and giving people a reason to look. Research keeps finding that people trust other people more than ads, and that a mobile feed gives a post under two seconds. No study promises sales, and Kreators.Army never promises views or sales either.`,
     },
     {
       q: 'Can any brand use vox pop?',

@@ -42,6 +42,7 @@ const post: Post = {
         ['What drives the cost', 'A host, a crew, street hours and the edit', 'Creator fees, product sent out, usage rights', 'Time spent finding customers willing to film'],
         ['Funnel stage it suits', 'Top and middle: attention and consideration', 'Middle: showing use and routine', 'Bottom: the decision itself'],
         ['What it shows best', 'Contrast between many people', 'One person using the product', 'One person vouching for it'],
+        ['Videos from one shoot', 'A batch of different ideas', 'One creator, a few takes', 'One customer, one story'],
         ['Main risk', "You can't control what strangers say", 'Reads as an ad when over-briefed', 'Sounds rehearsed or too glowing'],
         ['Consent and disclosure', 'A release from everyone featured; label staff or cast', "Disclose the creator's paid or gifted link", 'Disclose any payment, gift or connection'],
       ],
@@ -49,8 +50,6 @@ const post: Post = {
     },
 
     `Look at the last row first. The honesty rules don't relax because a video looks casual, and [the disclosure section](#disclosure) covers them.`,
-
-    `The deck below takes one decision per slide and goes a level deeper than the table.`,
 
     {
       type: 'widget',
@@ -431,7 +430,7 @@ const post: Post = {
       type: 'video',
       brand: 'FyndFlow',
       title: '98 Who should Pay Fyndflow',
-      caption: 'FyndFlow, "Who should Pay". One of the videos on our founders page, and the question is the title: who should pay?',
+      caption: 'FyndFlow, "Who should Pay". The question is the title: who should pay?',
     },
 
     `Whichever face you pick, viewers should know who they're watching. AI-made faces are where that breaks first.`,
@@ -441,7 +440,7 @@ const post: Post = {
 
     `It can make something that looks like one. Generated hosts, generated strangers and AI "UGC" avatars are easy to produce. What AI can't produce is a real person's real answer, and a fake presented as real misleads the viewer.`,
 
-    `Fakes also have a practical cost. In [NielsenIQ's 2024 study](https://nielseniq.com/global/en/news-center/2024/niq-research-uncovers-hidden-consumer-attitudes-toward-ai-generated-ads/), viewers rated AI-generated ads as more annoying and confusing than traditional ones, and even the better AI ads were less memorable[^nielseniq-ai].`,
+    `Fakes also have a practical cost. In [NielsenIQ's 2024 study](https://nielseniq.com/global/en/news-center/2024/niq-research-uncovers-hidden-consumer-attitudes-toward-ai-generated-ads/), viewers rated AI-generated ads as more annoying and confusing than traditional ones, and even the better AI ads were less memorable[^nielseniq-ai]. More on what viewers notice in [AI-made ads vs real people](/blog/ai-ads-vs-real-people).`,
 
     `The ethical problem is simpler. A street interview's whole claim is that these people were stopped, asked and answered. Generate the people, cast them or feed them lines, then present the result as spontaneous, and you've made an ad that lies about what it is.`,
 
@@ -736,6 +735,10 @@ const post: Post = {
 
     `Whatever wins, write down why next to the brief, because the next objective may need the other format.`,
 
+    { type: 'h3', id: 'check-what-broke', text: 'Check what broke before you switch' },
+
+    `If the same people keep seeing your ads and reach has stopped growing, you need new ideas in front of new people, and a new format is one way to get them. If reach is fine but sales dropped, check the page, the price and the offer before you blame the video.`,
+
     { type: 'cta', text: 'Want to see how your own product does on the street before you decide? Most trials are 1 to 3 videos. They\'re free, and we confirm the scope in writing before we start.' },
 
     // ---------------------------------------------------------------- 13. Using them together
@@ -802,6 +805,8 @@ const post: Post = {
     `TV news shows how easily this goes wrong. A [later study of the same 2,000 Belgian vox pops](https://researchdiscovery.drexel.edu/esploro/outputs/journalArticle/Opinion-Balance-in-Vox-Pop-Television/991021864984304721) found that a large majority of vox pop news items showed only one point of view[^opinion-balance]. An edit can make a street look unanimous. Plan for contrasting answers, and never treat a vox pop as data about everyone.`,
 
     `A service with nothing to hand over is a softer case. It can still use a vox pop, as long as the question is about the viewer's money, time or habits.`,
+
+    `The research behind this list is in [does vox pop advertising work?](/blog/does-vox-pop-advertising-work)`,
 
     { type: 'divider' },
 

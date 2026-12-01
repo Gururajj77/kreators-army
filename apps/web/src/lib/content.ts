@@ -62,17 +62,42 @@ const retainerTerms = (prices: string) => `3 months minimum, paid monthly at ${p
 /** (Follow-up 2, 2026-11-30) "email or whatsapp on 9019171505 for faster response": built from SITE.email and the WhatsApp line, so it never drifts. */
 const FASTER_WA = whatsappPhone();
 
+/** The usage-rights fact, said once: FACTS.rights (as a label-like line) and FACTS.rightsPass (as a sentence for running text) are built from it. */
+const RIGHTS_ON = 'on full payment, including ads';
+
+/** (growth3 CORE-01) How long a trial usually takes (the founder's 2026-11-13 fact), said once: FACTS.trial, the closing band's title, the Home hero's
+ *  note and every page sentence that gives the trial's speed are built from it. */
+export const TRIAL_DAYS = '7 to 14 days';
+
+/** (founder answers 2026-12-01) When the trial's days start: "when scope is confirmed". Every sentence that gives the trial's speed in running text
+ *  says it (`usually ready ${TRIAL_DAYS} ${TRIAL_FROM}`); the short closing band title and the Home hero note may leave it to the body near them. */
+export const TRIAL_FROM = 'after we confirm the scope';
+
+/** (founder answers 2026-12-01) "general delivery timeline is 14 to 21 days only trial is 7 to 14": how long a paid batch usually takes (the pilot,
+ *  a package, each retainer month's batch). Only the free trial is TRIAL_DAYS. When the 14 to 21 days starts is not confirmed, so no page says it;
+ *  the exact dates stay in the pilot agreement (PILOT_FOOTNOTE). */
+export const BATCH_DAYS = '14 to 21 days';
+
+/** (founder answers 2026-12-01) "only videos": we make and deliver the videos, and the client's own team or agency runs any ads. Said once here, so
+ *  FACTS.media and every "who runs the ads" line read the same. */
+const WHO_RUNS_ADS = "Your team or agency runs any ads; we don't buy media.";
+
+/** (founder answers 2026-12-01) "primary is vertical": other sizes are only something to ask about at scope confirmation, never a promise. Said once
+ *  here, so FACTS.sizes and /pricing's line under the tiles read the same. */
+const OTHER_SIZES = 'Need another size? Ask when we confirm the scope.';
+
 /**
  * The founder's answers of 2026-11-30, one sentence each, so every page, the FAQ, llms.txt and the JSON-LD say the same thing. Answer numbers in
  * brackets (.work/growth/BACKLOG.md section 11 as re-listed to the founder). Change one here and every page that shows it follows.
  */
 export const FACTS = {
   /** [2] Most trials are 1 to 3 videos, and free. The 7 to 14 days is the founder's 2026-11-13 fact. (Follow-up 1, 2026-11-30: "trials are free unless
-   *  stated otherwise", so a direct answer on the trial's cost carries the qualifier; a CTA's "free trial" stays as it is.) */
-  trial: 'The trial is free unless we agree otherwise in writing before it starts. Most trials are 1 to 3 videos, usually ready in 7 to 14 days.',
-  /** [2] Kept from before: the scope is still confirmed in writing. Only llms.txt uses it, right after FACTS.trial, so it does not repeat "in writing
-   *  before ... starts". */
-  trialScope: "We also confirm the trial's scope in writing.",
+   *  stated otherwise", so a direct answer on the trial's cost carries the qualifier; a CTA's "free trial" stays as it is.) (Founder answers
+   *  2026-12-01) The days count from when we confirm the scope ("when scope is confirmed"). */
+  trial: `The trial is free unless we agree otherwise in writing before it starts. Most trials are 1 to 3 videos, usually ready ${TRIAL_DAYS} ${TRIAL_FROM}.`,
+  /** [2] Kept from before: the scope is still confirmed in writing. Only llms.txt uses it, right after FACTS.trial (which now ends on the scope), so it
+   *  says "that scope" and does not repeat "in writing before ... starts". */
+  trialScope: 'We confirm that scope in writing.',
   /** [3] The short restriction, linked to Terms section 4 where a page has room for a link. */
   trialUse: "Trial videos are for review only. They can't be posted or used in ads unless you buy a package.",
   /** [2] The pilot, in neutral words. */
@@ -100,9 +125,27 @@ export const FACTS = {
   /** [10] */
   realPeople: 'Real strangers, never AI or paid actors.',
   /** [10] */
-  rights: 'Usage rights included on full payment, including ads.',
-  /** [5] Everyone on camera consents. Nothing more is confirmed (no written-release or minors detail). */
-  consent: 'Everyone on camera agrees to be filmed.',
+  rights: `Usage rights included ${RIGHTS_ON}.`,
+  /** (growth3 gate) The same fact as a full sentence, for running text and answers. */
+  rightsPass: `Usage rights pass to you ${RIGHTS_ON}.`,
+  /** [5] Everyone on camera consents. (Founder answers 2026-12-01) "Does the consent cover use in ads?" -> "yes", so the sentence says so. STILL NOT
+   *  CONFIRMED: written releases signed on the spot, and how minors are handled, so neither is said anywhere. */
+  consent: 'Everyone on camera agrees to be filmed and to the video being used, including in ads.',
+  /** (founder answers 2026-12-01) "only videos": we make and deliver the videos; the client's team or agency runs and pays for any ads. */
+  media: `We make and deliver the videos. ${WHO_RUNS_ADS}`,
+  /** (founder answers 2026-12-01) The second half of FACTS.media alone, for a line that has already said what we deliver. */
+  whoRunsAds: WHO_RUNS_ADS,
+  /** (founder answers 2026-12-01) "primary is vertical". Vertical (9:16) is the main format; other sizes can be asked about when we confirm the scope.
+   *  Never list or promise 4:5, 1:1, 16:9, landscape cuts or video lengths. */
+  sizes: `Vertical (9:16) is our main format, made for Reels, Shorts and other short-form feeds. ${OTHER_SIZES}`,
+  /** (v-site 2026-12-01) FACTS.sizes' second sentence alone, for /pricing's line under the tiles (which used to slice it out of FACTS.sizes). */
+  otherSizes: OTHER_SIZES,
+  /** (founder answers 2026-12-01) "clients cant come to the shoot". The rule is said about STREET shoots, then the two formats that work otherwise by
+   *  design, so it never contradicts /founders (your founder is on camera: that is the format) or /events (we film at your own event, which your team
+   *  runs: formatCopy EVENT_SPLIT). (v-site) No "one exception" (the event line made it two), and "which your team runs" in place of "with your team
+   *  running it", which could read as your team running the shoot. No reason is given, and nothing is promised in its place. */
+  shoots:
+    "Street shoots are run by our crew only, and clients don't come along. A founder video is different: your founder is on camera. Event videos are filmed at your own event, which your team runs.",
 } as const;
 
 /** [7] What no package includes. /pricing#not-included, Home #pricing and the FAQ. */
@@ -144,12 +187,21 @@ export function contactHref(it?: ContactIntent): string {
 /** Pages with their own one action (the form, the email for applicants, the admin): no phone action bar, no footer ask. */
 export const OWN_ACTION_ROUTES: readonly string[] = ['/contact', '/contact-us', '/careers', '/admin'];
 
-/** The footer ask (content §1.3). Hidden on OWN_ACTION_ROUTES, legal pages and the 404; the secondary is hidden on /video-library. */
+/**
+ * The footer ask (content §1.3). Hidden on OWN_ACTION_ROUTES, legal pages and the 404; the secondary is hidden on /video-library. (growth3 CORE-01)
+ * The title is the speed promise (a CTA may say "free trial" without the qualifier, see FACTS.trial); the body asks for the product and the audience.
+ * "You bring the product truth. We bring the street." is our own How we work line (CAST_LINES 'hww.lock'). No city here. `secondary` is the one label
+ * for every link to the video library (CORE-03).
+ */
 export const CLOSING = {
   eyebrow: 'Get started',
-  title: 'Start with a free trial on your own brand',
-  body: 'See the format on your own brand before you spend anything. Most trials are 1 to 3 videos, ready in 7 to 14 days. We confirm the scope in writing.',
+  title: `Your free trial, usually ready in ${TRIAL_DAYS}`,
+  /** (founder answers 2026-12-01) The title stays short; the body right under it says when the days start (from the scope confirmation). */
+  body: "Tell us what you sell and who it's for. You bring the product truth. We bring the street. Most trials are 1 to 3 videos. We confirm the scope in writing, and the days count from then.",
   secondary: 'Browse video library',
+  /** (growth3 gate) The ask at the end of a blog post, right above the closing band: its own line with the speed, so the two never repeat each other.
+   *  (Founder answers 2026-12-01) With the start point. */
+  ask: `Your free trial is usually ready ${TRIAL_DAYS} ${TRIAL_FROM}. Send a short brief, and we plan the questions around your product.`,
 };
 
 /**
@@ -242,15 +294,45 @@ export const PLATFORMS = [
 /** The strip's two-tone heading: `strong` in ink, `rest` muted. */
 export const PLATFORMS_HEAD = { strong: 'Vox pop as a service for brands.', rest: 'One shoot, cut for every short-form feed your customers already watch. Post the videos, run them as ads, or both.' };
 
+/**
+ * Third-party research the pages cite (each opened and quoted on 2026-11-30 or 2026-12-01; .work/v2/blog/CLAIMS.md section 9). One link each, so the
+ * same source never drifts between pages. About people and ads in general, never about our videos, and never beside a promise.
+ */
+export const SOURCES = {
+  /** N06: about 1.7 seconds with a post in a mobile feed. `figure` is the number itself, typed here once: Home's Stop card, /why-voxpop and How we
+   *  work read it from here. A no-break space keeps the number and its unit on one line. */
+  attention: { label: 'Facebook IQ, 2016', url: 'https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative', figure: '1.7\u00a0seconds' },
+  /** N01: 88% trust recommendations from people they know above any other channel. */
+  trust: { label: 'Nielsen, Trust in Advertising, 2021', url: 'https://www.nielsen.com/insights/2021/beyond-martech-building-trust-with-consumers-and-engaging-where-sentiment-is-high/' },
+} as const;
+
+/**
+ * (growth3 CORE-04) Home's audience band, under "People trust people. So we film people.": stop, believe, act, in our own words. Each stage says what
+ * the format does about it; none promises a result. `source` names the research a stage rests on (SOURCES).
+ */
+export const AUDIENCE_STAGES: { name: string; body: string; source?: keyof typeof SOURCES }[] = [
+  { name: 'Stop', body: `In a phone feed, people give a post about ${SOURCES.attention.figure}. So we open on something happening, a face mid-answer, and bring your product in early.`, source: 'attention' },
+  { name: 'Believe', body: "Nobody on camera reads lines, and people notice. A stranger's honest answer is the closest an ad gets to a tip from a friend.", source: 'trust' },
+  { name: 'Act', body: 'Then make the next step easy. Every video can close on what it is and where to find it: your website, a marketplace or a store.' },
+];
+
 // ---------- The journey and the pilot ----------
 
-/** Five steps, trial to batch (content §2.4). Home How it works, Why Kreators, Contact. */
+/** Five steps, trial to batch (content §2.4). Home How it works, Why Kreators, Contact. (growth3 CORE-08) The brief starts from why people hesitate,
+ *  and the shoot runs from a plan, not a script (How we work chapter 5 says the same). (growth3 gate) The brief has no hesitation field, so the line
+ *  asks for it in the client's own words, as its "Desired viewer response" field does. */
 export const JOURNEY = [
-  { name: 'Send the brief', body: 'Tell us your goal, how your brand should show up and what every video must include.' },
-  { name: 'The trial', body: 'We make a free trial on your brand, usually 1 to 3 videos in 7 to 14 days. We confirm the scope in writing before we start.' },
+  { name: 'Send the brief', body: 'Tell us your goal, what every video must include and, in your own words, what stops people buying.' },
+  // (founder answers 2026-12-01) The trial's days count from the scope confirmation, so the step says the scope comes first.
+  { name: 'The trial', body: `We confirm the scope in writing, then make a free trial on your brand: usually 1 to 3 videos, ready ${TRIAL_DAYS} later.` },
   { name: 'Feedback and a package', body: 'Send all your feedback through one contact. Then pick a 5, 10 or 20 video package for one brand.' },
   { name: 'Prepay and plan', body: `Sign the pilot agreement and pay up front. The pilot is a month to check we're a good fit, not a retainer. ${FACTS.retainer} Before each shoot, we lock the goal, products and must-haves.` },
-  { name: 'Shoot, edit, deliver', body: 'We make the batch in one planned cycle, usually 14 to 21 days, with check-ins where useful. Minor edits are included. Usage rights, including ads, pass to you on full payment.' },
+  {
+    // (founder answers 2026-12-01) The process ends on the hand-over, as the competitor's does: we deliver the videos, and the client's team or agency
+    // runs any ads (we don't buy media). A batch is BATCH_DAYS.
+    name: 'Shoot, edit, deliver',
+    body: `We shoot from a plan, not a script: the questions are set, the answers aren't. The batch is made in one planned cycle, usually ${BATCH_DAYS}, with check-ins where useful. Minor edits are included. Usage rights, including ads, pass to you on full payment. ${WHO_RUNS_ADS}`,
+  },
 ];
 
 /** After the trial: the paid pilot, seven steps (content §2.5). /trial#after. */
@@ -263,12 +345,13 @@ export const PILOT_STEPS = [
     body: `We sign a pilot agreement: a month to check we're a good fit, not a retainer contract. You pay the full package fee up front, and work starts when it arrives. There are no refunds. ${FACTS.retainer}`,
   },
   { name: 'Pre-production alignment', body: 'Before each shoot, we lock the goal, products, audience, message and must-haves. Your brief is where we start.' },
-  { name: 'Shoot, edit and delivery', body: 'We make the agreed batch in one planned cycle, usually 14 to 21 days, with check-ins where useful. Minor edits are included.' },
-  { name: 'Usage rights', body: 'The rights to use the final videos, including in ads, pass to you on full payment, on the terms of your signed agreement.' },
+  { name: 'Shoot, edit and delivery', body: `We make the agreed batch in one planned cycle, usually ${BATCH_DAYS}, with check-ins where useful. Minor edits are included.` },
+  // (founder answers 2026-12-01) The rights pass to you; your team or agency runs any ads.
+  { name: 'Usage rights', body: `The rights to use the final videos, including in ads, pass to you on full payment, on the terms of your signed agreement. ${WHO_RUNS_ADS}` },
 ];
 
-/** Always under the pilot steps, outside any animation. */
-export const PILOT_FOOTNOTE = 'A batch usually takes 14 to 21 days. We confirm the exact delivery dates in the pilot agreement, once planning for the shoot is done.';
+/** Always under the pilot steps, outside any animation. (Founder answers 2026-12-01) BATCH_DAYS; when it starts is not stated (not confirmed). */
+export const PILOT_FOOTNOTE = `A batch usually takes ${BATCH_DAYS}. We confirm the exact delivery dates in the pilot agreement, once planning for the shoot is done.`;
 
 // ---------- Packages and pricing (content §2.1 to §2.3, §3.4, §4) ----------
 
@@ -279,6 +362,11 @@ export const PACKAGES = [
 ] as const;
 
 export type Package = (typeof PACKAGES)[number];
+
+/** "5, 10 or 20", from PACKAGES, so a change to the packages follows everywhere it is said this way. */
+export const PACKAGE_SIZES = PACKAGES.map((p) => String(p.videos))
+  .join(', ')
+  .replace(/, ([^,]*)$/, ' or $1');
 
 /** Beyond 20 videos: blocks of 5. */
 export const ADD_ON = { blockOf: 5, fee: 35000, perVideo: 7000, after: 20 } as const;
@@ -296,7 +384,8 @@ export const PACKAGE_INCLUDES = [
   'Planning together before each shoot',
   'Check-ins where useful',
   'Minor edit changes',
-  'Vertical videos ready for Reels, Shorts and other short-form feeds',
+  // (founder answers 2026-12-01) "primary is vertical": 9:16 named as the format. No other size is listed.
+  'Vertical (9:16) videos ready for Reels, Shorts and other short-form feeds',
   'Usage rights on full payment, including ads',
 ];
 
@@ -421,13 +510,18 @@ export const TESTIMONIALS = [
 
 export const FOUNDER_QUOTE = { quote: 'Our engagement rates multiplied and connected with the right audience without feeling salesy.', who: 'Founder of Startup' };
 
-// ---------- FAQ (content §7.1): five groups, every v1 slug kept; growth round 2 (2026-11-30) added the founder's answers 2 to 8 and 10 ----------
+// ---------- FAQ (content §7.1): six groups, every v1 slug kept; growth round 2 (2026-11-30) added the founder's answers 2 to 8 and 10; growth3
+// (2026-12-01) added seven answers on the topics buyers ask that we lacked, and the 'Working together' group; the founder's answers of 2026-12-01
+// added three (do-you-run-our-ads, can-we-come-to-the-shoot, what-sizes-do-you-deliver) ----------
 
+/** (growth3 CORE-25) Six groups: 'Working together' holds how we work with your team, control of the message, revisions, a change of direction,
+ *  confidentiality and why brands pick us. Slugs never change when an answer moves group. */
 export const FAQ_GROUPS = [
   { label: 'The format', id: 'the-format' },
   { label: 'The trial', id: 'the-trial' },
   { label: 'Packages and pricing', id: 'packages-and-pricing' },
   { label: 'Production', id: 'production' },
+  { label: 'Working together', id: 'working-together' },
   { label: 'Rights and results', id: 'rights-and-results' },
 ] as const;
 
@@ -475,7 +569,9 @@ export const FAQS: Faq[] = [
     slug: 'do-people-agree-to-be-filmed',
     group: 'The format',
     q: 'Do the people on camera agree to be filmed?',
-    a: 'Yes. Everyone on camera consents to being filmed.',
+    // (growth3 CORE-24) No longer one line: the consent fact, who they are, and what that means for your rights. (Founder answers 2026-12-01)
+    // FACTS.consent now says the consent covers use in ads. Releases and minors are still not confirmed, so the answer says nothing about them.
+    a: `Yes. ${FACTS.consent} ${FACTS.realPeople} ${FACTS.rightsPass}`,
   },
   {
     slug: 'do-participants-get-anything',
@@ -496,16 +592,53 @@ export const FAQS: Faq[] = [
     a: 'No. Each video can end by telling people where to buy: your website, a marketplace or a store.',
   },
   {
+    // (growth3 CORE-24) The format pages, as an answer.
+    slug: 'what-else-do-you-film',
+    group: 'The format',
+    q: 'Do you only film street interviews?',
+    a: 'No. Street interviews are our core format, and the same approach works in other settings: your founder holding the mic, your launch, pop-up or meetup, and products people can pick up and try. Each has its own page: Founders, Events and Retail.',
+  },
+  {
+    // (growth3 FMT-02; gate: moved here from the format pages' own list, so it has its /faq page). A general claim about the format, never a result.
+    slug: 'how-does-vox-pop-fit-with-other-content',
+    group: 'The format',
+    q: 'How does vox pop fit with our other content?',
+    a: 'Alongside it. Creator videos, product demos and offer ads each do their own job. A vox pop adds strangers answering a real question, which none of those can show. Keep what already works, and use vox pop as one more way for people to meet your brand.',
+  },
+  {
+    // (growth3 FMT-E8)
+    slug: 'who-are-event-videos-for',
+    group: 'The format',
+    q: 'Who are event vox pops for?',
+    a: 'Brands that launch, host or show up where people gather: launches, pop-ups, meetups, conferences, expos and shows. If people stop to talk there, it can work.',
+  },
+  {
+    // (growth3 FMT-R5) Plans an ending per video, never extra versions per shop (a founder question).
+    slug: 'can-each-video-point-to-a-different-store',
+    group: 'The format',
+    q: 'We sell in several places. Can each video point to a different one?',
+    a: 'Yes. Tell us in the brief where you sell: your website, a marketplace, a store or all three. We plan which videos end on which place, so each one closes on a clear next step.',
+  },
+  {
+    // (growth3 FMT-R5) The question names retail, so it reads on its own on /faq.
+    slug: 'is-retail-vox-pop-only-for-launches',
+    group: 'The format',
+    q: 'Is retail vox pop only for launches?',
+    a: 'No. Use it for a launch, for a product that has been around for years, or around a festival. Any time you want people looking for your product, a first try on camera gives them a reason to.',
+  },
+  {
     slug: 'is-the-trial-free',
     group: 'The trial',
     q: 'Is the trial free?',
-    a: `Yes. ${FACTS.trial} We confirm the scope in writing too, and nothing in the trial commits you to a package.`,
+    // (founder answers 2026-12-01) FACTS.trial now ends on the scope confirmation, so this says "that scope".
+    a: `Yes. ${FACTS.trial} We confirm that scope in writing, and nothing in the trial commits you to a package.`,
   },
   {
     slug: 'how-does-the-trial-work',
     group: 'The trial',
     q: 'How does the trial work?',
-    a: "You fill in a short brief. We make the trial on your brand, usually 1 to 3 videos in 7 to 14 days, and you review it. It's free unless we agree otherwise in writing before it starts, and nothing in it commits you, or us, to a package.",
+    // (founder answers 2026-12-01) The days count from the scope confirmation.
+    a: `You fill in a short brief, and we confirm the scope in writing. Then we make the trial on your brand, usually 1 to 3 videos, ready ${TRIAL_DAYS} later, and you review it. It's free unless we agree otherwise in writing before it starts, and nothing in it commits you, or us, to a package.`,
   },
   {
     slug: 'what-do-you-need-for-the-trial',
@@ -532,6 +665,20 @@ export const FAQS: Faq[] = [
     a: '5 videos for ₹50,000 (₹10,000 each), 10 for ₹85,000 (₹8,500 each), or 20 for ₹1,50,000 (₹7,500 each). Beyond 20, add blocks of 5 at ₹35,000 a block. GST is extra where it applies.',
   },
   {
+    // (growth3 CORE-24) What a package is, plainly: the deliverable, then what we do, then the rights. Only the sizes PACKAGE_INCLUDES states.
+    // (founder answers 2026-12-01) Vertical 9:16, the main format; other sizes are answered in what-sizes-do-you-deliver.
+    slug: 'whats-in-a-package',
+    group: 'Packages and pricing',
+    q: 'What do I get in a package?',
+    a: `Edited videos, ready to post. You get ${PACKAGE_SIZES} videos for one brand, each built on its own idea. We plan the questions, find the people, run the interviews, shoot with pro framing and sound, and edit for short-form, with captions. The videos come vertical (9:16), ready for Reels, Shorts and other short-form feeds. Minor edit changes are included. ${FACTS.rightsPass}`,
+  },
+  {
+    slug: 'is-there-a-minimum-commitment',
+    group: 'Packages and pricing',
+    q: 'Is there a minimum commitment?',
+    a: `Not for the trial, which commits you to nothing. If you go ahead, you start with the pilot: one prepaid package for one brand. ${FACTS.pilot} After the pilot, work is on a retainer: ${FACTS.retainerTerms}`,
+  },
+  {
     slug: 'do-you-work-with-small-brands',
     group: 'Packages and pricing',
     q: 'Do you work with small brands and startups?',
@@ -541,7 +688,7 @@ export const FAQS: Faq[] = [
     slug: 'is-this-a-monthly-plan',
     group: 'Packages and pricing',
     q: 'Is it a monthly plan?',
-    a: `After the pilot, yes. You start with the pilot: one batch of videos for one brand, paid in full in advance. ${FACTS.pilot} ${FACTS.retainer} A batch usually takes 14 to 21 days.`,
+    a: `After the pilot, yes. You start with the pilot: one batch of videos for one brand, paid in full in advance. ${FACTS.pilot} ${FACTS.retainer} A batch usually takes ${BATCH_DAYS}.`,
   },
   {
     slug: 'is-there-a-retainer',
@@ -601,7 +748,9 @@ export const FAQS: Faq[] = [
     slug: 'how-long-does-production-take',
     group: 'Production',
     q: 'How long does it take?',
-    a: 'The trial usually takes 7 to 14 days. For a paid package, we make the agreed batch in one planned cycle, not one video at a time. A batch usually takes 14 to 21 days. We confirm the exact delivery dates in the pilot agreement, once planning for the shoot is done.',
+    // (founder answers 2026-12-01) The trial is ready TRIAL_DAYS after the scope is confirmed; every paid batch (the pilot and each retainer month) is
+    // BATCH_DAYS, with no start point stated (not confirmed).
+    a: `The trial is usually ready ${TRIAL_DAYS} ${TRIAL_FROM}. For paid work, we make each agreed batch in one planned cycle, not one video at a time. A batch usually takes ${BATCH_DAYS}. We confirm the exact delivery dates in the pilot agreement, once planning for the shoot is done.`,
   },
   {
     slug: 'do-you-handle-the-shoot',
@@ -616,8 +765,23 @@ export const FAQS: Faq[] = [
     a: "In Bengaluru. Soon we'll shoot in other major Indian cities too, at an extra cost. Travel isn't part of the package price.",
   },
   {
+    // (growth3 CORE-24, CORE-25) How we fit around a client's team, first in the 'Working together' group.
+    slug: 'how-do-you-work-with-our-team',
+    group: 'Working together',
+    q: 'How do you work with our team?',
+    // (founder answers 2026-12-01) The split ends where ours does: we deliver the videos, and your team or agency runs any ads.
+    a: `You bring the goal, the facts about your product and the must-haves. We do the rest: the ideas, the questions, finding people, the interviews, the shoot and the edit. Before each shoot, we plan together and lock the brief. You send feedback through one main contact, and we share work at agreed check-ins. Nobody on your side has to run a shoot. ${FACTS.whoRunsAds}`,
+  },
+  {
+    // (founder answers 2026-12-01, "only videos") FACTS.media, the rights, and the brief line can-event-videos-run-as-ads already uses.
+    slug: 'do-you-run-our-ads',
+    group: 'Working together',
+    q: 'Do you run our ads?',
+    a: `No. ${FACTS.media} ${FACTS.rightsPass} Tell us in the brief if you plan to run ads, so we plan the openings and endings with that in mind.`,
+  },
+  {
     slug: 'how-do-we-keep-control-of-the-message',
-    group: 'Production',
+    group: 'Working together',
     q: 'How do we keep control of the message?',
     a: 'Through the brief. Before each shoot, we lock your goal, the products, your key message, the must-haves and the things to avoid. The answers on the street are real, but the questions and the edit follow your brief.',
   },
@@ -640,14 +804,45 @@ export const FAQS: Faq[] = [
     a: 'No. Coverage films the stage. We talk to the people in the room and cut their honest reactions into short videos.',
   },
   {
-    slug: 'can-i-request-revisions',
+    // (growth3 FMT-F5) FACTS.where, and the venue rule of can-you-film-at-our-event-or-store.
+    slug: 'where-do-we-film-a-founder-video',
     group: 'Production',
+    q: 'Where do we film a founder video?',
+    a: `Mostly on the street, where strangers walk past and stop. ${FACTS.where} We can also film at your store, office or event if the venue allows it. Permits aren't part of the package.`,
+  },
+  {
+    // (growth3 FMT-E8) LOCK_LIST and NOT_INCLUDED (permits).
+    slug: 'what-do-you-need-from-us-at-an-event',
+    group: 'Production',
+    q: 'What do you need from us for an event shoot?',
+    a: "The event details and timings, access for our crew, the venue's permission and your brief: the goal, the products to feature and the must-haves. Permits aren't part of the package, so the venue's permission comes first.",
+  },
+  {
+    // (growth3 FMT-R5)
+    slug: 'do-you-have-to-film-in-a-shop',
+    group: 'Production',
+    q: 'Do you have to film in a shop?',
+    a: "No. We film most of it on the street, where people first come across the product. If you'd like a store in the shot, we can film there too, if the store allows it. Permits aren't part of the package.",
+  },
+  {
+    // (founder answers 2026-12-01, "clients cant come to the shoot") FACTS.shoots: the rule for street shoots, then the two formats that work
+    // otherwise by design: /founders (your founder is on camera) and /events (we film at your own event). What you do before and after comes from
+    // facts the site already states (PACKAGE_INCLUDES "Planning together before each shoot", LOCK_LIST, one main contact, minor edits included).
+    // No reason is given, and nothing is offered instead. (v-site) The event line now lives in FACTS.shoots, so llms.txt says it the same way.
+    slug: 'can-we-come-to-the-shoot',
+    group: 'Production',
+    q: 'Can we come to the shoot?',
+    a: `${FACTS.shoots} Before any shoot, we plan together and lock your goal, products, must-haves and the things to avoid. Afterwards, you review the videos and send feedback through one main contact. Minor edit changes are included.`,
+  },
+  {
+    slug: 'can-i-request-revisions',
+    group: 'Working together',
     q: 'Can I request revisions?',
     a: 'Yes. Minor edit changes are included, such as text, trims, clip order and captions. Bigger changes are discussed separately first. That means a whole new idea, format or setup, new footage or a reshoot. Please send feedback through one main contact.',
   },
   {
     slug: 'can-we-change-direction-after-the-shoot',
-    group: 'Production',
+    group: 'Working together',
     q: 'What if we change direction after the shoot?',
     a: "It's best to lock the creative direction, branding and must-haves before filming. New asks after the shoot may need extra editing, changed deliverables, or a reshoot if they need footage we didn't film.",
   },
@@ -656,6 +851,13 @@ export const FAQS: Faq[] = [
     group: 'Production',
     q: 'How long is each video?',
     a: "As tight as the story allows. Every video is made for short-form viewing, but we won't cut to a fixed length if that loses the context or payoff that makes the interaction work.",
+  },
+  {
+    // (founder answers 2026-12-01, "primary is vertical") FACTS.sizes. No other size, ratio or length is listed or promised.
+    slug: 'what-sizes-do-you-deliver',
+    group: 'Production',
+    q: 'What sizes do you deliver?',
+    a: `${FACTS.sizes} Every video in a package comes edited, with captions, ready to post.`,
   },
   {
     slug: 'will-every-video-look-different',
@@ -667,7 +869,16 @@ export const FAQS: Faq[] = [
     slug: 'where-can-i-use-the-videos',
     group: 'Rights and results',
     q: 'Where can I use the videos?',
-    a: 'On your own brand channels, across Instagram, YouTube Shorts and other platforms, including ads, on the terms of your signed agreement. Usage rights are included on full payment.',
+    // (growth3 CORE-24) Organic and paid, said first. Nothing beyond the signed agreement's terms (websites, emails and marketplaces are still a founder
+    // question). (Founder answers 2026-12-01) Who runs the ads: your team or agency (FACTS.whoRunsAds).
+    a: `On your feed and in ads. Post them on your own brand channels, across Instagram, YouTube Shorts and other platforms, run them as ads, or both, on the terms of your signed agreement. Usage rights are included on full payment. ${FACTS.whoRunsAds}`,
+  },
+  {
+    // (growth3 FMT-E8) FACTS.rightsPass. (Founder answers 2026-12-01) And who runs the ads: your team or agency; we don't buy media.
+    slug: 'can-event-videos-run-as-ads',
+    group: 'Rights and results',
+    q: 'Can we run event videos as ads?',
+    a: `Yes. ${FACTS.rightsPass} ${FACTS.whoRunsAds} Tell us in the brief if you plan to run ads, so we plan the openings and endings with that in mind. Some venues have their own filming rules, so check those before the day.`,
   },
   {
     slug: 'do-i-post-on-your-channel',
@@ -682,10 +893,31 @@ export const FAQS: Faq[] = [
     a: "No. We build every video to grab attention, keep people watching and serve your goal. But results also hang on things we don't control. That means the platform, the people who see it, your account history, ad spend, the offer and how it gets shared. So we can't guarantee results. That covers views, virality, reach and engagement. It also covers sales, conversions, cost per customer and return on ad spend.",
   },
   {
-    slug: 'will-you-keep-our-information-confidential',
+    // (growth3 CORE-24) How to read a batch: attention first, then behaviour over weeks. General measurement sense, never a promise.
+    slug: 'how-should-we-judge-the-videos',
     group: 'Rights and results',
+    q: 'How should we judge whether the videos work?',
+    a: 'Start with attention: did people stop, and did they keep watching? Then look at what people do over the next few weeks, next to your other content. Sales usually come from many touches, not one video. We never promise results, because they also depend on the platform, the audience, ad spend and your offer.',
+  },
+  {
+    slug: 'how-to-get-the-most-from-a-batch',
+    group: 'Rights and results',
+    q: 'How do brands get the most from a batch?',
+    // (founder answers 2026-12-01) Your team or agency runs the ads, so the advice says who does it.
+    a: 'Treat it as a set of ideas to test, not one ad. Each video uses a different way to spark a reaction, so post them all and see which ones people watch to the end. Have your team or agency run those as ads too, and keep your other content going alongside. Then tell us what worked. Every batch shows us what to try next.',
+  },
+  {
+    slug: 'will-you-keep-our-information-confidential',
+    group: 'Working together',
     q: 'Will you keep our information confidential?',
     a: 'Yes. Our agreements keep non-public information private on both sides. That lasts for five years after our work together ends.',
+  },
+  {
+    // (growth3 CORE-24) "Why you?" as a question: each reason is a fact the site states elsewhere.
+    slug: 'why-choose-kreators-army',
+    group: 'Working together',
+    q: 'Why choose Kreators.Army?',
+    a: `Our prices are on the website, the trial on your own brand comes first, and one team handles everything from the question to the final cut. We plan the questions, never the answers. ${FACTS.realPeople} And every video in a batch tries a different idea, so you get more chances to find what works.`,
   },
 ];
 
@@ -695,8 +927,13 @@ export const faqBySlug = (slug: string) => FAQS.find((f) => f.slug === slug);
 export const HOME_FAQ_SLUGS = ['is-the-trial-free', 'how-much-does-it-cost', 'are-these-real-people', 'how-long-does-production-take', 'where-do-you-shoot', 'do-you-guarantee-views'];
 /** Home #pricing's four objection links. */
 export const OBJECTION_SLUGS = ['is-the-trial-free', 'what-is-not-included', 'how-does-payment-work', 'where-can-i-use-the-videos'];
-/** /pricing's question links. */
+/** /pricing's question links. (growth3 CORE-26) What a package is and the minimum come first. (Founder answers 2026-12-01) Sizes and who runs the
+ *  ads follow what a package is: both are what a buyer checks before paying. */
 export const PRICING_FAQ_SLUGS = [
+  'whats-in-a-package',
+  'what-sizes-do-you-deliver',
+  'do-you-run-our-ads',
+  'is-there-a-minimum-commitment',
   'is-this-a-monthly-plan',
   'is-there-a-retainer',
   'what-is-not-included',
@@ -706,12 +943,37 @@ export const PRICING_FAQ_SLUGS = [
   'can-an-agency-split-a-package',
   'are-taxes-included',
 ];
-/** The questions each format page answers in place (founder answers 5, 7, 8, 10). */
+/** The questions each format page answers in place (founder answers 5, 7, 8, 10). (growth3 B-FMT) Six per page, in order (/founders seven since the
+ *  founder answers of 2026-12-01); (gate) every one is in FAQS,
+ *  so each has its own /faq page, its llms.txt line and its place in the FAQPage JSON-LD. */
 export const FORMAT_FAQ_SLUGS: Record<FormatSlug, string[]> = {
-  founders: ['does-our-founder-need-to-be-good-on-camera', 'who-asks-the-questions', 'are-these-real-people'],
-  events: ['is-this-event-coverage', 'can-you-film-at-our-event-or-store', 'where-can-i-use-the-videos'],
-  retail: ['do-i-need-to-sell-online', 'will-this-work-for-my-brand', 'can-you-film-at-our-event-or-store'],
+  // (founder answers 2026-12-01) /founders also answers "Can we come to the shoot?": street shoots are crew-only, and a founder video is the exception.
+  founders: [
+    'does-our-founder-need-to-be-good-on-camera',
+    'who-asks-the-questions',
+    'where-do-we-film-a-founder-video',
+    'can-we-come-to-the-shoot',
+    'do-i-post-on-your-channel',
+    'how-does-vox-pop-fit-with-other-content',
+    'are-these-real-people',
+  ],
+  events: ['is-this-event-coverage', 'who-are-event-videos-for', 'what-do-you-need-from-us-at-an-event', 'can-event-videos-run-as-ads', 'can-you-film-at-our-event-or-store', 'how-does-vox-pop-fit-with-other-content'],
+  retail: ['do-i-need-to-sell-online', 'can-each-video-point-to-a-different-store', 'do-you-have-to-film-in-a-shop', 'is-retail-vox-pop-only-for-launches', 'will-this-work-for-my-brand', 'how-does-vox-pop-fit-with-other-content'],
 };
+/** (growth3 CORE-21) The questions How we work answers in place, before the closing band. (Founder answers 2026-12-01) Plus who runs the ads and
+ *  who comes to the shoot, the two process questions the founder has now answered. */
+export const HWW_FAQ_SLUGS = [
+  'are-the-answers-scripted',
+  'how-do-you-work-with-our-team',
+  'do-you-run-our-ads',
+  'how-do-we-keep-control-of-the-message',
+  'can-we-come-to-the-shoot',
+  'do-people-agree-to-be-filmed',
+  'how-should-we-judge-the-videos',
+  'where-do-you-shoot',
+];
+/** (growth3 CORE-32) The questions /trial answers in place. */
+export const TRIAL_FAQ_SLUGS = ['is-the-trial-free', 'can-i-post-the-trial-video', 'is-there-a-minimum-commitment'];
 
 // ---------- Format pages ----------
 
@@ -736,17 +998,21 @@ export interface FormatPageContent {
   introLine?: string;
 }
 
-/** The caption under every "Ideas that suit this format" row; it ends in a link "How we work" to /how-we-work. */
-export const IDEAS_CAPTION = 'Every batch mixes mechanisms, and we take care not to repeat a question.';
+/** The caption under every "Ideas that suit this format" row; it ends in a link "How we work" to /how-we-work. (growth3 FMT-03) Each video in a batch
+ *  does its own job (INTERACTION_EXAMPLES). */
+export const IDEAS_CAPTION = 'Every batch mixes mechanisms, so each video does a different job: a guess makes people curious, an A/B choice starts a debate. We take care not to repeat a question.';
 
 export const FORMATS: Record<FormatSlug, FormatPageContent> = {
   founders: {
     path: '/founders',
     eyebrow: 'Vox pop for founders',
     title: ['Put the founder ', 'on the', ' street'],
-    lead: 'Your founder takes the mic, asks real people about the problem your product solves, and hears the answers live on camera. No script to learn.',
+    // (growth3 FMT-F2) Who you are, what you do differently, why it matters; then the problem (a product page can't say why; filming feels like one
+    // more job). Moved here from the round's formatCopy.ts by the gate, so the format copy lives once.
+    lead: 'Your founder takes the mic and asks strangers about the problem your product solves. Viewers see who you are, what you do differently and why it matters. No script to learn.',
     whyTitle: ['A founder asking beats ', 'a brand telling'],
-    whyBody: 'A founder asking strangers about the problem is easy to believe. Viewers meet the person who made the product and hear honest answers, not a pitch.',
+    whyBody:
+      'Your product page shows what you sell. It rarely shows why you built it, and filming yourself can feel like one more job on a long list. So we plan it with you and bring the crew. Your founder asks strangers about the problem, and viewers meet the person behind the product, not a pitch.',
     cardsTitle: 'Ways to put a founder on camera',
     cards: [
       { name: 'Founder with the mic', body: 'The founder runs the interviews with our anchors and crew beside them.' },
@@ -763,13 +1029,17 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
     path: '/events',
     eyebrow: 'Vox pop at events',
     title: ['The crowd is ', 'already', ' talking'],
-    lead: 'Launches, pop-ups, meetups and conferences are full of people with opinions. We bring the mic and leave you with short-form videos.',
+    // (growth3 FMT-E1) The videos keep working after the event; the problem (a room full of people with something to say, a busy team, gone when the
+    // doors close). whyTitle stays: the B2B post quotes it. (FMT-E3) "Where it fits": the three earlier cards plus conferences and expos.
+    lead: 'Launches, pop-ups, meetups and conferences are full of people with opinions. We bring the mic and the crew, and you get short videos you can keep posting long after the doors close.',
     whyTitle: ['Every event is ', 'a street interview'],
-    whyBody: "We don't film the stage. We talk to the people in the room, who are already in one place and already interested. We plan the questions before the doors open, interview people on the floor, and edit the best reactions for your feeds.",
-    cardsTitle: 'What we cover on the day',
+    whyBody:
+      "An event fills a room with people who have something to say, and your team has its hands full running it. Once the doors close, those conversations are gone unless someone filmed them. We don't film the stage. We talk to the people in the room, who are already in one place and already interested.",
+    cardsTitle: 'Where it fits',
     cards: [
       { name: 'Launches and pop-ups', body: 'First reactions from the first people to see or try what you made.' },
       { name: 'Meetups and community nights', body: 'Real conversations with the people who turned up, like our meetup work with Ansh Mehra.' },
+      { name: 'Conferences and expos', body: 'People who work in your category, between the talks and at the stalls.' },
       { name: 'Shows and tours', body: 'Short recaps that bring people who missed it into the room, like our work with Rode.' },
     ],
     metaDescription: 'Vox pop at launches, pop-ups, meetups and shows. Kreators.Army brings the mic, talks to the crowd and turns the best reactions into short-form video.',
@@ -785,14 +1055,15 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
     path: '/retail',
     eyebrow: 'Vox pop for retail',
     title: ['From the street ', 'to the', ' shelf'],
-    lead: 'Vox pop works best when people can hold the product. We put yours in their hands and film what happens next.',
+    // (growth3 FMT-R2) A reason to try and where to buy. (FMT-R1) Three jobs; the old "Category questions" card is now step 2 of How it works.
+    lead: 'Vox pop works best when people can hold the product. We put yours in their hands, film the first try, and end each video on where to buy it.',
     whyTitle: ['A reaction people can ', 'go and buy'],
     whyBody: 'Physical products are made for this format. Someone picks it up, tries it and says what they honestly think. Each video can then end by telling people where to find it: your website, a marketplace or a store.',
-    cardsTitle: 'Built for physical products',
+    cardsTitle: 'Three jobs for a retail video',
     cards: [
-      { name: 'First try on camera', body: 'First taste, first sniff, first try: real people meet the product on camera and react honestly.' },
-      { name: 'Category questions', body: 'Questions about the category come first, so the product arrives as the answer.' },
-      { name: 'Where to find it', body: 'Each edit can close on where your product is sold, in store or online.' },
+      { name: 'Know it on sight', body: 'Your pack in real hands, filmed up close, so people know it when they see it on a shelf or a product page.' },
+      { name: 'The first try', body: "First taste, first sniff, first try. A stranger's honest reaction gives people a reason to pick it up." },
+      { name: 'Where to buy it', body: "Each video can close on where it's sold, so people know where to look next." },
     ],
     metaDescription: 'Street interviews for physical products. Real people try yours on camera, and each video can close on where to buy it. Vox pop by Kreators.Army.',
     videoMatch: [
@@ -809,6 +1080,17 @@ export const FORMATS: Record<FormatSlug, FormatPageContent> = {
 export function formatVideos<V extends { id: string; brand: string; title: string }>(content: FormatPageContent, videos: readonly V[]): V[] {
   return matchVideos(videos, content.videoMatch);
 }
+
+/**
+ * (growth3 CORE-07) The four settings we film, one line each, for the format rail on Home and Why Kreators (components/FormatRail.tsx). Street
+ * interviews lead to How we work; the others to their format pages (FORMATS paths). Each line restates its page's lead, nothing new.
+ */
+export const FORMAT_CARDS: { name: string; line: string; to: string }[] = [
+  { name: 'Street interviews', line: 'For brands that want honest answers about what they sell.', to: '/how-we-work' },
+  { name: 'Founders', line: 'For founders who want to take the mic and ask people themselves.', to: FORMATS.founders.path },
+  { name: 'Events', line: 'For brands with a launch, pop-up or meetup full of people with opinions.', to: FORMATS.events.path },
+  { name: 'Retail', line: 'For brands with a product people can pick up and try.', to: FORMATS.retail.path },
+];
 
 // ---------- Blog (content §3.12) ----------
 

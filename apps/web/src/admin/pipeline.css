@@ -51,6 +51,130 @@
     font-size: 15px;
   }
 
+  /* (enq) The Enquiries selects (the detail's Stage, Add enquiry's Stage) draw their own chevron, as the blog's topic menu does: the site's
+     ChevronDown, 16 px, 12 px in from the end and centred, with 40 px kept clear at the end so the longest label never runs under it. The
+     browser's own arrow sat tight against the label and the border, and sits differently in Chrome and Safari. The mask takes the text
+     colour, so it follows both themes. Only selects inside .adm-select-wrap change; the Videos and Import selects keep theirs. */
+  .adm-select-wrap {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    color: var(--ink);
+  }
+
+  .adm-select-wrap::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 12px;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    background-color: currentColor;
+    opacity: 0.7;
+    pointer-events: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  }
+
+  .adm-select-wrap:has(> select:disabled)::after {
+    opacity: 0.35;
+  }
+
+  .adm-select-wrap > select {
+    flex: 1 1 auto;
+    max-width: 100%;
+    padding-inline-end: 40px;
+    -webkit-appearance: none;
+    appearance: none;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .adm-select-wrap > select:disabled {
+    cursor: default;
+  }
+
+  @media (forced-colors: active) {
+    .adm-select-wrap::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  /* (enq) Archive or Unarchive, then Delete: kept together at the end of the detail's actions. When they wrap to a line of their own (a New
+     enquiry, with "Mark as contacted"), they line up at the end under the Stage menu instead of sitting alone at the start. On a line they
+     share, .adm-grow takes the free space first, so the auto margin adds nothing. Phones keep every row at the start. */
+  .adm-lead-keep {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto;
+  }
+
+  /* (enq) Several at once: "Select" above the list, then a check on each row and the bar (the Videos bulk bar's look). */
+  .adm-enq-listbar {
+    display: flex;
+    justify-content: flex-end;
+    min-height: 36px;
+  }
+
+  .adm-enq-bulk .adm-bulk-sel {
+    gap: 4px 10px;
+  }
+
+  .adm-enq-bulk .adm-enq-all {
+    display: inline-flex;
+    width: auto;
+    height: 44px;
+    margin: 0 0 0 -11px;
+    padding-right: 10px;
+    gap: 0;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .adm-enq-bulk .adm-enq-all .adm-tick-box {
+    margin: 11px;
+  }
+
+  .adm-leads[data-selecting] > li {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 16px;
+  }
+
+  .adm-leads[data-selecting] > li > .adm-lead-row {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .adm-leads > li > .adm-lead-pick {
+    flex: none;
+    margin: 0 0 0 2px;
+  }
+
+  .adm-leads > li[data-selected] {
+    background: color-mix(in oklab, var(--focus) 9%, var(--surface));
+  }
+
+  .adm-leads > li[data-selected] > .adm-lead-row:hover {
+    background: transparent;
+  }
+
+  @media (min-width: 861px) {
+    /* Desktop: the bar stays in reach above the list while it scrolls (the detail pane beside it is sticky too). */
+    .adm-enq-bulk[role='toolbar'] {
+      position: sticky;
+      z-index: 6;
+      top: 72px;
+      padding-left: 14px;
+    }
+  }
+
   .adm-won {
     display: grid;
     gap: 6px;
@@ -91,6 +215,11 @@
   }
 
   .adm-enq-add .adm-stage-select {
+    width: 100%;
+  }
+
+  .adm-enq-add .adm-select-wrap {
+    display: flex;
     width: 100%;
   }
 
@@ -503,8 +632,26 @@
       flex: 1;
     }
 
+    .adm-stage-ctl > .adm-select-wrap {
+      flex: 1 1 auto;
+    }
+
+    .adm-lead-keep {
+      margin-inline-start: 0;
+    }
+
     .adm-won {
       max-width: none;
+    }
+
+    /* A phone's row is narrow with a check beside it: the kind icon steps aside (the row still says trial brief or question to a reader). */
+    .adm-leads[data-selecting] .adm-lead-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-left: 6px;
+    }
+
+    .adm-leads[data-selecting] .adm-lead-kind {
+      display: none;
     }
   }
 

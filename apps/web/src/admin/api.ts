@@ -7,6 +7,8 @@ import type {
   AdminErrorBody,
   AdminErrorCode,
   AdminLead,
+  AdminLeadBulk,
+  AdminLeadBulkResult,
   AdminLeadCreate,
   AdminLeadList,
   AdminLeadPatch,
@@ -25,7 +27,7 @@ import type {
   LeadCompletion,
   LeadKind,
   LeadSource,
-  LeadStage,
+  LeadStageFilter,
   LeadStatus,
   MegaInspect,
   VideoSaved,
@@ -174,8 +176,8 @@ export async function unlock(passkey: string): Promise<UnlockResult> {
 // ---------- Typed calls (admin brief 4.3, with A1's deltas) ----------
 
 export interface LeadFilters {
-  /** (lead pipeline) The stage to list; 'all' or none lists every stage. */
-  stage?: LeadStage | 'all';
+  /** (lead pipeline) The stage to list; 'all' or none lists every stage; (enq) 'unarchived' every stage but Archived (the "All" tab). */
+  stage?: LeadStageFilter;
   /** The old inbox filter; the admin filters by stage now. */
   status?: LeadStatus | 'all';
   source?: LeadSource;
@@ -240,8 +242,11 @@ export const adminApi = {
     adminFetch<{ lead: AdminLead }>(`/leads/${encodeURIComponent(id)}`, { method: 'PATCH', json: patch }).then((r) => r.lead),
   /** (lead pipeline) "Add enquiry": a WhatsApp, phone, email or other lead added by hand. */
   createLead: (body: AdminLeadCreate) => adminFetch<{ lead: AdminLead }>('/leads', { method: 'POST', json: body }).then((r) => r.lead),
+  /** Deletes for good, from any stage (enq). */
   deleteLead: (id: string) => adminFetch<void>(`/leads/${encodeURIComponent(id)}`, { method: 'DELETE' }),
-  leadsCsvUrl: (f: { stage?: LeadStage | 'all'; status?: LeadStatus | 'all'; kind?: LeadKind; completion?: LeadCompletion }) => `/api/admin/leads.csv${leadQuery(f)}`,
+  /** (enq) Archive, unarchive or delete up to LEAD_BULK_MAX enquiries in one request (POST /leads/bulk). */
+  bulkLeads: (req: AdminLeadBulk) => adminFetch<AdminLeadBulkResult>('/leads/bulk', { method: 'POST', json: req }),
+  leadsCsvUrl: (f: { stage?: LeadStageFilter; status?: LeadStatus | 'all'; kind?: LeadKind; completion?: LeadCompletion }) => `/api/admin/leads.csv${leadQuery(f)}`,
 
   /** Reports kept for reference (bundled into the Worker; never in the public site). */
   reports: () => adminFetch<{ reports: AdminReportMeta[] }>('/reports').then((r) => r.reports),

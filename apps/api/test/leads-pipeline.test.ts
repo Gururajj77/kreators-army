@@ -2,7 +2,7 @@
 // once, the deal value when won, "Add enquiry" for WhatsApp and phone leads, the daily cleanup of untouched partial leads, and the
 // migration itself on rows from before it.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { leadStatusFor, LEAD_STAGES, type AdminLead, type AdminLeadList } from '@kreators/shared';
+import { ALL_LEAD_STAGES, leadStatusFor, LEAD_STAGES, type AdminLead, type AdminLeadList } from '@kreators/shared';
 import worker from '../src/index';
 import { CLEANUP_PARTIAL_SQL, PARTIAL_LEAD_TTL_DAYS, runLeadHousekeeping, SYNC_LEGACY_STATUS_SQL } from '../src/leadPipeline';
 import { applyMigration, installFakeCache, makeD1 } from './d1-sqlite';
@@ -120,18 +120,21 @@ describe('stages', () => {
     expect(row(id)).toMatchObject({ stage: 'new', won_inr: null });
   });
 
-  it('spam and test never set contacted_at; an unknown stage, or choosing Archived, is a 400', async () => {
+  it('spam, test and archived never set contacted_at; an unknown stage is a 400', async () => {
     const id = await sendForm('Bot');
     await patch(id, { stage: 'spam' });
     expect(row(id)).toMatchObject({ stage: 'spam', status: 'archived', contacted_at: null });
     await patch(id, { stage: 'test' });
     expect(row(id).contacted_at).toBeNull();
-    for (const stage of ['archived', 'closed', '', 7]) {
+    // (enq) Archived can be chosen now, from any stage (leads-archive.test.ts has the rest).
+    expect((await patch(id, { stage: 'archived' })).status).toBe(200);
+    expect(row(id)).toMatchObject({ stage: 'archived', status: 'archived', contacted_at: null });
+    for (const stage of ['closed', 'unarchived', 'all', '', 7]) {
       const res = await patch(id, { stage });
       expect(res.status, String(stage)).toBe(400);
       expect(((await res.json()) as { field: string }).field).toBe('stage');
     }
-    expect(row(id).stage).toBe('test');
+    expect(row(id).stage).toBe('archived');
   });
 
   it("an older admin's status move still works: the same status keeps the finer stage", async () => {
@@ -146,20 +149,15 @@ describe('stages', () => {
     expect((await patch(id, { status: 'won' })).status).toBe(400);
   });
 
-  it('delete for good only from Lost, Spam, Test or Archived', async () => {
-    const id = await sendForm('Ravi');
-    for (const stage of ['new', 'contacted', 'qualified', 'trial', 'won']) {
-      await patch(id, { stage });
-      expect((await call(`/leads/${id}`, { method: 'DELETE' })).status, stage).toBe(409);
+  it('(enq) delete for good from any stage; a missing one is a 404', async () => {
+    for (const [i, stage] of ALL_LEAD_STAGES.entries()) {
+      const id = await sendForm(`R${stage}`, `198.51.100.${20 + i}`);
+      if (stage !== 'new') expect((await patch(id, { stage })).status, stage).toBe(200);
+      expect((await call(`/leads/${id}`, { method: 'DELETE' })).status, stage).toBe(204);
+      expect(row(id)).toBeUndefined();
+      expect((await call(`/leads/${id}`, { method: 'DELETE' })).status, `${stage} again`).toBe(404);
     }
-    for (const stage of ['lost', 'spam', 'test']) {
-      const other = await sendForm(`R${stage}`);
-      await patch(other, { stage });
-      expect((await call(`/leads/${other}`, { method: 'DELETE' })).status, stage).toBe(204);
-      expect(row(other)).toBeUndefined();
-    }
-    d1.db.prepare("UPDATE leads SET stage = 'archived', status = 'archived' WHERE id = ?").run(id);
-    expect((await call(`/leads/${id}`, { method: 'DELETE' })).status).toBe(204);
+    expect(d1.db.prepare('SELECT COUNT(*) AS n FROM leads').get()).toEqual({ n: 0 });
   });
 
   it('filters by stage and source, counts every stage, and refuses an unknown one', async () => {

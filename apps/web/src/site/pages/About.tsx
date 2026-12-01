@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { Character } from '../../cast';
 import { FasterReply, linkFacts } from '../../components/FactText';
 import { Cta, HeroCopy, PrimaryCta, Reveal, Seo } from '../../components/ui';
-import { FACTS as SITE_FACTS, FOUNDER_PROFILES, PACKAGES, SITE, TRIAL_TERMS_HREF } from '../../lib/content';
+import { BATCH_DAYS, CONSENT_GUIDE, FACTS as SITE_FACTS, FOUNDER_PROFILES, JOURNEY, PACKAGES, SITE, TRIAL_DAYS, TRIAL_FROM, TRIAL_TERMS_HREF } from '../../lib/content';
 import '../../styles/pages-e.css';
 
 // /about (founder answers 14 and 15, 2026-11-30). Every line comes from the verified facts in .work/growth2/research/r2-brandingbum.txt (our Terms,
@@ -18,27 +18,32 @@ export const ABOUT_DESCRIPTION =
 
 const FOUNDER = 'Shubham Aggarwal';
 const KREATORS_APP = 'https://kreators.app/';
-const CONSENT_GUIDE = '/blog/street-interview-consent-india';
 
 /** The founder's own profiles (lib/content FOUNDER_PROFILES): their LinkedIn and X, never the studio's channels. */
 const FOUNDER_LINKS = FOUNDER_PROFILES;
 
+/** (founder answers 2026-12-01) Read from content FACTS instead of typed again here, so the consent line now says it covers ads, and the line on who
+ *  runs the ads is added. */
 const PROMISES: { text: string; link?: { to: string; label: string } }[] = [
-  { text: 'Real strangers, never AI or paid actors.' },
-  { text: 'Everyone on camera agrees to be filmed.', link: { to: CONSENT_GUIDE, label: 'How consent works for street interviews in India' } },
-  { text: 'Usage rights included on full payment, including ads.' },
+  { text: SITE_FACTS.realPeople },
+  { text: SITE_FACTS.consent, link: { to: CONSENT_GUIDE.to, label: 'How consent works for street interviews in India' } },
+  { text: SITE_FACTS.rights },
+  { text: SITE_FACTS.media },
 ];
 
 const packages = PACKAGES.map((p, i) => `${i === PACKAGES.length - 1 ? 'or ' : ''}${p.videos} for ${formatInr(p.fee)}`).join(', ');
 
 const STEPS: { name: string; body: ReactNode }[] = [
-  { name: 'Send the brief', body: 'Tell us your goal, how your brand should show up and what every video must include.' },
+  // (growth3 CORE-08) The brief step as the journey has it: the brief starts from why people hesitate to buy.
+  { name: 'Send the brief', body: JOURNEY[0]?.body ?? '' },
   {
     name: 'See a trial on your brand',
+    // (founder answers 2026-12-01) The trial's days count from the scope confirmation. (v-site) "in writing" joined to it, so the scope is not
+    // confirmed twice in two sentences.
     body: (
       <>
-        Most trials are 1 to 3 videos and take 7 to 14 days. The trial is free unless we agree otherwise in writing before it starts, and we confirm the
-        scope in writing too. Trial videos are for review only. They can't be posted or used in ads unless you buy a package (see our <Link to={TRIAL_TERMS_HREF} className="ab-inline">Terms</Link>).
+        Most trials are 1 to 3 videos, ready {TRIAL_DAYS} {TRIAL_FROM} in writing. The trial is free unless we agree otherwise in writing before it
+        starts. Trial videos are for review only. They can't be posted or used in ads unless you buy a package (see our <Link to={TRIAL_TERMS_HREF} className="ab-inline">Terms</Link>).
       </>
     ),
   },
@@ -49,7 +54,8 @@ const STEPS: { name: string; body: ReactNode }[] = [
       'ab-inline',
     ),
   },
-  { name: 'Shoot, edit, deliver', body: 'We make your batch in one planned cycle, usually 14 to 21 days. Usage rights, including ads, pass to you on full payment.' },
+  // (founder answers 2026-12-01) BATCH_DAYS, and the hand-over: your team or agency runs any ads.
+  { name: 'Shoot, edit, deliver', body: `We make your batch in one planned cycle, usually ${BATCH_DAYS}. Usage rights, including ads, pass to you on full payment. ${SITE_FACTS.whoRunsAds}` },
 ];
 
 /** The facts card beside the hero: the answers a visitor (or an answer engine) looks for first. */
@@ -57,6 +63,8 @@ const FACTS: { term: string; detail: ReactNode }[] = [
   { term: 'Based in', detail: 'Bengaluru, India' },
   { term: 'Where we shoot', detail: 'Bengaluru. Other major Indian cities soon, at an additional cost.' },
   { term: 'Languages', detail: 'English, Hindi or Hinglish. Hindi is optional.' },
+  // (founder answers 2026-12-01, "primary is vertical") The main format only; no other size is listed.
+  { term: 'Main format', detail: 'Vertical (9:16) videos' },
   {
     term: 'Owned by',
     detail: (
@@ -184,13 +192,14 @@ export default function About() {
                 <p className="small ab-person-role">Founder, Kreators.Army and BrandingBum</p>
               </div>
             </div>
+            {/* (growth3 CORE-30) No pronouns for the founder (house style). */}
             <p className="ab-p">
-              {FOUNDER} founded Kreators.Army. He also founded BrandingBum, where he works on brand strategy, personal branding and content for founders and
-              creators. He writes the guides on our blog. They share the methods our team uses on its shoots.
+              {FOUNDER} founded Kreators.Army and BrandingBum. At BrandingBum, the work is brand strategy, personal branding and content for founders and
+              creators. The guides on our blog are written by {FOUNDER}, and they share the methods our team uses on its shoots.
             </p>
             <p className="tr-links ab-links">
               <Link to="/blog" className="tr-link">
-                Read his guides
+                Read the guides
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               {FOUNDER_LINKS.map((s) => (

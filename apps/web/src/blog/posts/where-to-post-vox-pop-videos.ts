@@ -542,6 +542,8 @@ const post: Post = {
       ],
     },
 
+    'Running vox pops as proper ads is its own job, done by your own team or agency. We make the videos; we don\'t buy media or run ad accounts. [How to use vox pop videos in Meta ads](/blog/vox-pop-videos-in-meta-ads) covers the ad cut, the test and what to measure.',
+
     // ---------------------------------------------------------------- The first hours
     { type: 'h2', id: 'the-first-hours', text: 'What should you do in the first hours after posting?', toc: 'The first hours' },
 

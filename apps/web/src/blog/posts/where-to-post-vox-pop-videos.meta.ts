@@ -16,8 +16,8 @@ const meta: PostMeta = {
     'short-form video platforms india',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
-  readingMinutes: 29,
+  dateModified: '2026-12-01',
+  readingMinutes: 30,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

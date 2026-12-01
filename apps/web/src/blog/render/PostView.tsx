@@ -269,7 +269,7 @@ export function PostView({ post, mode, liveSlugs, related, summaries, tileMedia,
                 <h2 id="post-end-h" className="post-end-title">
                   Want to see a vox pop made with your product?
                 </h2>
-                <p>{CLOSING.body}</p>
+                <p>{CLOSING.ask}</p>
                 {/* (KA-15) The price and the trial, one step from every post. */}
                 <p className="post-end-price">
                   Packages start at {formatInr(FIRST_PACKAGE.fee)} for {FIRST_PACKAGE.videos} videos, GST extra.

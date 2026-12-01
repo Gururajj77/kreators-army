@@ -15,7 +15,7 @@
 // names its former name (Kreators.Agency), the city it serves and its languages. /case-studies is a CollectionPage, each /case-studies/<slug> an
 // Article about the brand. A VideoObject is written only for a video with a public YouTube link (lib/caseStudies.ts `youtube`), never a MEGA one.
 
-import { ADD_ON, FACTS, FAQS, FORMATS, FOUNDER_PROFILES, NOT_INCLUDED, PACKAGE_INCLUDES, PACKAGES, PRIMARY_ACTION, RESULTS_NOTE, SITE, SOCIALS, callPhone, whatsappPhone } from '../lib/content';
+import { ADD_ON, BATCH_DAYS, FACTS, FAQS, FORMATS, FOUNDER_PROFILES, NOT_INCLUDED, PACKAGE_INCLUDES, PACKAGES, PRIMARY_ACTION, RESULTS_NOTE, SITE, SOCIALS, TRIAL_DAYS, TRIAL_FROM, callPhone, whatsappPhone } from '../lib/content';
 import { SITE_ORIGIN, type OgImage } from '../lib/prerenderPage';
 import { plainInline } from './inline';
 import { postWords } from './measure';
@@ -599,13 +599,21 @@ export function llmsTxt(metas: readonly PostMeta[]): string {
     '- Fees exclude applicable taxes, including GST where applicable. Packages are fully prepaid, and usage rights for the final videos transfer on full payment.',
     // (post-gate N6) The trial line now says "free", and the founder's facts on refunds, the pilot, exclusions and reply time are listed too.
     `- The trial: ${FACTS.trial} ${FACTS.trialScope} ${FACTS.trialUse}`,
+    // (growth3 CORE-26) Who is on camera, and that they agreed. (Founder answers 2026-12-01) FACTS.consent now says the consent covers use in ads.
+    `- Real people: ${FACTS.realPeople} ${FACTS.consent}`,
+    // (founder answers 2026-12-01) What we deliver and who runs the ads, the main video size, and who comes to a street shoot.
+    `- What we deliver: ${FACTS.media}`,
+    `- Video sizes: ${FACTS.sizes}`,
+    // (v-site) FACTS.shoots now carries the event line too, so this matches the FAQ answer word for word.
+    `- Who comes to the shoot: ${FACTS.shoots}`,
     `- Refunds and the pilot: ${FACTS.refunds} ${FACTS.pilot}`,
     // (founder follow-ups 1 and 2, 2026-11-30) After the pilot, work is always on a retainer: 3 months minimum, paid monthly at the pricing page's
     // prices, taxes extra.
     `- The retainer: ${FACTS.retainer}`,
     `- Not included in any package: ${NOT_INCLUDED.map((s) => s.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
     `- Reply time: ${FACTS.reply} ${FACTS.faster}`,
-    '- Turnaround: a trial usually takes 7 to 14 days, and a paid batch usually takes 14 to 21 days. Exact delivery dates are confirmed in the pilot agreement.',
+    // (founder answers 2026-12-01) The trial's days count from the scope confirmation; every paid batch is BATCH_DAYS (no start point stated).
+    `- Turnaround: a trial is usually ready ${TRIAL_DAYS} ${TRIAL_FROM}, and a paid batch usually takes ${BATCH_DAYS}. Exact delivery dates are confirmed in the pilot agreement.`,
     `- Every package includes: ${PACKAGE_INCLUDES.map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join('; ')}.`,
     `- Results: ${RESULTS_NOTE.long}`,
     `- Contact: ${SITE.email}, or "${PRIMARY_ACTION.label}" at ${SITE_ORIGIN}${PRIMARY_ACTION.to}.`,
@@ -630,7 +638,7 @@ export function llmsTxt(metas: readonly PostMeta[]): string {
     page('/founders', 'Vox pop for founders', formatLine('founders')),
     page('/events', 'Vox pop at events', formatLine('events')),
     page('/retail', 'Vox pop for retail', formatLine('retail')),
-    page('/faq', 'FAQ', 'answers about price, the trial, revisions, payment and usage.'),
+    page('/faq', 'FAQ', 'answers about the format, the trial, pricing, production, working together, rights and results.'),
     page('/contact', 'Contact', 'request a trial video.'),
     page('/careers', 'Careers', 'roles on the team and how to send us your work.'),
     page('/legal/terms', 'Terms of Service', 'the terms for trials and packages.'),

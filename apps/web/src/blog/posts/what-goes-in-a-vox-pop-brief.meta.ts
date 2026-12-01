@@ -8,7 +8,7 @@ const meta: PostMeta = {
   primaryQuery: 'vox pop brief',
   secondaryQueries: ['street interview brief template', 'video brief template', 'how to brief a video agency', 'creative brief for vox pop', 'ugc brief template'],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
+  dateModified: '2026-12-01',
   readingMinutes: 31,
   author: {
     kind: 'person',

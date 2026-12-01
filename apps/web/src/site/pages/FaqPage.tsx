@@ -70,7 +70,7 @@ export default function FaqPage() {
                   Your questions, our <span className="g-word">answers</span>
                 </>
               }
-              lead="Straight answers about the format, the trial, packages, production, rights and results."
+              lead="Straight answers about the format, the trial, pricing, production, working together, and rights and results."
             />
             <div className="faq-rail" data-bubble-bounds="">
               <IndexRail

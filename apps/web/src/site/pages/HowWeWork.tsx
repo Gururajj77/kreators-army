@@ -1,15 +1,17 @@
-import { ArrowRight, CalendarRange, Compass, Eye, Hourglass, Lightbulb, Package, ThumbsUp, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { ArrowRight, CalendarRange, Compass, Eye, FlaskConical, Hourglass, Layers, Lightbulb, MessageCircle, Package, Send, ThumbsUp, Users, Wrench, type LucideIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Character, type CastId, type CharacterHandle } from '../../cast';
 import { onView, sayPatiently, useOnView, useSectionAt } from '../../components/brief/onView';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { ControlSplit, CreativeLoop, MechanismArt, MechanismCard, toneAt, type CastTone } from '../../components/demos';
+import { FaqItem } from '../../components/FaqItem';
+import { StoryRing } from '../../components/frames';
 import { Vignette, type VignetteName } from '../../components/street/Vignette';
 import { ChipRail, IndexRail } from '../../components/tabs';
 import { Cta, HeroCopy, PrimaryCta, Reveal, Seo } from '../../components/ui';
 import { EditTimeline, InteractionChain } from '../../components/visuals';
-import { CONSENT_GUIDE, EDIT_PRIORITIES, FACTS, INTERACTION_EXAMPLES, LOCK_LIST, MECHANISMS, VIDEO_JOBS, type CastLineKey } from '../../lib/content';
+import { BATCH_DAYS, BRANDS, CONSENT_GUIDE, EDIT_PRIORITIES, FACTS, HWW_FAQ_SLUGS, INTERACTION_EXAMPLES, LOCK_LIST, MECHANISMS, SOURCES, VIDEO_JOBS, faqBySlug, type CastLineKey } from '../../lib/content';
 import '../../styles/pages-f.css';
 import { finePointer, motionOk } from '../../lib/motionOk';
 import { tieLast } from '../../lib/typo';
@@ -108,6 +110,15 @@ function TheIdea() {
         className="hww-split"
         foot="Our job is to set up the best conditions for great reactions. Then we find the strongest moments and build the edit around them."
       />
+      {/* (growth3 CORE-19) One interaction, walked through: no studio, no actors, the reaction caught as it happens. Never a promise of a change of mind. */}
+      <div className="hww-sub">
+        <h3 className="h3">One interaction, start to finish</h3>
+        <p className="hww-body">
+          No studio, no actors, no set. Our anchor stops someone on the street and asks the question. They owe your brand nothing, so they say what they
+          really think. When the idea calls for it, they try the product right there while the camera keeps rolling. We catch the first reaction, the
+          follow-up and the verdict as they&nbsp;happen.
+        </p>
+      </div>
       <div className="hww-sub">
         <h3 className="h3">The whole interaction counts</h3>
         <div ref={chainBox} className="hww-chain" data-bubble-bounds="">
@@ -300,13 +311,14 @@ function OnTheStreet() {
           <StreetTileView key={t.vignette} tile={t} i={i} />
         ))}
       </ul>
-      {/* (founder answers 5 and 8) Consent, and where and in which languages we shoot. */}
+      {/* (founder answers 5 and 8) Consent, and where and in which languages we shoot. (Founder answers 2026-12-01) FACTS.consent now says the
+          consent covers use in ads; releases and minors are still not confirmed, so neither is said. */}
       <div className="hww-sub">
         <div className="hww-two hww-facts">
           <div className="plate hww-two-plate">
             <h3 className="hww-two-title">Everyone agrees to be filmed</h3>
             <p>
-              {FACTS.consent} Real strangers, never AI or paid actors. <Link to={CONSENT_GUIDE.to}>How consent works for street interviews in India</Link>
+              {FACTS.consent} <Link to={CONSENT_GUIDE.to}>How consent works for street interviews in India</Link>
             </p>
           </div>
           <div className="plate hww-two-plate">
@@ -324,6 +336,15 @@ function OnTheStreet() {
 
 // ---------- Chapter 4: in the edit ----------
 
+/** (growth3 CORE-18) The four beats most edits follow. No timestamps: they differ from video to video. (gate) Not a rule for every video: the brief
+ *  can ask for an organic cut that ends on the surprise, or a logo in shot, so the ask comes when the brief asks for it. */
+const BEATS = [
+  { name: 'Hook', line: 'The question, or a face mid-reaction, not a logo card.' },
+  { name: 'Hold', line: 'The answer builds: a follow-up, a guess, a second person who disagrees.' },
+  { name: 'Proof', line: "The moment that settles it, in the stranger's own words." },
+  { name: 'Ask', line: 'A clean close: what it is, and where to find it, when the brief asks for it.' },
+];
+
 function InTheEdit() {
   const gola = useRef<CharacterHandle>(null);
   const cast = useCastLine();
@@ -333,25 +354,26 @@ function InTheEdit() {
         Every video is made for short-form feeds. But we won't force one fixed length if it cuts the context or the payoff that makes a moment work. The
         goal isn't just shorter. It's as tight and gripping as the story allows.
       </p>
-      {/* (growth round 2) The first seconds, with a cited figure (CLAIMS.md N06), and the shape of a video in four beats. */}
-      <PhoneMore title="The first two seconds" titleClass="h3" bodyClass="hww-sub">
+      {/* (growth round 2) The first seconds, with a cited figure (CLAIMS.md N06). (growth3 CORE-18) The usual shape of an edit as four named beats:
+          hook, hold, proof, ask. A general claim about the format (a stranger's reaction makes a strong opening), with no number of ours. (gate) The
+          source sits on the figure alone, so it is never read as the source of the beats. */}
+      <PhoneMore title="Hook, hold, proof, ask" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">
-          On a phone, people give a post about 1.7 seconds before they move on. So the edit opens on something happening: the question, or a face reacting.
-          Then it runs in four beats.
-        </p>
-        <ol className="hww-anatomy" aria-label="The four beats of a video">
-          <li>1. The question</li>
-          <li>2. The first reaction</li>
-          <li>3. The moment that proves it</li>
-          <li>4. A clean close</li>
-        </ol>
-        <p className="hww-source">
-          Source:{' '}
-          <a href="https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative" target="_blank" rel="noreferrer">
-            Facebook IQ, 2016
+          On a phone, people give a post about {SOURCES.attention.figure} before they move on (
+          <a href={SOURCES.attention.url} target="_blank" rel="noreferrer" className="hww-cite">
+            {SOURCES.attention.label}
           </a>
-          .
+          ). A real stranger's reaction makes a strong opening: nobody knows what they'll say, so people wait to hear it. Most edits follow
+          four&nbsp;beats.
         </p>
+        <ol className="hww-beats" aria-label="The four beats of a video">
+          {BEATS.map((b) => (
+            <li key={b.name} className="hww-beat">
+              <p className="hww-beat-name">{b.name}</p>
+              <p className="hww-beat-line">{b.line}</p>
+            </li>
+          ))}
+        </ol>
       </PhoneMore>
       <div className="hww-edit-tl">
         <EditTimeline
@@ -384,8 +406,9 @@ function InTheEdit() {
       </PhoneMore>
       <PhoneMore title="One planned production cycle" titleClass="h3" bodyClass="hww-sub">
         <p className="hww-body">
-          We make the agreed batch in one planned cycle, usually 14 to 21 days. We don't change direction from one video to the next. We can share work at agreed check-ins, mostly
-          early on, while the batch keeps to its plan. Working this way is how we keep our prices where they are.
+          We make the agreed batch in one planned cycle, usually {BATCH_DAYS}. We don't change direction from one video to the next. We can share work at agreed check-ins, mostly
+          early on, while the batch keeps to its plan. Working this way is how we keep our prices where they are. At the end, we hand over the finished videos.{' '}
+          {FACTS.whoRunsAds}
         </p>
       </PhoneMore>
       <GuideLink guide={GUIDES.edit} />
@@ -465,6 +488,37 @@ function BeforeTheShoot() {
 
 // ---------- Chapter 6: results ----------
 
+/** (growth3 CORE-20) Getting the most from a batch: advice on using the videos. (Founder answers 2026-12-01, "only videos") Your team or agency runs
+ *  the ads, so the advice says who; we never claim to run them. */
+const USE: { Glyph: LucideIcon; lead: string; rest: string }[] = [
+  { Glyph: FlaskConical, lead: 'Test ideas, not tweaks.', rest: 'Put a guessing video against a debate, not two cuts of the same one.' },
+  { Glyph: Send, lead: 'Post them all,', rest: 'and have your team or agency run the ones people watch to the end as ads.' },
+  { Glyph: Layers, lead: 'Keep your other content going.', rest: 'Vox pop works alongside it, not instead of it.' },
+  { Glyph: MessageCircle, lead: 'Tell us what worked.', rest: 'Every batch shows us what to try next.' },
+];
+
+/** (growth3 CORE-21) The questions buyers ask about the process, answered in place (content HWW_FAQ_SLUGS), single-open like /faq. */
+function ProcessFaq() {
+  const faqs = HWW_FAQ_SLUGS.flatMap((slug) => faqBySlug(slug) ?? []);
+  if (!faqs.length) return null;
+  return (
+    <div className="hww-sub hww-faq">
+      <h3 className="h3">Questions about the process</h3>
+      <div className="qa-plate">
+        {faqs.map((f) => (
+          <FaqItem key={f.slug} faq={f} name="hww-faq" />
+        ))}
+      </div>
+      <p className="hww-faq-foot">
+        <Link to="/faq" className="tr-link">
+          All questions
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      </p>
+    </div>
+  );
+}
+
 /** (growth round 2) How to judge a batch, in three questions. General measurement sense, and no promise: it sits under "we can't guarantee results". */
 const JUDGE: { Glyph: LucideIcon; text: string }[] = [
   { Glyph: Eye, text: 'Did people stop?' },
@@ -499,6 +553,20 @@ function Results() {
           <Link to="/faq/do-you-guarantee-views">Why we never promise views</Link>
         </p>
       </PhoneMore>
+      <PhoneMore title="Getting the most from a batch" titleClass="h3" bodyClass="hww-sub">
+        <ul className="hww-jobs hww-use">
+          {USE.map(({ Glyph, lead, rest }, i) => (
+            <Reveal key={lead} as="li" className="plate hww-job" i={i}>
+              <span className="hww-job-glyph" aria-hidden>
+                <Glyph className="size-5" strokeWidth={1.8} />
+              </span>
+              <span className="hww-job-name">
+                <b>{lead}</b> {rest}
+              </span>
+            </Reveal>
+          ))}
+        </ul>
+      </PhoneMore>
       <PhoneMore title="What we do control: the creative system" titleClass="h3" bodyClass="hww-sub">
         <CreativeLoop className="hww-loop" caption="Every batch shows us what works, and we bring it to the next one." />
       </PhoneMore>
@@ -515,11 +583,15 @@ function Results() {
           </figcaption>
         </figure>
       </PhoneMore>
+      <ProcessFaq />
     </Chapter>
   );
 }
 
 // ---------- The page ----------
+
+/** Real logos first, letter discs after them (as Home's proof row). */
+const TRUST_BRANDS = [...BRANDS].sort((a, b) => Number(!a.logo) - Number(!b.logo));
 
 function PhoneChapters({ spy }: { spy: string }) {
   const n = IDS.indexOf(spy as (typeof IDS)[number]) + 1 || 1;
@@ -560,6 +632,16 @@ export default function HowWeWork() {
               See pricing
             </Cta>
           </HeroCopy>
+          {/* (growth3 CORE-22) The clients' marks under the hero, as Home's proof row has them (outside clients only, content BRANDS). */}
+          <p className="hww-trust">
+            <span className="hww-trust-label">Trusted by</span>
+            <span className="sr-only"> {BRANDS.map((b) => b.name).join(', ')}</span>
+            <span className="hww-trust-rings" aria-hidden>
+              {TRUST_BRANDS.map((b) => (
+                <StoryRing key={b.name} brand={b.name} logo={b.logo} size={32} decorative />
+              ))}
+            </span>
+          </p>
         </div>
       </section>
 

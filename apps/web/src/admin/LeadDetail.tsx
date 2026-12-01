@@ -1,26 +1,28 @@
 // Owner: A4 Admin. One enquiry (admin brief 5.6): the header (name, email with a copy button, phone, brand, website as text unless it is an http(s) link,
 // "Agency"), then the brief in its own order with the shared labels, "Not shared yet." for what was skipped, and for a question only the question.
-// Reply by email, WhatsApp when the phone has 10 or more digits, status moves, a note that saves on blur and after 1 s idle, and permanent delete
-// from Archived only. Every value is rendered as text; links only for http(s), always with rel="noopener noreferrer".
+// Reply by email, WhatsApp when the phone has 10 or more digits, status moves, a note that saves on blur and after 1 s idle, and permanent delete.
+// Every value is rendered as text; links only for http(s), always with rel="noopener noreferrer".
 // (form7) A partial lead (saved as the visitor went, never sent) says where they stopped and shows its answers step by step, each with when it was saved.
 // (lead pipeline, growth round 2) The stage is a select (New · Contacted · Qualified · Trial · Won · Lost · Spam · Test) that saves on change, with
 // "Mark as contacted" kept as the one-press move from New; Won shows a deal value (whole rupees, saves on Enter or leaving the field); the header
-// says when it was first contacted and, for a hand-added enquiry, how it came in. Delete for good only from Lost, Spam, Test or Archived.
+// says when it was first contacted and, for a hand-added enquiry, how it came in.
+// (enq, 2026-12-01) Archive from any stage (with Undo), Unarchive back to Contacted or New (unarchiveStageFor), Archived as the select's last
+// option, and Delete for good from any stage behind a confirm. The stage select draws its own chevron (.adm-select-wrap, pipeline.css).
 import {
+  ALL_LEAD_STAGES,
   BRIEF_STEP_TITLES,
   briefLabel,
   isHttpUrl,
-  LEAD_DELETABLE_STAGES,
   LEAD_SOURCE_LABELS,
   LEAD_STAGE_LABELS,
-  LEAD_STAGES,
   MAX_WON_INR,
+  unarchiveStageFor,
   type AdminLead,
   type AdminLeadList,
   type LeadStage,
 } from '@kreators/shared';
 import { useQueryClient, type InfiniteData } from '@tanstack/react-query';
-import { ArrowLeft, Mail, Phone, Trash2, UserCheck } from 'lucide-react';
+import { Archive, ArchiveRestore, ArrowLeft, Mail, Phone, Trash2, UserCheck } from 'lucide-react';
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CopyButton } from '../components/ui';
@@ -39,6 +41,10 @@ export function stageTone(stage: LeadStage): ChipTone {
 }
 
 const NOT_SHARED = 'Not shared yet.';
+
+/** (enq) The delete confirm's words, shared with the list's bulk delete. */
+export const DELETE_FOREVER_BODY =
+  "This can't be undone. A copy already emailed to you through OpnForm, and kept in OpnForm's submissions, is not deleted by this.";
 
 function Item({ label, children, empty }: { label: string; children?: ReactNode; empty?: boolean }) {
   return (
@@ -102,6 +108,15 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // (enq) A move made elsewhere (the list's bulk Archive or Unarchive) reaches this enquiry's query: take its stage, keep the note being typed.
+  useEffect(() => {
+    setLead((cur) =>
+      cur.id === initial.id && (cur.stage !== initial.stage || cur.statusAt !== initial.statusAt)
+        ? { ...cur, stage: initial.stage, status: initial.status, statusAt: initial.statusAt, contactedAt: initial.contactedAt }
+        : cur,
+    );
+  }, [initial.id, initial.stage, initial.status, initial.statusAt, initial.contactedAt]);
+
   const sync = (l: AdminLead) => {
     setLead(l);
     qc.setQueryData(keys.lead(l.id), l);
@@ -125,18 +140,35 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
     }
   };
 
-  const move = async (stage: LeadStage) => {
+  /** Moves the stage. `how` picks the toast: Unarchive says where it went; Archive offers Undo (back to the stage it left). */
+  const move = async (stage: LeadStage, how: 'move' | 'unarchive' | 'undo' = 'move') => {
     if (stage === lead.stage) return;
+    const from = lead.stage;
     setMoving(stage);
     try {
       const l = await adminApi.updateLead(lead.id, { stage });
       sync(l);
       await qc.invalidateQueries({ queryKey: ['admin', 'leads'] });
-      toast(stage === 'contacted' ? 'Marked as contacted' : `Moved to ${LEAD_STAGE_LABELS[stage]}`);
+      if (how === 'unarchive') toast(`Moved back to ${LEAD_STAGE_LABELS[stage]}. Change the stage if needed.`);
+      else if (how === 'undo') toast(`Moved back to ${LEAD_STAGE_LABELS[stage]}`);
+      else if (stage === 'archived') toast('Archived', { action: { label: 'Undo', run: () => void undoArchive(from) } });
+      else toast(stage === 'contacted' ? 'Marked as contacted' : `Moved to ${LEAD_STAGE_LABELS[stage]}`);
     } catch (e) {
       if (e instanceof AdminApiError && e.code !== 'server') toast(e.message, { tone: 'error' });
     } finally {
       setMoving(null);
+    }
+  };
+
+  /** Undo of Archive: back to the stage it left. Works even after the detail has closed (it talks to the API and the caches only). */
+  const undoArchive = async (stage: LeadStage) => {
+    try {
+      const l = await adminApi.updateLead(lead.id, { stage });
+      sync(l);
+      await qc.invalidateQueries({ queryKey: ['admin', 'leads'] });
+      toast(`Moved back to ${LEAD_STAGE_LABELS[stage]}`);
+    } catch (e) {
+      if (e instanceof AdminApiError && e.code !== 'server') toast(e.message, { tone: 'error' });
     }
   };
 
@@ -165,24 +197,32 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
 
   const remove = async () => {
     setDeleting(true);
+    let gone = false;
     try {
       await adminApi.deleteLead(lead.id);
-      setConfirmDelete(false);
-      toast('Deleted for good');
-      // Leave first: a detail still mounted would ask for the enquiry again and meet a 404.
-      onGone();
-      window.setTimeout(() => {
-        qc.removeQueries({ queryKey: keys.lead(lead.id) });
-        void qc.invalidateQueries({ queryKey: ['admin', 'leads'] });
-      }, 0);
+      toast('Enquiry deleted for good');
+      gone = true;
     } catch (e) {
-      if (e instanceof AdminApiError && e.code !== 'server') toast(e.message, { tone: 'error' });
+      // A 404: it was already deleted (in another tab, or by the list's bulk Delete). The same ending as a delete.
+      if (e instanceof AdminApiError && e.status === 404) {
+        toast('Already deleted');
+        gone = true;
+      } else if (e instanceof AdminApiError && e.code !== 'server') toast(e.message, { tone: 'error' });
     } finally {
       setDeleting(false);
     }
+    if (!gone) return;
+    setConfirmDelete(false);
+    // Leave first: a detail still mounted would ask for the enquiry again and meet a 404.
+    onGone();
+    window.setTimeout(() => {
+      qc.removeQueries({ queryKey: keys.lead(lead.id) });
+      void qc.invalidateQueries({ queryKey: ['admin', 'leads'] });
+    }, 0);
   };
 
   const b = lead.brief;
+  const archived = lead.stage === 'archived';
   const trial = lead.kind === 'trial';
   const partial = lead.completion === 'partial';
   const reached = lead.stepReached ?? 1;
@@ -337,32 +377,38 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
           <label className="adm-stage-label" htmlFor={stageId}>
             Stage
           </label>
-          <select
-            id={stageId}
-            className="field adm-select adm-stage-select"
-            value={lead.stage}
-            onChange={(e) => void move(e.target.value as LeadStage)}
-            disabled={!!moving}
-            aria-busy={moving ? true : undefined}
-            data-stage-select
-          >
-            {LEAD_STAGES.map((s) => (
-              <option key={s} value={s}>
-                {LEAD_STAGE_LABELS[s]}
-              </option>
-            ))}
-            {lead.stage === 'archived' && (
-              <option value="archived" disabled>
-                {LEAD_STAGE_LABELS.archived} (from before stages)
-              </option>
-            )}
-          </select>
+          <span className="adm-select-wrap">
+            <select
+              id={stageId}
+              className="field adm-select adm-stage-select"
+              value={lead.stage}
+              onChange={(e) => void move(e.target.value as LeadStage)}
+              disabled={!!moving}
+              aria-busy={moving ? true : undefined}
+              data-stage-select
+            >
+              {ALL_LEAD_STAGES.map((s) => (
+                <option key={s} value={s}>
+                  {LEAD_STAGE_LABELS[s]}
+                </option>
+              ))}
+            </select>
+          </span>
         </span>
-        {LEAD_DELETABLE_STAGES.includes(lead.stage) && (
-          <button type="button" className="btn btn-sm btn-ghost" data-intent="danger" onClick={() => setConfirmDelete(true)}>
-            <Trash2 className="size-4" aria-hidden /> Delete permanently
+        <span className="adm-lead-keep">
+          {archived ? (
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move(unarchiveStageFor(lead), 'unarchive')} disabled={!!moving} data-lead-unarchive>
+              <ArchiveRestore className="size-4" aria-hidden /> Unarchive
+            </button>
+          ) : (
+            <button type="button" className="btn btn-sm btn-ghost" onClick={() => void move('archived')} disabled={!!moving} data-lead-archive>
+              <Archive className="size-4" aria-hidden /> Archive
+            </button>
+          )}
+          <button type="button" className="btn btn-sm btn-ghost" data-intent="danger" onClick={() => setConfirmDelete(true)} data-lead-delete>
+            <Trash2 className="size-4" aria-hidden /> Delete
           </button>
-        )}
+        </span>
       </div>
 
       {lead.stage === 'won' && (
@@ -455,7 +501,7 @@ export function LeadDetail({ lead: initial, back, onGone }: { lead: AdminLead; b
       {confirmDelete && (
         <ConfirmDialog
           title="Delete this enquiry for good?"
-          body="Use this when someone asks you to remove their details."
+          body={DELETE_FOREVER_BODY}
           confirmLabel="Delete permanently"
           danger
           icon={<Trash2 className="size-4" aria-hidden />}

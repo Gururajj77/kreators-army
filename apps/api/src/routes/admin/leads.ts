@@ -2,14 +2,18 @@
  * Enquiries (admin brief 4.3 L1 to L5, 4.9; the lead pipeline of migration 0010). /leads.csv is registered before /leads/:id.
  *   L1 GET    /leads?stage=&status=&kind=&completion=&source=&q=&cursor=&limit=   -> AdminLeadList (completion: complete | partial, form7)
  *   L2 GET    /leads/:id                               -> { lead }
- *   L3 PATCH  /leads/:id   AdminLeadPatch { stage?, wonInr?, note?, status? }   -> { lead }
- *   L4 DELETE /leads/:id                               -> 204 (permanent; only from Lost, Spam, Test or Archived)
+ *   L3 PATCH  /leads/:id   AdminLeadPatch { stage?, wonInr?, note?, status? }   -> { lead }   (any stage, Archived included)
+ *   L4 DELETE /leads/:id                               -> 204 (permanent, from any stage); 404 when there is no such enquiry
  *   L5 GET    /leads.csv?(the L1 filters)&from=&to=   -> text/csv with a BOM and the formula guard
  *   L6 POST   /leads       AdminLeadCreate             -> 201 { lead }   ("Add enquiry": WhatsApp, phone, email or other)
+ *   L7 POST   /leads/bulk  AdminLeadBulk { action: archive | unarchive | delete, ids }   -> AdminLeadBulkResult { done, missing }
  *
  * stage is what the founder moves; status (0005) is written in step with it (leadStatusFor), so an older Worker still reads a sensible inbox.
  * `status` in a PATCH is an older admin's move (new, contacted, archived) and still works. contacted_at is set once, the first time an
- * enquiry enters a contact stage (LEAD_CONTACT_STAGES); spam and test never set it.
+ * enquiry enters a contact stage (LEAD_CONTACT_STAGES); spam, test and archived never set it.
+ *
+ * (enq, 2026-12-01) Archive and delete from any stage. `stage` in L1 and L5: a stage, 'all' (or none) for every stage, or 'unarchived' for
+ * every stage except Archived (the admin's "All" tab). The counts in L1 are always by stage over every row, whatever the filters.
  */
 import {
   ALL_LEAD_STAGES,
@@ -19,17 +23,21 @@ import {
   isLeadStage,
   isPhone,
   isPipelineStage,
+  LEAD_BULK_ACTIONS,
+  LEAD_BULK_MAX,
   LEAD_COMPLETIONS,
   LEAD_CONTACT_STAGES,
-  LEAD_DELETABLE_STAGES,
   LEAD_EMAIL,
   LEAD_KINDS,
   LEAD_SOURCES,
+  LEAD_STAGE_UNARCHIVED,
   LEAD_STATUSES,
   leadStatusFor,
   MAX_WON_INR,
   type AdminLead,
+  type AdminLeadBulkResult,
   type AdminLeadList,
+  type LeadBulkAction,
   type LeadCompletion,
   type LeadKind,
   type LeadSource,
@@ -40,6 +48,7 @@ import {
 import { Hono } from 'hono';
 import type { AppEnv } from '../../env';
 import { HttpError, readJson } from '../../http';
+import { statusOfStageSql } from '../../leadPipeline';
 
 export const leads = new Hono<AppEnv>();
 
@@ -126,8 +135,11 @@ function filters(query: (k: string) => string | undefined): { where: string[]; b
   const where: string[] = [];
   const binds: unknown[] = [];
   const stage = query('stage') ?? 'all';
-  if (stage !== 'all') {
-    if (!isLeadStage(stage)) badField(`stage must be ${STAGE_LIST} or all.`, 'stage');
+  if (stage === LEAD_STAGE_UNARCHIVED) {
+    // The admin's "All": every stage except Archived.
+    where.push("stage != 'archived'");
+  } else if (stage !== 'all') {
+    if (!isLeadStage(stage)) badField(`stage must be ${STAGE_LIST}, ${LEAD_STAGE_UNARCHIVED} or all.`, 'stage');
     where.push('stage = ?');
     binds.push(stage);
   }
@@ -312,8 +324,7 @@ leads.patch('/leads/:id', async (c) => {
   let stage: LeadStage | undefined;
   if (body.stage !== undefined) {
     if (!isLeadStage(body.stage)) badField(`stage must be one of ${STAGE_LIST}.`, 'stage');
-    // Archived is only for enquiries from before the pipeline: it can be kept, never chosen.
-    if (body.stage === 'archived' && current !== 'archived') badField('Archived is only for enquiries from before the pipeline. Choose Lost, Spam or Test.', 'stage');
+    // (enq) Archived can be chosen from any stage; contacted_at, the deal value and the note stay as they are.
     stage = body.stage as LeadStage;
   } else if (body.status !== undefined) {
     // An older admin's move: the same status keeps the finer stage (Qualified stays Qualified under "contacted").
@@ -345,13 +356,48 @@ leads.patch('/leads/:id', async (c) => {
   return c.json({ lead: toLead(await load(db, id)) });
 });
 
+// (enq) From any stage. A copy OpnForm already emailed (and keeps in its submissions) is not touched.
 leads.delete('/leads/:id', async (c) => {
-  const db = c.env.DB;
-  const id = c.req.param('id');
-  const row = await load(db, id);
-  if (!LEAD_DELETABLE_STAGES.includes(row.stage ?? row.status)) throw new HttpError(409, 'conflict', 'Move the enquiry to Lost, Spam or Test first; only those can be deleted for good.');
-  await db.prepare('DELETE FROM leads WHERE id = ?').bind(id).run();
+  const r = await c.env.DB.prepare('DELETE FROM leads WHERE id = ?').bind(c.req.param('id')).run();
+  if (!r.meta.changes) throw new HttpError(404, 'not-found', 'No enquiry with that id.');
   return c.body(null, 204);
+});
+
+// ---------------------------------------------------------------- L7 several at once
+
+/** Validates POST /leads/bulk: the action, and 1 to LEAD_BULK_MAX distinct ids. */
+export function parseLeadBulk(body: Record<string, unknown>): { action: LeadBulkAction; ids: string[] } {
+  const action = body.action as LeadBulkAction;
+  if (typeof action !== 'string' || !LEAD_BULK_ACTIONS.includes(action)) badField(`action must be one of ${LEAD_BULK_ACTIONS.join(', ')}.`, 'action');
+  const raw = body.ids;
+  if (!Array.isArray(raw) || !raw.length || !raw.every((x) => typeof x === 'string' && x.length > 0 && x.length <= 100)) badField('ids must be a list of enquiry ids.', 'ids');
+  const ids = raw as string[];
+  if (ids.length > LEAD_BULK_MAX) badField(`At most ${LEAD_BULK_MAX} enquiries at once.`, 'ids');
+  if (new Set(ids).size !== ids.length) badField('Each enquiry id can be sent once.', 'ids');
+  return { action, ids };
+}
+
+/** Back to Contacted once contacted, else New (unarchiveStageFor), as SQL over the row's own contacted_at. */
+const UNARCHIVE_STAGE_SQL = "CASE WHEN contacted_at IS NULL OR contacted_at = '' THEN 'new' ELSE 'contacted' END";
+const IN_IDS = 'id IN (SELECT value FROM json_each(?))';
+
+leads.post('/leads/bulk', async (c) => {
+  const db = c.env.DB;
+  const { action, ids } = parseLeadBulk(await readJson<Record<string, unknown>>(c.req.raw));
+  const list = JSON.stringify(ids);
+  // One batch, one transaction: which ids exist, then the write, so `missing` and `done` describe exactly what the write met.
+  const write =
+    action === 'delete'
+      ? db.prepare(`DELETE FROM leads WHERE ${IN_IDS}`).bind(list)
+      : action === 'archive'
+        ? db.prepare(`UPDATE leads SET stage = 'archived', status = ?, status_at = datetime('now') WHERE stage != 'archived' AND ${IN_IDS}`).bind(leadStatusFor('archived'), list)
+        : db
+            .prepare(`UPDATE leads SET stage = ${UNARCHIVE_STAGE_SQL}, status = ${statusOfStageSql(UNARCHIVE_STAGE_SQL)}, status_at = datetime('now') WHERE stage = 'archived' AND ${IN_IDS}`)
+            .bind(list);
+  const [found, wrote] = await db.batch<{ id: string }>([db.prepare(`SELECT id FROM leads WHERE ${IN_IDS}`).bind(list), write]);
+  const there = new Set((found?.results ?? []).map((r) => r.id));
+  // `done` is what the write changed: a row already as asked (archive of an archived one) is found, so not missing, but not done either.
+  return c.json<AdminLeadBulkResult>({ done: Number(wrote?.meta?.changes ?? 0), missing: ids.filter((id) => !there.has(id)) });
 });
 
 // ---------------------------------------------------------------- L6 Add enquiry

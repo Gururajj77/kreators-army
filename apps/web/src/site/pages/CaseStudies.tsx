@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { useMemo } from 'react';
 import { DeckCard } from '../../components/frames';
 import { Cta, HeroCopy, PrimaryCta, Reveal, Seo } from '../../components/ui';
+import { CLOSING } from '../../lib/content';
 import { CASE_STUDIES, CASE_STUDIES_PAGE, CASE_STUDY_VIDEOS, caseStudyMatch, caseStudyPath } from '../../lib/caseStudies';
 import { useVideos } from '../../lib/queries';
 import { matchVideos } from '../../lib/videoFind';
@@ -33,7 +34,7 @@ export default function CaseStudies() {
           >
             <PrimaryCta size="lg" />
             <Cta to="/video-library" kind="ghost" size="lg" arrow>
-              See the video library
+              {CLOSING.secondary}
             </Cta>
           </HeroCopy>
         </div>
@@ -52,10 +53,15 @@ export default function CaseStudies() {
                     <BrandMark brand={c.brand} size={32} />
                     <span className="h4">{c.brand}</span>
                   </span>
-                  <span className="small cs-muted">
-                    {c.category} · {c.videos} videos
+                  <span className="small cs-muted">{c.category}</span>
+                  {/* (growth3 CORE-29) Facts where a results card would show metrics: the count, the dates and the lengths, from the library. */}
+                  <span className="csr-facts">
+                    <span className="csr-chip">{c.videos} videos</span>
+                    <span className="csr-chip">{c.dates}</span>
+                    <span className="csr-chip">{c.lengths}</span>
                   </span>
                   <span className="cs-card-sum">{c.summary}</span>
+                  <span className="cs-card-why">{c.why}</span>
                   <span className="cs-card-go">
                     Read the case study
                     <ArrowRight className="size-4" aria-hidden />

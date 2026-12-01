@@ -335,7 +335,11 @@ export type LeadCompletion = (typeof LEAD_COMPLETIONS)[number];
  */
 export const LEAD_STAGES = ['new', 'contacted', 'qualified', 'trial', 'won', 'lost', 'spam', 'test'] as const;
 export type LeadPipelineStage = (typeof LEAD_STAGES)[number];
-/** 'archived' is kept for enquiries archived before the pipeline (we can't tell if they were won, lost or spam). Shown, never chosen again. */
+/**
+ * 'archived' sits outside the pipeline: put away from any stage (enq, 2026-12-01), and where enquiries archived before the pipeline stayed.
+ * Archiving keeps contactedAt, the deal value and the note; Unarchive puts it back in Contacted or New (unarchiveStageFor). The list's "All"
+ * leaves it out (LEAD_STAGE_UNARCHIVED); it has a tab of its own.
+ */
 export type LeadStage = LeadPipelineStage | 'archived';
 /** Every stage a row can hold, Archived last. (A literal, not a spread, so the public bundle drops it.) */
 export const ALL_LEAD_STAGES: readonly LeadStage[] = ['new', 'contacted', 'qualified', 'trial', 'won', 'lost', 'spam', 'test', 'archived'];
@@ -352,13 +356,25 @@ export const LEAD_STAGE_LABELS: Record<LeadStage, string> = {
 };
 /** Moving an enquiry into one of these for the first time stamps contactedAt (once; it never changes after). */
 export const LEAD_CONTACT_STAGES: readonly LeadStage[] = ['contacted', 'qualified', 'trial', 'won', 'lost'];
-/** Only from these can an enquiry be deleted for good. */
-export const LEAD_DELETABLE_STAGES: readonly LeadStage[] = ['lost', 'spam', 'test', 'archived'];
 /** A deal value is at most ₹10 crore (a typo guard), in whole rupees. */
 export const MAX_WON_INR = 100_000_000;
+// (enq, 2026-12-01) Any enquiry can be deleted for good, from any stage (DELETE /leads/:id, or several at once with POST /leads/bulk).
 
 export const isLeadStage = (v: unknown): v is LeadStage => typeof v === 'string' && (ALL_LEAD_STAGES as readonly string[]).includes(v);
 export const isPipelineStage = (v: unknown): v is LeadPipelineStage => typeof v === 'string' && (LEAD_STAGES as readonly string[]).includes(v);
+
+/**
+ * (enq) The `stage` filter for every stage except Archived: the admin's "All" tab and its CSV (GET /leads?stage=unarchived). 'all', or no
+ * stage at all, still lists every stage, Archived included (pnpm leads, older admins).
+ */
+export const LEAD_STAGE_UNARCHIVED = 'unarchived';
+/** What GET /leads and /leads.csv take as `stage`. */
+export type LeadStageFilter = LeadStage | 'all' | typeof LEAD_STAGE_UNARCHIVED;
+
+/** (enq) Where Unarchive puts an enquiry back: Contacted once it was ever contacted (contactedAt is set), else New. */
+export function unarchiveStageFor(lead: { contactedAt: string | null }): LeadPipelineStage {
+  return lead.contactedAt ? 'contacted' : 'new';
+}
 
 /** The old inbox column for a stage: new stays new, the working stages read as contacted, everything closed reads as archived. */
 export function leadStatusFor(stage: LeadStage): LeadStatus {
@@ -435,12 +451,39 @@ export interface AdminLeadCreate {
   receivedAt?: string;
 }
 
-/** (0010) PATCH /api/admin/leads/:id. `status` is the old inbox move (new · contacted · archived), still taken from older clients. */
+/**
+ * (0010) PATCH /api/admin/leads/:id. `status` is the old inbox move (new · contacted · archived), still taken from older clients. Any stage
+ * can be chosen, Archived included (enq).
+ */
 export interface AdminLeadPatch {
   stage?: LeadStage;
   wonInr?: number | null;
   note?: string;
   status?: LeadStatus;
+}
+
+/**
+ * (enq) POST /api/admin/leads/bulk: one action on several enquiries at once, from the list's Select mode, in one D1 batch.
+ *   archive    any stage to Archived (contactedAt, the deal value and the note are kept)
+ *   unarchive  Archived back to Contacted or New, per row (unarchiveStageFor); a row that is not archived is left as it is
+ *   delete     deleted for good, from any stage
+ */
+export const LEAD_BULK_ACTIONS = ['archive', 'unarchive', 'delete'] as const;
+export type LeadBulkAction = (typeof LEAD_BULK_ACTIONS)[number];
+/** At most this many ids in one request (1 to 100, no repeats). The admin sends a longer selection in parts. */
+export const LEAD_BULK_MAX = 100;
+export interface AdminLeadBulk {
+  action: LeadBulkAction;
+  ids: string[];
+}
+export interface AdminLeadBulkResult {
+  /**
+   * The enquiries this request changed: archived, moved back out of Archived, or deleted. One already as asked (archive of an archived
+   * enquiry, unarchive of one that isn't archived) is left untouched and counts in neither `done` nor `missing`.
+   */
+  done: number;
+  /** The ids that matched no enquiry (deleted meanwhile, or never there), in the order sent. */
+  missing: string[];
 }
 
 // ---- reports ------------------------------------------------------------------------------------------

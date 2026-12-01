@@ -15,8 +15,8 @@ const meta: PostMeta = {
     'video retention editing',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
-  readingMinutes: 30,
+  dateModified: '2026-12-01',
+  readingMinutes: 31,
   author: {
     kind: 'person',
     name: 'Shubham Aggarwal',

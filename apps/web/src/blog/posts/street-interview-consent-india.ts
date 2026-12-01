@@ -70,7 +70,7 @@ const post: Post = {
 
     `An ad also travels further. It reaches people the participant knows but never chose to tell: a manager, an aunt, the neighbours.`,
 
-    `Our rule: name every use, out loud and on paper. If the clip might become an ad, say "ads" before you roll.`,
+    `A good rule: name every use, out loud and on paper. If the clip might become an ad, say "ads" before you roll.`,
 
     { type: 'h2', id: 'dpdp-act', text: 'What could the DPDP Act mean for vox pop footage?', toc: 'The DPDP Act' },
 
@@ -231,7 +231,7 @@ const post: Post = {
       rowHeaders: true,
     },
 
-    `For anything commercial we'd use the yes and the release together. The on-camera yes proves the moment. The release proves what the moment covered.`,
+    `For anything commercial, use the yes and the release together. The on-camera yes proves the moment. The release proves what the moment covered.`,
 
     { type: 'h3', id: 'what-goes-in-a-release', text: 'What goes in it' },
 
@@ -287,7 +287,7 @@ const post: Post = {
 
     `A release covers the person on camera. It doesn't settle what the brand may do with the finished video. That's a second layer, between the brand and whoever made it.`,
 
-    `On our side, usage rights for the videos we make transfer to the brand on full payment, and our [terms](/legal/terms) set out the rest. Whoever makes your videos, check that the two layers match. A brand that buys the right to run a video as an ad needs releases that allow ads.`,
+    `On our side, everyone on camera agrees to be filmed and to the video being used, including in ads. Usage rights for the videos we make transfer to the brand on full payment, and our [terms](/legal/terms) set out the rest. Whoever makes your videos, check that the two layers match. The right to run a video as an ad needs consent that covers ads too.`,
 
     { type: 'h2', id: 'bystanders', text: 'What about bystanders in the background?', toc: 'Bystanders' },
 
@@ -321,7 +321,7 @@ const post: Post = {
 
     { type: 'h2', id: 'minors', text: 'Can you film minors in a street interview?', toc: 'Minors' },
 
-    `Our rule: no one under 18 on camera without a parent's written consent. We'd rather not film minors at all, because a teenager can't easily weigh what a clip might mean to them in five years.`,
+    `A safe rule: no one under 18 on camera without a parent's written consent. It's better not to film minors at all, because a teenager can't easily weigh what a clip might mean to them in five years.`,
 
     `On a street, age is the hardest thing to judge. Outside a college or a coaching centre, a 17-year-old and a 21-year-old look much the same. So ask everyone the same quick question, "Are you 18 or over?" It feels routine because nobody is singled out.`,
 
@@ -728,7 +728,7 @@ const post: Post = {
               { text: 'Film them if their friends agree.', points: 0, why: `Friends can't consent for a minor.` },
               { text: "Thank them and don't film, unless a parent gives written consent.", points: 1 },
             ],
-            explain: `Our rule: no one under 18 without a parent's written consent, and we'd rather not film minors at all.`,
+            explain: `A safe rule: no one under 18 without a parent's written consent, and it's better not to film minors at all.`,
           },
           {
             q: "Two days after the shoot, someone emails asking to be removed from a video that's already live. What comes first?",
@@ -797,11 +797,11 @@ const post: Post = {
     },
     {
       q: 'Do I need a release form for a street interview?',
-      a: `For anything commercial, we'd always use one. A short signed release should name the brand, what was filmed, each use including ads, how long the footage may be used and how to withdraw. Pair it with a clear yes recorded on camera, and have a lawyer in India review the template before you rely on it.`,
+      a: `For anything commercial, use one. A short signed release should name the brand, what was filmed, each use including ads, how long the footage may be used and how to withdraw. Pair it with a clear yes recorded on camera, and have a lawyer in India review the template before you rely on it.`,
     },
     {
       q: 'Is verbal consent on camera enough?',
-      a: `Verbal consent on camera is a good record, but for commercial use we wouldn't rely on it alone. A recorded yes proves the person agreed. It's harder to prove what they agreed to: which channels, whether ads were included and for how long. Add a short signed release that names every use, and keep both together.`,
+      a: `Verbal consent on camera is a good record, but for commercial use, don't rely on it alone. A recorded yes proves the person agreed. It's harder to prove what they agreed to: which channels, whether ads were included and for how long. Add a short signed release that names every use, and keep both together.`,
     },
     {
       q: 'Does the DPDP Act apply to street interview videos?',
@@ -817,7 +817,7 @@ const post: Post = {
     },
     {
       q: 'Can I interview children on the street?',
-      a: `Our rule is no one under 18 on camera without a parent's written consent, and we'd rather not film minors at all. Age is hard to judge on a street, so ask everyone "Are you 18 or over?" before you roll. If a shoot really needs young people, plan it separately, with parents present and signed releases.`,
+      a: `A safe rule is no one under 18 on camera without a parent's written consent, and it's better not to film minors at all. Age is hard to judge on a street, so ask everyone "Are you 18 or over?" before you roll. If a shoot really needs young people, plan it separately, with parents present and signed releases.`,
     },
     {
       q: 'Do I need to disclose that participants got a gift?',

@@ -7,11 +7,12 @@ import { BRAND_GUIDE_COVERS, BRAND_GUIDE_TITLE } from '../../components/brief/co
 import { sayPatiently, useOnView } from '../../components/brief/onView';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { FasterReply } from '../../components/FactText';
+import { FaqItem } from '../../components/FaqItem';
 import { VideoFrame } from '../../components/frames';
 import { Street } from '../../components/street';
 import { Cta, HeroCopy, PrimaryCta, Reveal, SectionHead, Seo } from '../../components/ui';
 import { EditTimeline } from '../../components/visuals';
-import { FACTS, HERO, PILOT_FOOTNOTE, PILOT_STEPS, TRIAL_TERMS_HREF } from '../../lib/content';
+import { FACTS, HERO, PILOT_FOOTNOTE, PILOT_STEPS, TRIAL_DAYS, TRIAL_FAQ_SLUGS, TRIAL_FROM, TRIAL_TERMS_HREF, faqBySlug } from '../../lib/content';
 import '../../styles/pages-f.css';
 import { useVideos } from '../../lib/queries';
 import { heroVideo } from '../../lib/videoFind';
@@ -53,7 +54,7 @@ function Hero() {
               See it on your <span className="g-word">own</span> brand, free
             </>
           }
-          lead="A short trial on your own brand, so you can judge the format before you buy a package. Most trials are 1 to 3 videos, made in 7 to 14 days. It's free, and it doesn't commit you to anything."
+          lead={`A short trial on your own brand, so you can judge the format before you buy a package. Most trials are 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}. It's free, and it doesn't commit you to anything.`}
         >
           <PrimaryCta size="lg" />
           <Cta to="#brief" kind="ghost" size="lg">
@@ -85,9 +86,11 @@ function QuietLine() {
 
 // ---------- What the trial is ----------
 
+/** (founder answers 2026-12-01) The trial's days count from the scope confirmation ("when scope is confirmed"), said in the first tile. */
 const WHAT: { Glyph: LucideIcon; title: string; body: string }[] = [
-  { Glyph: Frame, title: 'Free, and short', body: 'Most trials are 1 to 3 videos on your own brand, usually ready in 7 to 14 days. The trial is free unless we agree otherwise in writing before it starts.' },
-  { Glyph: FileSignature, title: 'Agreed in writing', body: "We confirm the scope in writing too, so you know what you'll get." },
+  { Glyph: Frame, title: 'Free, and short', body: `Most trials are 1 to 3 videos on your own brand, usually ready ${TRIAL_DAYS} ${TRIAL_FROM}. The trial is free unless we agree otherwise in writing before it starts.` },
+  // (v-site) "the scope", not "that scope": each tile is read on its own (a rail on phones), and the tile before it ends on the trial being free.
+  { Glyph: FileSignature, title: 'Agreed in writing', body: "We confirm the scope in writing, so you know what you'll get and when the days start." },
   { Glyph: DoorOpen, title: 'No obligation either way', body: 'Nothing in the trial commits you, or us, to a package.' },
 ];
 
@@ -314,6 +317,35 @@ function TrialContent() {
   );
 }
 
+// ---------- (growth3 CORE-32) The trial's own questions, answered in place, single-open like /faq ----------
+
+function TrialFaq() {
+  const faqs = TRIAL_FAQ_SLUGS.flatMap((slug) => faqBySlug(slug) ?? []);
+  if (!faqs.length) return null;
+  return (
+    <section className="section band-alt fmt-faq-section tr-faq" aria-labelledby="tr-faq-h">
+      <div className="wrap fmt-faq">
+        <Reveal variant="rise">
+          <h2 id="tr-faq-h" className="h3">
+            Trial questions
+          </h2>
+        </Reveal>
+        <div className="qa-plate">
+          {faqs.map((f) => (
+            <FaqItem key={f.slug} faq={f} name="tr-faq" />
+          ))}
+        </div>
+        <p className="fmt-faq-foot">
+          <Link to="/faq#the-trial" className="tr-link">
+            All questions
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 // ---------- After the trial ----------
 
 function After() {
@@ -359,12 +391,13 @@ export default function Trial() {
     <div className="tr">
       <Seo
         title="Free vox pop trial video for your brand"
-        description="See vox pop on your own brand before you buy. The trial is free unless agreed otherwise in writing. Most are 1 to 3 videos, ready in 7 to 14 days."
+        description={`See vox pop on your own brand before you buy. The trial is free unless agreed otherwise in writing. Most are 1 to 3 videos, ready ${TRIAL_DAYS} ${TRIAL_FROM}.`}
       />
       <Hero />
       <WhatItIs />
       <Brief />
       <TrialContent />
+      <TrialFaq />
       <After />
     </div>
   );

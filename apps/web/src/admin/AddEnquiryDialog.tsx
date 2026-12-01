@@ -257,13 +257,15 @@ export function AddEnquiryDialog({ onClose, onAdded }: { onClose: () => void; on
                 <label className="adm-label" htmlFor={`${uid}-stage`}>
                   Stage
                 </label>
-                <select className="field adm-stage-select" value={form.stage} onChange={(e) => set('stage', e.target.value as LeadPipelineStage)} {...a11y('stage')}>
-                  {LEAD_STAGES.map((s) => (
-                    <option key={s} value={s}>
-                      {LEAD_STAGE_LABELS[s]}
-                    </option>
-                  ))}
-                </select>
+                <span className="adm-select-wrap">
+                  <select className="field adm-stage-select" value={form.stage} onChange={(e) => set('stage', e.target.value as LeadPipelineStage)} {...a11y('stage')}>
+                    {LEAD_STAGES.map((s) => (
+                      <option key={s} value={s}>
+                        {LEAD_STAGE_LABELS[s]}
+                      </option>
+                    ))}
+                  </select>
+                </span>
                 {fieldErr('stage')}
               </div>
               {form.stage === 'won' && (

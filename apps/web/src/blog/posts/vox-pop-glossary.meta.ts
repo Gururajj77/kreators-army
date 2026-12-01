@@ -17,7 +17,7 @@ const meta: PostMeta = {
     'video editing terms',
   ],
   datePublished: '2026-11-11',
-  dateModified: '2026-11-30',
+  dateModified: '2026-12-01',
   readingMinutes: 31,
   author: {
     kind: 'person',

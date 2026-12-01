@@ -5,7 +5,7 @@ import { CastBubble, useCastLine } from '../../components/chat';
 import { FrameDeck, StoryRing, WALL_DEAL, deckOrder, usePhone } from '../../components/frames';
 import { Street } from '../../components/street';
 import { Cta, PrimaryCta } from '../../components/ui';
-import { BRANDS, HERO, IMPACT, OUTPUT, PACKAGES, RESULTS_NOTE, type CastLineKey, type Stat } from '../../lib/content';
+import { BRANDS, CLOSING, HERO, IMPACT, OUTPUT, PACKAGES, RESULTS_NOTE, TRIAL_DAYS, type CastLineKey, type Stat } from '../../lib/content';
 
 // The hero stands on the street (V2-SPEC 5.2, visual §1.3): the copy on the left, and on the right the reel deck on the footpath's back edge with the
 // four around it, Sochu and Gola further back, Bolu and Tiko in front. The deck paints HERO.poster before /api/videos answers, so the preloaded poster
@@ -167,9 +167,13 @@ export function Hero({ videos, onOpen, paused }: { videos: Video[] | undefined; 
           <div className="hero-actions" style={rise(3)} onPointerOver={onAction}>
             <PrimaryCta size="lg" className="hero-cta" />
             <Cta to="/video-library" kind="ghost" size="lg" arrow className="hero-cta">
-              Browse video library
+              {CLOSING.secondary}
             </Cta>
           </div>
+          {/* (growth3 CORE-02) The speed promise beside the button, as the closing band makes it. No city in the hero (founder answer 9). */}
+          <p className="hero-note" style={rise(3)}>
+            Free trial on your own brand · usually ready in {TRIAL_DAYS}
+          </p>
           <div className="hero-proof" style={rise(4)}>
             <Proof />
             {/* (KA-09) Every result the site shows carries the note (content RESULTS_NOTE, CLAIMS rule 2): the hero's figures too. */}

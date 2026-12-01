@@ -1,0 +1,495 @@
+/* Owner: B-FMT (growth round 3, 2026-12-01). The format pages' new blocks (/founders, /events, /retail): how it works in four steps, what every
+   package includes, case cards, how to judge the videos, the events logo row, who does what and where it fits, the three angles, the fourth beat, and
+   the lock list as one closed row on phones. Imported by FormatPage.tsx only, so only the three format page chunks load it. Every class is in
+   @layer components, so a Tailwind utility on the same element wins. Tokens only, so both themes follow. Overrides of pages-b.css rules carry one
+   more class than the rule they change, so they win whatever order the two files load in.
+   Phones (below 735 px): each list of cards is a sideways snap rail that runs to the screen's edges (How we work's .hww-examples pattern, pages-d.css),
+   and these sections use a shorter vertical rhythm, so each new block adds about half a phone screen. */
+@layer components {
+  /* ---------- A block: its head, then its cards ---------- */
+  .fmt-block {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .fmt-card {
+    gap: 10px;
+    padding: 24px;
+  }
+
+  .fmt-card > p,
+  .fmt-card p {
+    margin: 0;
+  }
+
+  .fmt-card > p {
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .fmt-muted {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* The step's number: a small disc, as the story panel's. */
+  .fmt-num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--sunken);
+    color: var(--ink);
+    font-weight: var(--w-bold);
+    font-size: var(--t-footnote-size);
+  }
+
+  /* ---------- How it works: four steps ---------- */
+  .fmt-steps,
+  .fmt-measure,
+  .fmt-cases,
+  .fmt-fits-list {
+    display: grid;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fmt-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Founders: what every package includes, one wide plate under the steps. */
+  .fmt-includes {
+    display: grid;
+    gap: 16px 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: start;
+    padding: 28px;
+  }
+
+  .fmt-includes > h3 {
+    grid-column: 1 / -1;
+  }
+
+  .fmt-includes-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fmt-includes-list > li {
+    position: relative;
+    padding-left: 22px;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .fmt-includes-list > li::before {
+    content: '';
+    position: absolute;
+    top: 0.55em;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c-green);
+  }
+
+  .fmt-includes-not {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .fmt-includes-not a,
+  .fmt-caveat a,
+  .fmt-source-line a {
+    color: var(--ink);
+    font-weight: var(--w-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Case cards ---------- */
+  .fmt-cases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fmt-case {
+    gap: 18px;
+  }
+
+  .fmt-case-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .fmt-case-head h3 {
+    margin: 0;
+  }
+
+  .fmt-case-facts {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .fmt-case-facts dt {
+    margin: 0;
+  }
+
+  .fmt-case-facts dd {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  /* The card's way on sits at its foot, so the three line up. */
+  .fmt-case-go {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: var(--w-semibold);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .fmt-case-go:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* ---------- How to judge the videos ---------- */
+  .fmt-measure {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fmt-measure-card > .fmt-look {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  .fmt-look > .label {
+    color: var(--ink);
+  }
+
+  .fmt-measure-card > p:not(.fmt-look) {
+    padding-bottom: 6px;
+  }
+
+  .fmt-caveat {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-footnote-size);
+    line-height: var(--t-footnote-lh);
+    letter-spacing: var(--t-footnote-track);
+  }
+
+  /* ---------- /retail: the sourced attention line and the several-places line, under the why ---------- */
+  .fmt-source-line {
+    max-width: 44rem;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  /* ---------- /events: the logo row under the hero ---------- */
+  .fmt-logos-section {
+    padding-top: 8px;
+  }
+
+  .fmt-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .fmt-logos > .label {
+    color: var(--ink);
+  }
+
+  .fmt-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+  }
+
+  /* ---------- /events: who does what, and where it fits ---------- */
+  .fmt-split {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .fmt-split-row {
+    display: grid;
+    gap: 4px;
+    padding-top: 16px;
+    border-top: 2px solid var(--c-purple);
+  }
+
+  .fmt-split-row > dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  .fmt-fits {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .fmt-fits-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Plain rows with a rule on top, four across: a list of settings, not cards. */
+  .fmt-fit {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .fmt-fit > h4,
+  .fmt-fit > p {
+    margin: 0;
+  }
+
+  .fmt-fit > p {
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  /* ---------- /events: the run of show ---------- */
+  /* Four cues on the stacked hero (pages-b.css sets three across between 735 and 1068 px). */
+  @media (min-width: 735px) and (max-width: 1068px) {
+    .ev-callsheet .ev-cues {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* The three angles: name, then its line, one under another in the beat's notes. */
+  .fmt-angles {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fmt-angles > li {
+    display: grid;
+    gap: 4px 32px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .fmt-angles h4 {
+    margin: 0;
+  }
+
+  .fmt-angles p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--t-body-size);
+    line-height: var(--t-body-lh);
+    letter-spacing: var(--t-body-track);
+  }
+
+  /* The spacing between the run of show and the blocks around it. The logo row and the run of show are not .section, so the shared step between two
+     open sections (components.css) can't see them: the same step here (48 px after one section's padding). */
+  .fmt-logos-section + .section,
+  .ev-run-section + .section {
+    padding-top: 48px;
+  }
+
+  .section.ev-why-section {
+    padding-bottom: 72px;
+  }
+
+  .ev-why-section + .ev-run-section {
+    padding-top: 48px;
+  }
+
+  /* After the event has no video: its words take the media column too. */
+  .ev-run > .ev-beat-text > .ev-copy {
+    grid-column: 2 / -1;
+  }
+
+  /* The lock list's count shows only on the phone row (PhoneMore's button), never in the wide heading. */
+  .ev-sheet .pmore-title .fmt-count {
+    display: none;
+  }
+
+  @media (max-width: 1068px) {
+    .fmt-steps,
+    .fmt-fits-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fmt-includes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 734px) {
+    .fmt-w3 {
+      --section-y: 64px;
+    }
+
+    .fmt-block {
+      gap: 24px;
+    }
+
+    .fmt-card {
+      padding: 20px;
+    }
+
+    .fmt-rail {
+      display: flex;
+      gap: 12px;
+      /* Out to the gutters of the window: the content is 87.5 % of it, so a gutter is 6.25 / 87.5 = 7.1429 % of the parent here. A scroll-padding
+         percentage is of the scrollport (parent + both gutters), so 6.25 % there. */
+      margin-inline: -7.1429%;
+      /* Room for the cards' shadows and the reveal's rise: overflow-x: auto clips the y axis too. */
+      margin-block: -8px -20px;
+      padding: 8px 7.1429% 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: 6.25%;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+
+    .fmt-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fmt-rail > li {
+      flex: none;
+      width: min(76%, 290px);
+      scroll-snap-align: start;
+    }
+
+    .fmt-steps > li {
+      width: min(64%, 240px);
+    }
+
+    .fmt-rail:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .fmt-includes {
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .fmt-logos {
+      gap: 8px 18px;
+    }
+
+    .fmt-logos > .label {
+      flex-basis: 100%;
+    }
+
+    .fmt-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    /* Where it fits: one column of rows. */
+    .fmt-fits-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .fmt-fit {
+      padding-top: 14px;
+    }
+
+    .fmt-angles > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fmt-logos-section + .section,
+    .ev-run-section + .section {
+      padding-top: 40px;
+    }
+
+    .section.ev-why-section {
+      padding-bottom: 40px;
+    }
+
+    .ev-why-section + .ev-run-section {
+      padding-top: 24px;
+    }
+
+    /* (pre-existing, pages-b.css) ".fp-intro { grid-column: 2 }" comes after the phone rule that resets it, so on a phone the intro line opened a
+       second grid column and squeezed "Founder with the mic" into a sliver over its own text. One more class wins here. */
+    .fp-ways .fp-intro {
+      grid-column: auto;
+    }
+
+    /* The lock list on phones: the tile itself is the closed row (PhoneMore's button without its own plate). */
+    .ev-sheet .plate-body {
+      padding: 4px 8px;
+    }
+
+    .ev-sheet .pmore-btn {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    :root[data-js] .ev-sheet .pmore[data-open] > .pmore-body {
+      margin-top: 8px;
+      padding: 0 10px 16px;
+    }
+  }
+}

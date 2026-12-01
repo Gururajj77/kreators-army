@@ -4,9 +4,10 @@ import { Link } from 'react-router';
 import { Character, type CastId, type CharacterHandle } from '../../cast';
 import { CastBubble, useCastLine } from '../../components/chat';
 import { Reveal, RollNumber, SectionHead, Tile } from '../../components/ui';
-import { ARMY_SENTENCE, CAST, SITE, TEAM, castById, type CastLineKey } from '../../lib/content';
+import { ARMY_SENTENCE, AUDIENCE_STAGES, CAST, SITE, SOURCES, TEAM, castById, type CastLineKey } from '../../lib/content';
 import { useVideos } from '../../lib/queries';
 import { ArmySentence } from './ArmySentence';
+import { railStop, usePhone } from './phone';
 
 // #about, Why us (V2-SPEC 5.2 row 3): the section's H2 (set as the eyebrow) and the two-tone statement under it with the word scrub (M12), the Army
 // sentence stage (M2) when ARMY_SENTENCE is set, then the Meet the Army bento (id="features"): the copy tile, four army tiles (pointer toys, out of
@@ -103,6 +104,46 @@ function ArmyTile({ id, i, className }: { id: CastId; i: number; className: stri
   );
 }
 
+/** The sources the stages rest on, once each, in the stages' order. */
+const STAGE_SOURCES = [...new Set(AUDIENCE_STAGES.flatMap((s) => (s.source ? [s.source] : [])))].map((k) => SOURCES[k]);
+
+/**
+ * (growth3 CORE-04) The audience band: stop, believe, act. Plain plates in a row of three; a snap rail on phones (nothing in it is focusable, so the
+ * row takes one Tab stop there). The research each stage rests on is named under the row, never as a promise.
+ */
+function Stages() {
+  const phone = usePhone();
+  return (
+    <>
+      <ol className="why-stages" aria-label="How a viewer gets from the feed to your product" {...railStop(phone)}>
+        {AUDIENCE_STAGES.map((st, i) => (
+          <Reveal key={st.name} as="li" i={i} className="why-stage">
+            <Tile className="why-stage-card">
+              <span className="why-stage-n" aria-hidden>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="h3">{st.name}</h3>
+              <p className="why-stage-body">{st.body}</p>
+            </Tile>
+          </Reveal>
+        ))}
+      </ol>
+      <p className="why-sources">
+        Sources:{' '}
+        {STAGE_SOURCES.map((src, i) => (
+          <span key={src.url}>
+            {i > 0 && '; '}
+            <a href={src.url} target="_blank" rel="noreferrer">
+              {src.label}
+            </a>
+          </span>
+        ))}
+        .
+      </p>
+    </>
+  );
+}
+
 const MASCOTS = CAST.map((c) => c.name)
   .join(', ')
   .replace(/, ([^,]*)$/, ' and $1');
@@ -115,8 +156,10 @@ export function WhyUs() {
     <section id="about" className="band-alt why-section">
       <div className="section">
         <div className="wrap">
-          {/* (KA-38) The H2 is a name, not a 22-word sentence; the statement is the paragraph under it, set as before (home.css .why-head). */}
-          <SectionHead className="why-head" center={false} title={<>Why vox pop with {SITE.name}</>} lead={<Lede />} scrub />
+          {/* (KA-38) The statement is the paragraph under the H2, set as before (home.css .why-head). (growth3 CORE-04) The H2 is the band's line,
+              and the section's old name is its eyebrow. The title is not a string, so the scrub leaves it whole. */}
+          <SectionHead className="why-head" center={false} eyebrow={<>Why vox pop with {SITE.name}</>} title={<>People trust people. So we film people.</>} lead={<Lede />} scrub />
+          <Stages />
         </div>
 
         {ARMY_SENTENCE && <ArmySentence />}
