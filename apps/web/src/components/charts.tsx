@@ -83,14 +83,17 @@ export function BarList({ rows, unit, stack = false, className }: { rows: ChartD
   );
 }
 
-/** A ring with the share in the middle. The arc is drawn (aria-hidden); the figure is text. `value` is a percentage, 0 to 100. */
+/**
+ * A ring with the share in the middle. The arc is drawn (aria-hidden); the figure is text. `value` is a percentage, 0 to 100. `size` and `stroke`
+ * draw the SVG; the size on screen is CSS (--size on .chart-ring), so a stylesheet can set it per place and per screen.
+ */
 export function Ring({ value, size = 112, stroke, children }: { value: number; size?: number; stroke?: number; children?: ReactNode }) {
   const w = stroke ?? Math.max(6, Math.round(size / 9));
   const r = (size - w) / 2;
   const c = 2 * Math.PI * r;
   const on = Math.max(0, Math.min(100, value)) / 100;
   return (
-    <span className="chart-ring" style={vars({ '--size': `${size}px` })}>
+    <span className="chart-ring">
       <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden focusable="false">
         <circle className="chart-ring-track" cx={size / 2} cy={size / 2} r={r} strokeWidth={w} fill="none" />
         <circle

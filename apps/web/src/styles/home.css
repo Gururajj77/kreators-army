@@ -2433,6 +2433,9 @@
     --chart-2: #8f85ff;
     --chart-soft: color-mix(in oklab, var(--chart) 13%, transparent);
     --chart-label-font: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    /* Positioned, so the screen-reader-only units inside (absolutely placed) stay in the card: in the phone rail a card off to the side would
+       otherwise widen the page (their containing block was the page, outside the rail's scroll box). */
+    position: relative;
     container-type: inline-size;
     display: flex;
     flex-direction: column;

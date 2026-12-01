@@ -83,10 +83,7 @@ export function NumbersPanel({ videos, loading, failed }: { videos: Video[]; loa
                 >
                   <div className="numbers-ring">
                     <Ring value={SOURCES.canva.share} size={128} stroke={13} />
-                    <p className="numbers-ring-caption">
-                      <span className="sr-only">{SOURCES.canva.share}% </span>
-                      {P.ring.caption}
-                    </p>
+                    <p className="numbers-ring-caption">{P.ring.caption}</p>
                   </div>
                 </ChartCard>
               </Cell>

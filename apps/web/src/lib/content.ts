@@ -340,7 +340,7 @@ export const SOURCES = {
  */
 export const NUMBERS_PANEL = {
   title: 'Our video library, in numbers',
-  lead: 'The charts read live from our video library. The ring is outside research.',
+  lead: 'These charts show you our video library, live. The ring is outside research.',
   action: 'See all the numbers',
   from: 'From our video library',
   failed: "The library didn't load this time.",
@@ -357,7 +357,7 @@ export const NUMBERS_PANEL = {
     line: 'Library views over time',
     lineAria: 'Views of our library videos, added up by upload month',
     unit: 'views',
-    note: "Views are the counts we've recorded for past videos. We never promise views.",
+    note: "View counts are as recorded for past videos. Nobody can promise you views, so we don't.",
   },
   videos: {
     categories: 'Videos by category',
@@ -1415,8 +1415,8 @@ export const HERO_COPY = {
   cards: {
     trust: { label: 'Word of mouth', caption: 'trust recommendations from people they know most' },
     attention: { label: 'Time with a post', mobile: 'Mobile', desktop: 'Desktop' },
-    proof: { label: 'Our work so far', brands: 'Trusted by' },
-    library: 'Our video library',
+    proof: { label: 'Track record', brands: 'Trusted by' },
+    library: 'From our video library',
   },
 } as const;
 
